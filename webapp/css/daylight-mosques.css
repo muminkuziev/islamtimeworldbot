@@ -31,3 +31,31 @@ html[data-theme="dark"] #app #screen-dhikr :is(.zk-ar-row,.zk-info,.zk-sub) {col
 #app #screen-mosques .ms-modern-mosque img {width:60px;height:60px;object-fit:contain;filter:invert(34%) sepia(41%) saturate(912%) hue-rotate(107deg) brightness(87%)}
 html[data-theme="dark"] #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {background:#16362a!important;border-color:#326149!important}
 html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:invert(80%) sepia(32%) saturate(441%) hue-rotate(94deg)}
+
+/* Quran reader: compact header and theme-aware reading surface. */
+#app #screen-quran {background:var(--bg)!important;color:var(--text)!important}
+#app #screen-quran .q-rdr-hdr {min-height:0!important;height:auto!important;flex:0 0 auto!important;padding:8px 12px!important;background:var(--bg)!important}
+#app #screen-quran .q-rdr-hdr::after {display:none!important}
+#app #screen-quran .q-rdr-hdr .q-nav-row {min-height:40px!important;margin-bottom:4px!important}
+#app #screen-quran .q-rdr-hdr .q-back-btn {color:var(--text)!important}
+#app #screen-quran .q-rdr-hdr .q-translit-toggle {width:40px!important;height:40px!important}
+#app #screen-quran .q-sura-title-card {padding:6px 10px!important;margin:0 0 6px!important;background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important}
+#app #screen-quran :is(.q-sura-title-ar,.q-sura-title-uz,.q-audio-name) {color:var(--text)!important}
+#app #screen-quran .q-sura-title-ar {font-size:24px!important}
+#app #screen-quran .q-sura-title-uz {font-size:15px!important}
+#app #screen-quran .q-sura-badge {color:var(--gold)!important;background:var(--gold-dim)!important;border-color:var(--border)!important}
+#app #screen-quran .q-audio-card {padding:8px 12px!important;background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important}
+#app #screen-quran .q-audio-info {margin-bottom:4px!important}
+#app #screen-quran .q-audio-avatar {width:30px!important;height:30px!important}
+#app #screen-quran .q-audio-progress {margin:4px 0!important;background:var(--border)!important}
+#app #screen-quran :is(.q-audio-quality,.q-audio-time-row,.q-audio-repeat) {color:var(--text-2)!important}
+#app #screen-quran .q-audio-time-row {margin-bottom:2px!important}
+#app #screen-quran .q-audio-btns {gap:10px!important;margin-top:0!important}
+#app #screen-quran .q-audio-btn {width:40px!important;height:40px!important;background:var(--surface-2)!important;color:var(--text)!important;border-color:var(--border)!important}
+#app #screen-quran .q-audio-play {width:46px!important;height:46px!important;box-shadow:none!important}
+#app #screen-quran .quran-reader-body {min-height:0!important;flex:1 1 0!important;overflow-y:auto!important;background:var(--bg)!important;color:var(--text)!important;padding:8px 12px 110px!important}
+#app #screen-quran .quran-ayah-block {flex-shrink:0;background:var(--surface)!important;border-color:var(--border)!important;color:var(--text)!important}
+#app #screen-quran .quran-ayah-ar {color:var(--text)!important}
+#app #screen-quran :is(.quran-ayah-tr,.quran-ayah-translit,.quran-source-note) {color:var(--text-2)!important}
+#app #screen-quran .quran-source-note {background:var(--surface)!important;border-color:var(--border)!important}
+@media (max-height:550px) {#app #screen-quran .q-screen:has(.q-rdr-hdr){overflow-y:auto!important} #app #screen-quran .quran-reader-body{flex:0 0 auto!important;overflow:visible!important}}
