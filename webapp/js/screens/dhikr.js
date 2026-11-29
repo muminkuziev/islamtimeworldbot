@@ -352,22 +352,20 @@ const DhikrScreen = (function () {
   function _goalHTML() {
     const s = goalState, today = s.days[_goalDay()] || 0, pct = Math.min(100,100*s.total/s.target);
     const T = _goalText;
-    return `<div class="zk-personal" style="position:relative;margin:12px 16px;padding:18px;border:1px solid var(--border);border-radius:20px;color:var(--text);background:linear-gradient(color-mix(in srgb,var(--surface) 88%,transparent),var(--surface)),url('assets/landing/haram-madinah.webp') center top/cover no-repeat;text-align:center">
-      <h3 style="color:var(--text)">${T("Shaxsiy istig‘for maqsadi","Личная цель истигфара","Personal istighfar goal")}</h3>
-      <div lang="ar" dir="rtl" style="font-size:32px;color:var(--gold)">أَسْتَغْفِرُ اللَّهَ</div>
-      <div style="color:var(--text-2)">${T("Allohdan mag‘firat so‘rayman","Прошу прощения у Аллаха","I seek forgiveness from Allah")}</div>
-      <div style="display:flex;gap:8px;margin:14px 0;justify-content:center;flex-wrap:wrap">
-      <label>${T("Jami maqsad","Общая цель","Total goal")} <input id="ig-target" type="number" min="1" max="100000000" value="${s.target}" style="width:105px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></label>
-      <label>${T("Kunlik","В день","Daily")} <input id="ig-daily" type="number" min="1" max="100000000" value="${s.daily}" style="width:85px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></label></div>
-      <button id="ig-tap" type="button" style="display:block;margin:12px auto;width:190px;height:190px;border-radius:50%;border:0;padding:8px;background:conic-gradient(var(--gold) ${pct}%,var(--border) 0);color:var(--text);touch-action:manipulation" ${s.total>=s.target?'disabled':''}><span style="display:flex;height:100%;border-radius:50%;background:var(--surface);align-items:center;justify-content:center;flex-direction:column"><strong style="font-size:36px">${s.total.toLocaleString()}</strong><span>/ ${s.target.toLocaleString()}</span><span style="margin-top:12px;color:var(--gold)">${s.total>=s.target?'✓':'+1'}</span></span></button>
-      <div style="display:flex;justify-content:space-around;gap:8px;color:var(--text)"><div>${T("Bugun","Сегодня","Today")}<br><strong>${today} / ${s.daily}</strong></div><div>${T("Qoldi","Осталось","Remaining")}<br><strong>${Math.max(0,s.target-s.total).toLocaleString()}</strong></div></div>
-      <button id="ig-undo" type="button" style="margin:12px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px" ${today<=0?'disabled':''}>${T("Bekor qilish","Отменить","Undo")}</button>
-      <p style="font-size:12px;color:var(--text-2)">${T("Shaxsiy maqsad, diniy majburiyat emas.","Личная цель, не религиозная обязанность.","A personal goal, not a religious obligation.")} · ${T("Nuh 71:10; Muslim 2702","Нух 71:10; Муслим 2702","Nuh 71:10; Muslim 2702")}</p>
-      <div id="ig-status" role="status" style="font-size:12px;color:var(--text-2)"></div></div>`;
+    return `<div class="zk-personal" style="text-align:center;padding:8px 16px 20px;color:var(--text)">
+      <div style="display:flex;justify-content:center;gap:12px;margin:4px 0 12px">
+      <label style="flex:1;font-size:12px;color:var(--text-2)">${T("Jami maqsad","Общая цель","Total goal")}<input id="ig-target" type="number" min="1" max="100000000" value="${s.target}" style="display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px"></label>
+      <label style="flex:1;font-size:12px;color:var(--text-2)">${T("Kunlik maqsad","Цель на день","Daily goal")}<input id="ig-daily" type="number" min="1" max="100000000" value="${s.daily}" style="display:block;width:100%;box-sizing:border-box;text-align:center;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px"></label></div>
+      <button id="ig-tap" type="button" style="display:block;margin:8px auto;width:min(180px,45vw);aspect-ratio:1;border-radius:50%;border:0;padding:7px;background:conic-gradient(var(--gold) ${pct}%,var(--border) 0);color:var(--text);touch-action:manipulation" ${s.total>=s.target?'disabled':''}><span style="display:flex;height:100%;border-radius:50%;background:var(--surface);align-items:center;justify-content:center;flex-direction:column"><strong style="font-size:34px">${s.total.toLocaleString()}</strong><span>/ ${s.target.toLocaleString()}</span><span style="margin-top:8px;color:var(--gold)">${s.total>=s.target?'✓':'+1'}</span></span></button>
+      <div style="display:flex;justify-content:space-around;gap:8px;margin:12px 0;color:var(--text)"><div>${T("Bugun","Сегодня","Today")}<br><strong>${today} / ${s.daily}</strong></div><div>${T("Qoldi","Осталось","Remaining")}<br><strong>${Math.max(0,s.target-s.total).toLocaleString()}</strong></div></div>
+      <div style="display:flex;justify-content:center;gap:8px"><button id="ig-undo" type="button" ${today<=0?'disabled':''}>${T("−1","−1","−1")}</button><button id="zk-vib" type="button" aria-pressed="${_vib}">${T("Vibratsiya","Вибрация","Vibration")} ${_vib?'✓':'○'}</button><button id="zk-snd" type="button" aria-pressed="${_snd}">${T("Ovoz","Звук","Sound")} ${_snd?'✓':'○'}</button></div>
+      <p style="font-size:11px;color:var(--text-2);margin:12px 0 0">${T("Shaxsiy maqsad, diniy majburiyat emas.","Личная цель, не религиозная обязанность.","A personal goal, not a religious obligation.")} · Nuh 71:10 · Muslim 2702</p>
+      <div id="ig-status" role="status"></div></div>`;
   }
+
   function _goalBind(el) {
     const panel = el.querySelector('.zk-personal'); if (!panel) return;
-    function update() { const ok = _goalSave(); panel.outerHTML = _goalHTML(); _goalBind(el); if (!ok) el.querySelector('#ig-status').textContent = _goalText("Saqlanmadi","Не сохранено","Not saved"); }
+    function update() { const ok = _goalSave(); panel.outerHTML = _goalHTML(); _goalBind(el); _bindGoalPrefs(el); if (!ok) el.querySelector('#ig-status').textContent = _goalText("Saqlanmadi","Не сохранено","Not saved"); }
     el.querySelector('#ig-tap').onclick = () => { if(goalState.total>=goalState.target)return; const day=_goalDay(); goalState.total++; goalState.days[day]=(goalState.days[day]||0)+1; if(_vib)_vibrate(false); if(_snd)_playSound(false); update(); };
     el.querySelector('#ig-undo').onclick = () => { const day=_goalDay(); if(goalState.days[day]>0 && goalState.total>0){goalState.days[day]--;goalState.total--;update();} };
     for(const [id,key] of [['ig-target','target'],['ig-daily','daily']]) el.querySelector('#'+id).onchange = e => {const v=Number(e.target.value);if(Number.isSafeInteger(v)&&v>=1&&v<=100000000)goalState[key]=v;update();};
@@ -377,7 +375,10 @@ const DhikrScreen = (function () {
   function _tasbehHTML() {
     if (!_zikr) return '';
     const z    = _zikr;
-    if(z.id === "k5") goalState = goalState || _goalLoad();
+    if(z.id === "k5") {
+      goalState = goalState || _goalLoad();
+      return `<div class="zk-screen zk-personal-screen"><div class="ig-header"><button class="zk-back" id="zk-tb-back">← ${_goalText("Orqaga","Назад","Back")}</button><strong>${_goalText("Istig‘for","Истигфар","Istighfar")}</strong></div><div class="ig-ar"><div lang="ar" dir="rtl">${z.ar}</div><p>${_zUz(z)}</p></div>${_goalHTML()}</div>`;
+    }
     const done = _cnt >= z.t;
     const next = z.ms.find(m => _cnt < m) || z.ms[z.ms.length - 1];
 
@@ -441,12 +442,18 @@ const DhikrScreen = (function () {
       </div>`;
   }
 
+  function _bindGoalPrefs(el) {
+    const vib=el.querySelector('#zk-vib'), snd=el.querySelector('#zk-snd');
+    if(vib) vib.onclick=()=>{_vib=!_vib;_savePrefs();if(_vib)_vibrate(false);_rerender(el);};
+    if(snd) snd.onclick=()=>{if(!_snd)_getCtx();_snd=!_snd;_savePrefs();_rerender(el);};
+  }
   function _bindTasbeh(el) {
     if (_zikr?.id === "k5") _goalBind(el);
     el.querySelector('#zk-tb-back')?.addEventListener('click', () => {
       _view = 'list'; _zikr = null; _cnt = 0; _modal = null;
       el.innerHTML = _listHTML(); _bindList(el);
     });
+    if (_zikr?.id === "k5") { _bindGoalPrefs(el); return; }
     el.querySelector('#zk-tap')?.addEventListener('click', () => _onTap(el));
     el.querySelector('#zk-vib')?.addEventListener('click', () => {
       _vib = !_vib;

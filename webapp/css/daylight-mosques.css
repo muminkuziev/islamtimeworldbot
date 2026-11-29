@@ -66,3 +66,9 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-quran .quran-ayah-block.quran-ayah-playing {background:color-mix(in srgb,var(--surface) 80%,var(--gold) 20%)!important;border-color:var(--gold)!important;box-shadow:inset 3px 0 var(--gold)!important}
 #app #screen-quran .q-audio-btns {justify-content:space-evenly!important;gap:8px!important}
 #app #screen-quran #quran-repeat-btn {font-size:20px!important;flex-shrink:0;color:var(--gold)!important}
+#app #screen-dhikr .zk-personal-screen {min-height:0!important;height:100%;overflow-y:auto!important;display:block!important;padding:0 0 85px!important;box-sizing:border-box;background:linear-gradient(color-mix(in srgb,var(--bg) 88%,transparent),var(--bg) 65%),url('../assets/landing/haram-madinah.webp') center top/cover no-repeat!important;color:var(--text)!important}
+#app #screen-dhikr .ig-header {display:flex;align-items:center;gap:16px;padding:12px 16px;color:var(--text)}
+#app #screen-dhikr .ig-ar {text-align:center;padding:8px 12px;color:var(--text)}
+#app #screen-dhikr .ig-ar div {font-size:30px;line-height:1.5}
+#app #screen-dhikr .ig-ar p {font-size:14px;margin:4px 0;color:var(--text-2)}
+#app #screen-dhikr .zk-personal button:not(#ig-tap) {background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
