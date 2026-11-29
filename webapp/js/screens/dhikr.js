@@ -339,10 +339,45 @@ const DhikrScreen = (function () {
       </div>`;
   }
 
+
+  function _goalText(uz, ru, en) { return _lang === 'ru' ? ru : _lang === 'uz' || _lang === 'uz_cyr' ? uz : en; }
+  const GOAL_KEY = 'istighfar_personal_v1';
+  let goalState;
+  function _goalDay() { const d = new Date(); return [d.getFullYear(), d.getMonth()+1, d.getDate()].join('-'); }
+  function _goalLoad() {
+    try { const s = JSON.parse(localStorage.getItem(GOAL_KEY)); if (s && Number.isSafeInteger(s.target) && s.target > 0 && Number.isSafeInteger(s.total) && s.total >= 0 && s.days && typeof s.days === 'object') return s; } catch {}
+    return {target:100000,total:0,daily:1000,days:{}};
+  }
+  function _goalSave() { try { localStorage.setItem(GOAL_KEY, JSON.stringify(goalState)); return true; } catch { return false; } }
+  function _goalHTML() {
+    const s = goalState, today = s.days[_goalDay()] || 0, pct = Math.min(100,100*s.total/s.target);
+    const T = _goalText;
+    return `<div class="zk-personal" style="position:relative;margin:12px 16px;padding:18px;border:1px solid var(--border);border-radius:20px;color:var(--text);background:linear-gradient(color-mix(in srgb,var(--surface) 88%,transparent),var(--surface)),url('assets/landing/haram-madinah.webp') center top/cover no-repeat;text-align:center">
+      <h3 style="color:var(--text)">${T("Shaxsiy istig‘for maqsadi","Личная цель истигфара","Personal istighfar goal")}</h3>
+      <div lang="ar" dir="rtl" style="font-size:32px;color:var(--gold)">أَسْتَغْفِرُ اللَّهَ</div>
+      <div style="color:var(--text-2)">${T("Allohdan mag‘firat so‘rayman","Прошу прощения у Аллаха","I seek forgiveness from Allah")}</div>
+      <div style="display:flex;gap:8px;margin:14px 0;justify-content:center;flex-wrap:wrap">
+      <label>${T("Jami maqsad","Общая цель","Total goal")} <input id="ig-target" type="number" min="1" max="100000000" value="${s.target}" style="width:105px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></label>
+      <label>${T("Kunlik","В день","Daily")} <input id="ig-daily" type="number" min="1" max="100000000" value="${s.daily}" style="width:85px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:8px;padding:8px"></label></div>
+      <button id="ig-tap" type="button" style="display:block;margin:12px auto;width:190px;height:190px;border-radius:50%;border:0;padding:8px;background:conic-gradient(var(--gold) ${pct}%,var(--border) 0);color:var(--text);touch-action:manipulation" ${s.total>=s.target?'disabled':''}><span style="display:flex;height:100%;border-radius:50%;background:var(--surface);align-items:center;justify-content:center;flex-direction:column"><strong style="font-size:36px">${s.total.toLocaleString()}</strong><span>/ ${s.target.toLocaleString()}</span><span style="margin-top:12px;color:var(--gold)">${s.total>=s.target?'✓':'+1'}</span></span></button>
+      <div style="display:flex;justify-content:space-around;gap:8px;color:var(--text)"><div>${T("Bugun","Сегодня","Today")}<br><strong>${today} / ${s.daily}</strong></div><div>${T("Qoldi","Осталось","Remaining")}<br><strong>${Math.max(0,s.target-s.total).toLocaleString()}</strong></div></div>
+      <button id="ig-undo" type="button" style="margin:12px;background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:10px" ${today<=0?'disabled':''}>${T("Bekor qilish","Отменить","Undo")}</button>
+      <p style="font-size:12px;color:var(--text-2)">${T("Shaxsiy maqsad, diniy majburiyat emas.","Личная цель, не религиозная обязанность.","A personal goal, not a religious obligation.")} · ${T("Nuh 71:10; Muslim 2702","Нух 71:10; Муслим 2702","Nuh 71:10; Muslim 2702")}</p>
+      <div id="ig-status" role="status" style="font-size:12px;color:var(--text-2)"></div></div>`;
+  }
+  function _goalBind(el) {
+    const panel = el.querySelector('.zk-personal'); if (!panel) return;
+    function update() { const ok = _goalSave(); panel.outerHTML = _goalHTML(); _goalBind(el); if (!ok) el.querySelector('#ig-status').textContent = _goalText("Saqlanmadi","Не сохранено","Not saved"); }
+    el.querySelector('#ig-tap').onclick = () => { if(goalState.total>=goalState.target)return; const day=_goalDay(); goalState.total++; goalState.days[day]=(goalState.days[day]||0)+1; if(_vib)_vibrate(false); if(_snd)_playSound(false); update(); };
+    el.querySelector('#ig-undo').onclick = () => { const day=_goalDay(); if(goalState.days[day]>0 && goalState.total>0){goalState.days[day]--;goalState.total--;update();} };
+    for(const [id,key] of [['ig-target','target'],['ig-daily','daily']]) el.querySelector('#'+id).onchange = e => {const v=Number(e.target.value);if(Number.isSafeInteger(v)&&v>=1&&v<=100000000)goalState[key]=v;update();};
+  }
+
   /* ── Tasbeh view ───────────────────────────────────────────────────────── */
   function _tasbehHTML() {
     if (!_zikr) return '';
     const z    = _zikr;
+    if(z.id === "k5") goalState = goalState || _goalLoad();
     const done = _cnt >= z.t;
     const next = z.ms.find(m => _cnt < m) || z.ms[z.ms.length - 1];
 
@@ -368,6 +403,7 @@ const DhikrScreen = (function () {
           <div class="zk-uz-small">${_zUz(z)}</div>
         </div>
 
+        ${z.id === "k5" ? _goalHTML() : ""}
         <div class="zk-ring-row">${_ringHTML(_cnt, z.t)}</div>
 
         <div class="zk-goal-row">
@@ -406,6 +442,7 @@ const DhikrScreen = (function () {
   }
 
   function _bindTasbeh(el) {
+    if (_zikr?.id === "k5") _goalBind(el);
     el.querySelector('#zk-tb-back')?.addEventListener('click', () => {
       _view = 'list'; _zikr = null; _cnt = 0; _modal = null;
       el.innerHTML = _listHTML(); _bindList(el);
