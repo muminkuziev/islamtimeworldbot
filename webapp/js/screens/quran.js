@@ -722,17 +722,15 @@ const QuranScreen = (function () {
             </div>
             <div class="q-audio-time-row">
               <span id="quran-time-curr">0:00</span>
-              <button class="q-audio-repeat" id="quran-repeat-btn">↻</button>
               <span id="quran-time-dur">--:--</span>
             </div>
             <div class="q-audio-btns">
               <button class="q-audio-btn" id="quran-prev-btn" ${_surahIdx===0?'disabled':''}>◀</button>
-              <button class="q-audio-btn" id="quran-seek-back">−15</button>
               <button class="q-audio-play" id="quran-play-btn">
                 <span id="quran-play-icon">▶</span>
               </button>
-              <button class="q-audio-btn" id="quran-seek-fwd">+15</button>
               <button class="q-audio-btn" id="quran-next-btn" ${_surahIdx===SURAHS.length-1?'disabled':''}>▶</button>
+              <button class="q-audio-btn q-audio-repeat" id="quran-repeat-btn" aria-label="${_modeLabel()}" title="${_modeLabel()}">${_modeIcon()}</button>
             </div>
           </div>
         </div>
@@ -767,8 +765,10 @@ const QuranScreen = (function () {
     });
     el.querySelector('#quran-repeat-btn')?.addEventListener('click', () => {
       if (!_audio) return;
-      if (_getReciter().id === 'mishary') { _audio.datasetRepeat = !_audio.datasetRepeat; } else { _audio.loop = !_audio.loop; }
-      el.querySelector('#quran-repeat-btn')?.classList.toggle('active', !!(_audio.loop || _audio.datasetRepeat));
+      _playMode=['once','repeat','next'][(['once','repeat','next'].indexOf(_playMode)+1)%3];
+      try { localStorage.setItem('quran_play_mode',_playMode); } catch {}
+      const btn=el.querySelector('#quran-repeat-btn');
+      btn.innerHTML=_modeIcon(); btn.title=_modeLabel(); btn.setAttribute('aria-label',_modeLabel());
     });
     el.querySelector('#quran-translit-btn')?.addEventListener('click', () => {
       _showTranslit = !_showTranslit;
@@ -878,6 +878,23 @@ const QuranScreen = (function () {
      AUDIO
   ════════════════════════════════════════════════════════ */
   let _activeAyah = 0;
+  let _playMode = 'once';
+  try { const m=localStorage.getItem('quran_play_mode'); if(['once','repeat','next'].includes(m)) _playMode=m; } catch {}
+  function _modeIcon() { return {once:'&#9632;',repeat:'&#8635;1',next:'&#8649;'}[_playMode]; }
+  function _modeLabel() {
+    const labels={uz:['Bir marta','Takrorlash','Ketma-ket'],ru:['Один раз','Повтор','По порядку'],en:['Play once','Repeat surah','Play next']};
+    return (labels[_lang]||labels.en)[['once','repeat','next'].indexOf(_playMode)];
+  }
+  function _finishSurah(el,audio) {
+    if(_audio!==audio)return;
+    _playing=false; _markAyah(el,0); _setPlayIcon(el,'play'); _setWave(el,false);
+    if(_playMode==='repeat' || (_playMode==='next' && _surahIdx<SURAHS.length-1)) {
+      if(_playMode==='next') _surahIdx++;
+      _openSurah(el);
+      const next=_audio;
+      if(next) next.play().catch(()=>_setPlayIcon(el,'play'));
+    }
+  }
   function _markAyah(el, n) {
     el.querySelectorAll('.quran-ayah-playing').forEach(x => x.classList.remove('quran-ayah-playing'));
     const row = el.querySelector('#ayah-'+n);
@@ -907,11 +924,11 @@ const QuranScreen = (function () {
     audio.addEventListener('playing',()=>{if(_audio===audio && synced)_markAyah(el,_activeAyah);});
     audio.addEventListener('ended',()=>{
       if(_audio!==audio || !synced)return;
-      if(_activeAyah<count || audio.datasetRepeat) {
+      if(_activeAyah<count) {
         _activeAyah=_activeAyah<count?_activeAyah+1:1;
         audio.src=ayahUrl(_activeAyah);
         audio.play().catch(()=>_setPlayIcon(el,'play'));
-      } else _markAyah(el,0);
+      } else _finishSurah(el,audio);
     });
 
     _audio.addEventListener('playing',        () => { _playing=true;  _setPlayIcon(el,'pause'); _setWave(el,true); });
@@ -921,7 +938,7 @@ const QuranScreen = (function () {
     _audio.addEventListener('timeupdate',     () => _updateProgress(el));
     _audio.addEventListener('loadedmetadata', () => _updateDuration(el));
     _audio.addEventListener('ended', () => {
-      if (!_audio.loop) { _playing=false; _setPlayIcon(el,'play'); _setWave(el,false); }
+      if (_audio===audio && !synced) _finishSurah(el,audio);
     });
     _audio.addEventListener('error', () => { _playing=false; _setPlayIcon(el,'play'); _setWave(el,false); });
   }
