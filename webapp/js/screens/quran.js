@@ -767,8 +767,8 @@ const QuranScreen = (function () {
     });
     el.querySelector('#quran-repeat-btn')?.addEventListener('click', () => {
       if (!_audio) return;
-      _audio.loop = !_audio.loop;
-      el.querySelector('#quran-repeat-btn')?.classList.toggle('active', _audio.loop);
+      if (_getReciter().id === 'mishary') { _audio.datasetRepeat = !_audio.datasetRepeat; } else { _audio.loop = !_audio.loop; }
+      el.querySelector('#quran-repeat-btn')?.classList.toggle('active', !!(_audio.loop || _audio.datasetRepeat));
     });
     el.querySelector('#quran-translit-btn')?.addEventListener('click', () => {
       _showTranslit = !_showTranslit;
@@ -832,6 +832,7 @@ const QuranScreen = (function () {
     const source = window.QuranProvider?.getSourceMeta(_lang === 'uz_cyr' ? 'uz' : _lang);
     const attribution = source ? `<div class="quran-source-note">${_esc(source.translator || source.edition || 'quran-uthmani')} · Al-Quran Cloud</div>` : '';
     body.innerHTML = `${attribution}${basmala}<div class="quran-ayahs-list">${ayahsHTML}</div>`;
+    if (_playing && _getReciter().id === "mishary") _markAyah(el,_activeAyah);
 
     body.querySelectorAll('[data-action="bm"]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -876,12 +877,42 @@ const QuranScreen = (function () {
   /* ════════════════════════════════════════════════════════
      AUDIO
   ════════════════════════════════════════════════════════ */
+  let _activeAyah = 0;
+  function _markAyah(el, n) {
+    el.querySelectorAll('.quran-ayah-playing').forEach(x => x.classList.remove('quran-ayah-playing'));
+    const row = el.querySelector('#ayah-'+n);
+    if (row) {
+      row.classList.add('quran-ayah-playing');
+      const body = el.querySelector('#quran-reader-body');
+      if (body) {
+        const r=row.getBoundingClientRect(), b=body.getBoundingClientRect();
+        if(r.top<b.top || r.bottom>b.bottom) body.scrollTo({top:body.scrollTop+r.top-b.top-8,behavior:'smooth'});
+      }
+    }
+  }
   function _initAudio(el, surahNum) {
     if (_audio) { _audio.pause(); _audio.src = ''; }
     _audio   = new Audio();
     _playing = false;
     _audio.preload = 'none';
-    _audio.src = _reciterAudioUrl(surahNum);
+    const reciter = _getReciter();
+    const surah = SURAHS.find(x=>x[0]===surahNum);
+    const count = surah[3];
+    const offset = SURAHS.filter(x=>x[0]<surahNum).reduce((a,x)=>a+x[3],0);
+    const audio = _audio;
+    _activeAyah = 1;
+    const ayahUrl = n => `https://cdn.islamic.network/quran/audio/128/${reciter.edition}/${offset+n}.mp3`;
+    const synced = reciter.id === 'mishary';
+    audio.src = synced ? ayahUrl(1) : _reciterAudioUrl(surahNum);
+    audio.addEventListener('playing',()=>{if(_audio===audio && synced)_markAyah(el,_activeAyah);});
+    audio.addEventListener('ended',()=>{
+      if(_audio!==audio || !synced)return;
+      if(_activeAyah<count || audio.datasetRepeat) {
+        _activeAyah=_activeAyah<count?_activeAyah+1:1;
+        audio.src=ayahUrl(_activeAyah);
+        audio.play().catch(()=>_setPlayIcon(el,'play'));
+      } else _markAyah(el,0);
+    });
 
     _audio.addEventListener('playing',        () => { _playing=true;  _setPlayIcon(el,'pause'); _setWave(el,true); });
     _audio.addEventListener('pause',          () => { _playing=false; _setPlayIcon(el,'play');  _setWave(el,false); });

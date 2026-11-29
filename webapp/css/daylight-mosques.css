@@ -59,3 +59,8 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-quran :is(.quran-ayah-tr,.quran-ayah-translit,.quran-source-note) {color:var(--text-2)!important}
 #app #screen-quran .quran-source-note {background:var(--surface)!important;border-color:var(--border)!important}
 @media (max-height:550px) {#app #screen-quran .q-screen:has(.q-rdr-hdr){overflow-y:auto!important} #app #screen-quran .quran-reader-body{flex:0 0 auto!important;overflow:visible!important}}
+
+#app #screen-quran .q-rdr-hdr .q-sura-title-card {display:flex!important;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 10px}
+#app #screen-quran .q-rdr-hdr .q-sura-badges {flex-basis:100%;margin:0!important;justify-content:center}
+#app #screen-quran .q-rdr-hdr .q-sura-title-ar,#app #screen-quran .q-rdr-hdr .q-sura-title-uz {margin:0!important;line-height:1.3!important}
+#app #screen-quran .quran-ayah-block.quran-ayah-playing {background:color-mix(in srgb,var(--surface) 80%,var(--gold) 20%)!important;border-color:var(--gold)!important;box-shadow:inset 3px 0 var(--gold)!important}
