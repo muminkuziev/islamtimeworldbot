@@ -143,7 +143,7 @@
     if(screenId==='screen-ramadan'){
       next.replaceChildren();
       const f=document.createElement('iframe');
-      f.title='Ramazon'; f.src='assets/ramadan/index.html?v=5'; f.setAttribute('allow','geolocation'); f.style.cssText='border:0;width:100%;height:100%;flex:1;min-height:0;';
+      f.title='Ramazon'; f.src='assets/ramadan/index.html?v=6'; f.setAttribute('allow','geolocation'); f.style.cssText='border:0;width:100%;height:100%;flex:1;min-height:0;';
       if(state.lang==='uz')next.append(f);
       else {const b=document.createElement('button');b.textContent='Ramazon — Tez kunda / Coming soon';b.style.cssText='margin:24px;padding:20px;';b.onclick=()=>navigate('screen-others');next.append(b);}
     }
