@@ -117,3 +117,12 @@ html[data-theme="light"] #app #screen-quran{--bg:#f7f4ec;--surface:#fffdf7;--sur
 #app #screen-quran .quran-ayah-playing{background:var(--surface)!important;border-color:var(--gold)!important;box-shadow:inset 3px 0 var(--gold)!important}
 #app #screen-quran .quran-ayah-playing .quran-ayah-ar{color:var(--gold)!important}
 #app #screen-quran .q-rdr-hdr{background:var(--bg)!important}
+
+#app #screen-quran #quran-progress-track{height:44px!important;display:flex;align-items:center;justify-content:space-between;gap:2px;background:transparent!important;overflow:hidden;cursor:pointer}
+#app #screen-quran .q-premium-bar{flex:1;min-width:0;height:var(--h);border-radius:3px;background:var(--border);transform-origin:center;animation:qGoldPulse .85s ease-in-out infinite alternate;animation-delay:var(--delay);animation-play-state:paused}
+#app #screen-quran .q-premium-bar.played{background:var(--gold)}
+#app #screen-quran #quran-progress-track.playing .q-premium-bar{animation-play-state:running}
+@keyframes qGoldPulse{from{transform:scaleY(.65)}to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){#app #screen-quran .q-premium-bar{animation:none}}
+#app #screen-quran :is(.q-audio-avatar,.q-translit-toggle){background:var(--gold-dim)!important;color:var(--gold)!important;border-color:var(--gold)!important}
+#app #screen-quran #quran-waveform{display:none!important}

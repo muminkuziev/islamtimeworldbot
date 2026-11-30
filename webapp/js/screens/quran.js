@@ -718,7 +718,7 @@ const QuranScreen = (function () {
               <div class="quran-waveform" id="quran-waveform">${wave}</div>
             </div>
             <div class="q-audio-progress" id="quran-progress-track">
-              <div class="q-audio-progress-fill" id="quran-progress-fill" style="width:0%"></div>
+              ${Array.from({length:65},(_,i)=>`<span class="q-premium-bar" style="--h:${5+35*Math.abs(Math.sin(i*1.7)*Math.cos(i*.13))}px;--delay:${-(i%11)*.09}s"></span>`).join('')}
             </div>
             <div class="q-audio-time-row">
               <span id="quran-time-curr">0:00</span>
@@ -968,10 +968,9 @@ const QuranScreen = (function () {
 
   function _updateProgress(el) {
     if (!_audio) return;
-    const fill = el.querySelector('#quran-progress-fill');
+    const bars = el.querySelectorAll('.q-premium-bar');
     const curr = el.querySelector('#quran-time-curr');
-    if (fill && _audio.duration)
-      fill.style.width = (_audio.currentTime / _audio.duration * 100) + '%';
+    bars.forEach((bar,i)=>bar.classList.toggle('played',Number.isFinite(_audio.duration) && (i+.5)/bars.length <= _audio.currentTime/_audio.duration));
     if (curr) curr.textContent = _fmt(_audio.currentTime);
   }
 
@@ -983,6 +982,7 @@ const QuranScreen = (function () {
 
   function _setWave(el, active) {
     el.querySelector('#quran-waveform')?.classList.toggle('playing', active);
+    el.querySelector('#quran-progress-track')?.classList.toggle('playing',active);
   }
 
   function _fmt(s) {
