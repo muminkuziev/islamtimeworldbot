@@ -94,3 +94,11 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-dhikr .zk-personal > div{margin-block:4px!important}
 #app #screen-dhikr .zk-personal > div:nth-child(2){width:112px!important}
 #app #screen-dhikr .zk-personal-screen{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+
+#app #screen-dhikr .ig-ar .ig-translit{color:var(--text)!important;font-weight:700;font-size:17px!important}
+#app #screen-dhikr .zk-personal-screen .zk-personal{min-height:0;display:flex;flex-direction:column;justify-content:space-evenly;flex:1}
+#app #screen-dhikr .zk-personal-screen{display:flex!important;flex-direction:column;padding-bottom:16px!important}
+#app #screen-dhikr .zk-personal .ig-ring{width:100%!important;margin:4px auto!important}
+#app #screen-dhikr .ig-ring > div{width:152px!important;height:152px!important}
+#app #screen-dhikr .ig-ring .zk-big-num{font-size:clamp(24px,8vw,42px)!important}
+#app #screen-dhikr .zk-personal-screen #ig-tap{width:108px!important;height:108px!important;min-height:108px!important;flex-shrink:0}
