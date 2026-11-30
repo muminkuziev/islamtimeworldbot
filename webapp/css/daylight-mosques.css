@@ -72,3 +72,9 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-dhikr .ig-ar div {font-size:30px;line-height:1.5}
 #app #screen-dhikr .ig-ar p {font-size:14px;margin:4px 0;color:var(--text-2)}
 #app #screen-dhikr .zk-personal button:not(#ig-tap) {background:var(--surface);color:var(--text);border:1px solid var(--border);border-radius:10px;padding:8px 12px}
+
+/* Keep dhikr controls accessible on compact screens. */
+#app #screen-dhikr .zk-screen:not(.zk-personal-screen){min-height:0;overflow-y:auto!important;overflow-x:hidden;box-sizing:border-box;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
+#app #screen-dhikr .zk-screen:not(.zk-personal-screen) > *{flex-shrink:0}
+#app #screen-dhikr .zk-ring-row{flex:0 0 auto!important;padding-block:4px!important}
+#app #screen-dhikr .zk-btns-row{flex-shrink:0!important;padding-bottom:12px!important}
