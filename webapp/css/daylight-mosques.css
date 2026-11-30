@@ -107,3 +107,13 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-dhikr .zk-screen:not(.zk-personal-screen){padding-bottom:16px!important}
 #app #screen-dhikr .zk-screen:not(.zk-personal-screen) .zk-ring-row{flex:1 0 auto!important;min-height:152px}
 #app #screen-dhikr .zk-screen:not(.zk-personal-screen) .zk-btns-row{margin-top:auto;padding-bottom:8px!important}
+
+/* Premium Gold pilot: Quran only. */
+html[data-theme="dark"] #app #screen-quran{--bg:#19191b;--surface:#252527;--surface-2:#303032;--text:#e8e6e1;--text-2:#b5b2ac;--gold:#c9b078;--gold-dim:#39352b;--border:#625944}
+html[data-theme="light"] #app #screen-quran{--bg:#f7f4ec;--surface:#fffdf7;--surface-2:#eee8da;--text:#302d28;--text-2:#706b62;--gold:#80652e;--gold-dim:#eee5cf;--border:#b9a77e}
+#app #screen-quran :is(.q-sura-title-card,.q-audio-card,.quran-ayah-block){border:1px solid var(--border)!important;border-radius:18px!important;background:var(--surface)!important}
+#app #screen-quran :is(.q-sura-title-uz,.quran-ayah-translit,.quran-ayah-icon-btn,.q-audio-btn,.q-translit-toggle){color:var(--gold)!important}
+#app #screen-quran .q-audio-play{border:2px solid var(--gold)!important;color:var(--gold)!important;background:var(--surface-2)!important}
+#app #screen-quran .quran-ayah-playing{background:var(--surface)!important;border-color:var(--gold)!important;box-shadow:inset 3px 0 var(--gold)!important}
+#app #screen-quran .quran-ayah-playing .quran-ayah-ar{color:var(--gold)!important}
+#app #screen-quran .q-rdr-hdr{background:var(--bg)!important}
