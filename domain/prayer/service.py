@@ -387,6 +387,7 @@ class PrayerService:
             "year":    year,
             "days":    days,
             "school":  school,
+            "timezone": next((entry.get("meta", {}).get("timezone") for entry in calendar_data if entry.get("meta", {}).get("timezone")), None),
             "lat": lat, "lon": lon,
         }
 

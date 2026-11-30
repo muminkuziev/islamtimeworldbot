@@ -6,12 +6,13 @@
      - External (CDN, Telegram SDK)     : network-only
    ================================================================ */
 
-const CACHE = 'islamtime-v118';
+const CACHE = 'islamtime-v119';
 
 const PRECACHE = [
   '/app',
   '/assets/ramadan/index.html',
   '/assets/ramadan/app.js',
+  '/assets/ramadan/timezone.js',
   '/assets/ramadan/style.css',
   '/assets/ramadan/icon.svg',
   '/manifest.json',
