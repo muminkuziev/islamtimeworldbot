@@ -145,3 +145,33 @@ html body,html #app{background:var(--bg);color:var(--text)}
 /* Keep nested play/pause SVG visible in both themes. */
 #app #screen-quran #quran-play-btn #quran-play-icon{color:var(--gold)!important;display:flex!important;align-items:center;justify-content:center;width:26px;height:26px;opacity:1!important}
 #app #screen-quran #quran-play-icon svg{color:var(--gold)!important;stroke:currentColor!important;display:block!important;width:26px!important;height:26px!important;flex-shrink:0;visibility:visible!important;opacity:1!important}
+
+/* Location onboarding: one scrollable column and nonshrinking illustration. */
+#app #screen-location .lc-wrap{background:var(--bg)!important;color:var(--text)!important;height:100%;min-height:0;overflow-y:auto!important;display:flex!important;flex-direction:column!important}
+#app #screen-location .lc-wrap::before{display:none!important}
+#app #screen-location :is(.lc-header,.lc-body,.lc-footer){background:var(--bg)!important;flex-shrink:0!important;overflow:visible!important}
+#app #screen-location .lc-body{flex:1 0 auto!important}
+#app #screen-location .lc-icon-wrap{height:180px!important;min-height:180px!important;flex:0 0 180px!important;display:grid!important;place-items:center!important;overflow:hidden!important}
+#app #screen-location .lc-ring-outer{width:140px!important;height:140px!important;background:rgba(128,101,46,.25)!important;display:grid!important;place-items:center!important}
+#app #screen-location .lc-ring-inner{width:100px!important;height:100px!important;background:var(--surface)!important;display:grid!important;place-items:center!important;border-color:var(--gold)!important}
+#app #screen-location :is(.lc-feat,.lc-back,.lc-feat-ic){background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important}
+#app #screen-location :is(.lc-heading,.lc-title,.lc-feat-txt,.lc-back){color:var(--text)!important}
+#app #screen-location :is(.lc-desc,.lc-subtitle,.lc-btn-skip){color:var(--text-2)!important}
+#app #screen-location .lc-btn-main{background:#80652E!important;color:#fff!important;box-shadow:none!important}
+#app #screen-location .lc-footer{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
+
+/* Dhikr list only: premium palette, without changing counters. */
+#app #screen-dhikr .zk-screen:has(.zk-list-body),#app #screen-dhikr .zk-list-body{background:var(--bg)!important;color:var(--text)!important}
+#app #screen-dhikr :is(.zk-list-tools,.zk-list-tabs,.zk-list-search,.zk-row){background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important}
+#app #screen-dhikr .zk-list-tab{background:transparent!important;color:var(--text)!important;box-shadow:none!important}
+#app #screen-dhikr .zk-list-tab.active{background:#80652E!important;color:white!important}
+#app #screen-dhikr .zk-list-search input{background:transparent!important;color:var(--text)!important;opacity:1!important}
+#app #screen-dhikr .zk-list-search input::placeholder{color:var(--text-2)!important;opacity:1!important}
+#app #screen-dhikr :is(.zk-tr-row,.zk-ref,.zk-mini-num,.zk-list-search span){color:var(--gold)!important}
+#app #screen-dhikr .zk-ar-row{color:var(--text)!important}
+#app #screen-dhikr :is(.zk-sub,.zk-list-hint){color:var(--text-2)!important}
+#app #screen-dhikr .zk-row-ico{background:var(--gold-dim,#EEE5CF)!important;border-color:var(--gold)!important;color:var(--gold)!important;box-shadow:none!important}
+#app #screen-dhikr .zk-mini-ring circle:first-child{stroke:var(--border)!important}
+#app #screen-dhikr .zk-mini-ring circle:nth-child(2){stroke:var(--gold)!important}
+#app #screen-dhikr .zk-screen:has(.zk-list-body) :is(.zk-back,.zk-today-badge){background:#302D28!important;color:#F7F4EC!important;border-color:#AD9053!important;box-shadow:none!important}
+#app #screen-dhikr .zk-screen:has(.zk-list-body) .zk-hdr-ov{background:linear-gradient(90deg,rgba(25,25,27,.65),rgba(25,25,27,.15))!important}
