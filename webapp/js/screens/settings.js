@@ -579,7 +579,7 @@ const SettingsScreen = (function () {
         <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:12px">
           <button type="button" class="ab-dev-handle" id="ab-dev-handle" style="display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid currentColor;border-radius:12px;background:transparent;color:var(--text);font-size:13px;text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M22 2 2 10l7 3 3 7 3-5 5 4z"/></svg>Telegram</button>
           <button type="button" class="ab-dev-handle" id="ab-dev-wa" style="display:inline-flex;align-items:center;gap:7px;padding:10px 14px;border:1px solid currentColor;border-radius:12px;background:transparent;color:var(--text);font-size:13px;text-decoration:none"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20l1-4a9 9 0 1 1 4 4z"/><path d="M9 8c-3 3 3 9 6 6l-2-2-1 1-3-3 1-1z"/></svg>WhatsApp</button>
-        </div><div style="margin-top:9px;font-size:12px;color:var(--text)">@founder_mk &nbsp;·&nbsp; +48 698 528 066</div>
+        </div><div style="margin-top:9px;font-size:12px;color:var(--text)">@founder_mk</div>
       </div>
 
       <!-- Data sources ───────────────────────── -->
