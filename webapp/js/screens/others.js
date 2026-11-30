@@ -9,6 +9,7 @@ const OthersScreen = (function () {
   function _T(lat, cyr, ru, en) { return _resolveT(lat, cyr, ru, en, _lang); }
 
   const ITEMS = [
+    { id:'ramadan', icon:'date_range', label:()=>_lang==='uz'?'Ramazon':'Ramadan — Coming soon', open:()=>window.App.navigate('screen-ramadan') },
     { id:'qibla', icon:'explore', label:()=>_T("Qibla yo'nalishi",'Қибла йўналиши','Направление Киблы','Qibla direction'), open:l=>{ QiblaScreen.load(l); window.App.navigate('screen-qibla'); } },
     { id:'mosques', icon:'mosque', label:()=>_T('Yaqin masjidlar','Яқин масжидлар','Ближайшие мечети','Nearby mosques'), open:l=>{ MosquesScreen.load(l); window.App.navigate('screen-mosques'); } },
     { id:'hadith', icon:'import_contacts', label:()=>_T('Hadislar','Ҳадислар','Хадисы','Hadith'), open:l=>{ HadithScreen.load(l); window.App.navigate('screen-hadith'); } },

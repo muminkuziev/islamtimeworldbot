@@ -192,6 +192,8 @@ const DashboardScreen = (function () {
     _el = document.getElementById('screen-dashboard');
     if (!_el) return;
     _el.innerHTML = _buildHTML();
+    const ram=document.createElement('button');ram.type='button';ram.textContent=_lang==='uz'?'Ramazon 1448 • 2027 — taqvim va ibodatlar':'Ramadan — Coming soon';ram.style.cssText='display:block;width:calc(100% - 32px);margin:12px 16px;padding:16px;border:1px solid #C9B078;border-radius:16px;background:var(--card,var(--bg));color:var(--text);font-weight:600;';ram.onclick=()=>window.App.navigate('screen-ramadan');
+    const host=_el.firstElementChild||_el;host.prepend(ram);
     _bindEvents();
     _updateDate();
     _loadCity();

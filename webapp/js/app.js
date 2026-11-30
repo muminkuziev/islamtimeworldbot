@@ -51,7 +51,7 @@
   const MORE_SCREENS = new Set([
     'screen-others','screen-settings','screen-qibla','screen-calendar','screen-hadith',
     'screen-duas','screen-dhikr','screen-names','screen-shahodat','screen-haramayn',
-    'screen-qazo','screen-monthly-calendar'
+    'screen-qazo','screen-monthly-calendar','screen-ramadan'
   ]);
   const ONBOARDING_SCREENS = new Set(['screen-splash','screen-language','screen-mazhab','screen-location']);
 
@@ -140,6 +140,14 @@
     const current = document.querySelector('.screen.active');
 
     if (!next) return;
+    if(screenId==='screen-ramadan'){
+      next.replaceChildren();
+      const f=document.createElement('iframe');
+      f.title='Ramazon'; f.src='assets/ramadan/index.html'; f.setAttribute('allow','geolocation'); f.style.cssText='border:0;width:100%;height:100%;flex:1;min-height:0;';
+      if(state.lang==='uz')next.append(f);
+      else {const b=document.createElement('button');b.textContent='Ramazon — Tez kunda / Coming soon';b.style.cssText='margin:24px;padding:20px;';b.onclick=()=>navigate('screen-others');next.append(b);}
+    }
+    if(state.currentScreen==='screen-ramadan'&&screenId!=='screen-ramadan')document.getElementById('screen-ramadan').replaceChildren();
     // Back buttons and deep links may enter Qibla without a manual load call.
     // activate is idempotent for callers that already loaded this language.
     if (screenId === 'screen-qibla') QiblaScreen.activate(state.lang);
