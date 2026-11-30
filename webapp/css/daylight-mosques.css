@@ -126,3 +126,6 @@ html[data-theme="light"] #app #screen-quran{--bg:#f7f4ec;--surface:#fffdf7;--sur
 @media(prefers-reduced-motion:reduce){#app #screen-quran .q-premium-bar{animation:none}}
 #app #screen-quran :is(.q-audio-avatar,.q-translit-toggle){background:var(--gold-dim)!important;color:var(--gold)!important;border-color:var(--gold)!important}
 #app #screen-quran #quran-waveform{display:none!important}
+
+#app #screen-quran .q-audio-avatar{display:grid!important;place-items:center;border-radius:50%!important;background:var(--gold-dim)!important;color:var(--gold)!important;box-shadow:none!important;flex-shrink:0}
+#app #screen-quran .q-audio-avatar svg{width:58%;height:58%;display:block}

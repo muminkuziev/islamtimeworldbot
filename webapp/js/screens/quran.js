@@ -710,7 +710,7 @@ const QuranScreen = (function () {
 
           <div class="q-audio-card">
             <div class="q-audio-info">
-              <div class="q-audio-avatar">🎙</div>
+              <div class="q-audio-avatar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2.5" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M9 22h6"/></svg></div>
               <div class="q-audio-meta">
                 <div class="q-audio-name">${_getReciter().name}</div>
                 <div class="q-audio-quality">Murattal · 128kbps</div>
