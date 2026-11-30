@@ -102,3 +102,8 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-dhikr .ig-ring > div{width:152px!important;height:152px!important}
 #app #screen-dhikr .ig-ring .zk-big-num{font-size:clamp(24px,8vw,42px)!important}
 #app #screen-dhikr .zk-personal-screen #ig-tap{width:108px!important;height:108px!important;min-height:108px!important;flex-shrink:0}
+
+#app #screen-dhikr .zk-translit{font-size:17px;font-weight:700;color:var(--text);text-align:center;margin:4px 0}
+#app #screen-dhikr .zk-screen:not(.zk-personal-screen){padding-bottom:16px!important}
+#app #screen-dhikr .zk-screen:not(.zk-personal-screen) .zk-ring-row{flex:1 0 auto!important;min-height:152px}
+#app #screen-dhikr .zk-screen:not(.zk-personal-screen) .zk-btns-row{margin-top:auto;padding-bottom:8px!important}

@@ -6,7 +6,7 @@
      - External (CDN, Telegram SDK)     : network-only
    ================================================================ */
 
-const CACHE = 'islamtime-v92';
+const CACHE = 'islamtime-v93';
 
 const PRECACHE = [
   '/app',

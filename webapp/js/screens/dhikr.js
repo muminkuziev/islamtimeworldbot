@@ -402,7 +402,7 @@ const DhikrScreen = (function () {
 
         <div class="zk-ar-block">
           <div class="zk-ar-big">${z.ar}</div>
-          <div class="zk-uz-small">${_zUz(z)}</div>
+          <div class="zk-translit">${z.tr}</div><div class="zk-uz-small">${_zUz(z)}</div>
         </div>
 
         ${z.id === "k5" ? _goalHTML() : ""}
