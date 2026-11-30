@@ -84,6 +84,7 @@ const ShahodatScreen = (function () {
         <div class="sh-section-label">${_T('Oyatul Kursiy','Оятул Курсии','Аят аль-Курси','Ayat al-Kursi')}</div>
         <div class="sh-card">
           <div class="sh-ar" lang="ar" dir="rtl">اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَنْ ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ</div>
+          <div class="sh-translit" style="text-align:start;line-height:1.8;color:var(--text);margin:14px 0;font-weight:500">Allohu la ilaha illa huval hayyul qoyyum. La ta’xuzuhu sinatuv va la navm. Lahu ma fis-samavati va ma fil-arz. Man zallaziy yashfa’u ’indahu illa bi-iznih. Ya’lamu ma bayna aydiyhim va ma xolfahum. Va la yuhituna bi-shay’im min ’ilmihi illa bima sha’a. Vasi’a kursiyyuhus-samavati val-arz. Va la ya’uduhu hifzuhuma va huval ’aliyyul ’azim.</div>
           <div class="section-quran-verse" data-quran-verse="2:255"></div>
           <audio controls preload="none" style="width:100%;margin:12px 0;color-scheme:light dark" src="https://cdn.islamic.network/quran/audio/128/ar.alafasy/262.mp3"></audio>
           <div class="sh-ref" style="font-size:10px">2:255 · Mishary Rashid Al-Afasy · <a href="https://alquran.cloud/" style="color:inherit">Al Quran Cloud</a></div>
