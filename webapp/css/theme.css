@@ -20,22 +20,22 @@
 
 html[data-theme="dark"] {
   color-scheme:dark;
-  --bg:#091714; --bg-2:#0c1d19;
-  --surface:#10251f; --surface-2:#152e27; --surface-3:#1c3a30; --surface-hover:#224737;
-  --text:#eef8f4; --text-2:#b4cbc1; --text-3:#91afa1;
-  --gold:#67dcb0; --gold-light:#92e6c6; --gold-dark:#4dca9d;
-  --gold-dim:rgba(103,220,176,.12); --gold-border:rgba(103,220,176,.30);
-  --gold-active:rgba(103,220,176,.48); --gold-glow:rgba(55,181,130,.15);
-  --green:#67dcb0; --green-light:#92e6c6;
-  --primary:#67dcb0; --primary-light:#92e6c6; --primary-dark:#4dca9d; --primary-tint:#183c2e;
-  --text-gold:#8be6c3; --border:#294338; --border-gold:#39765b;
+  --bg:#19191B; --bg-2:#202022;
+  --surface:#252527; --surface-2:#303032; --surface-3:#393633; --surface-hover:#403C33;
+  --text:#E8E6E1; --text-2:#B5B2AC; --text-3:#A3A3A3;
+  --gold:#C9B078; --gold-light:#E0C990; --gold-dark:#B39A60;
+  --gold-dim:rgba(201,176,120,.12); --gold-border:rgba(201,176,120,.30);
+  --gold-active:rgba(201,176,120,.48); --gold-glow:rgba(173,144,83,.15);
+  --green:#C9B078; --green-light:#E0C990;
+  --primary:#C9B078; --primary-light:#E0C990; --primary-dark:#B39A60; --primary-tint:#39352B;
+  --text-gold:#D5BC83; --border:#514B3E; --border-gold:#756749;
   --shadow-sm:0 2px 8px rgba(0,0,0,.13); --shadow-md:0 4px 20px rgba(0,0,0,.18);
   --shadow-lg:0 8px 40px rgba(0,0,0,.25); --shadow-gold:0 4px 24px rgba(0,0,0,.20);
-  --ref-green:#67dcb0; --ref-green-dark:#92e6c6; --ref-green-soft:#183c2e;
-  --ref-ink:#eef8f4; --ref-muted:#b4cbc1; --ref-line:#294338; --ref-shadow:var(--shadow-md);
-  --rp-green:#67dcb0; --rp-dark:#eef8f4; --rp-muted:#b4cbc1; --rp-line:#294338;
-  --rp-bg:#091714; --rp-shadow:var(--shadow-md);
-  --theme-action:#087450; --theme-action-hover:#096344;
+  --ref-green:#C9B078; --ref-green-dark:#E0C990; --ref-green-soft:#39352B;
+  --ref-ink:#E8E6E1; --ref-muted:#B5B2AC; --ref-line:#514B3E; --ref-shadow:var(--shadow-md);
+  --rp-green:#C9B078; --rp-dark:#E8E6E1; --rp-muted:#B5B2AC; --rp-line:#514B3E;
+  --rp-bg:#19191B; --rp-shadow:var(--shadow-md);
+  --theme-action:#80652E; --theme-action-hover:#705726;
 }
 
 html[data-theme="dark"],html[data-theme="dark"] body,
@@ -109,21 +109,21 @@ html[data-theme="dark"] #app :is(
 /* Arabic is especially clear in the Quran reader and religious detail cards. */
 html[data-theme="dark"] #app :is(.q-daily-ar,.q-sura-title-ar,.quran-arabic,.quran-verse-ar,.q-ayah-ar,.q-verse-ar,
   .pm-ayah-ar,.qb-verse-ar,.du-ar,.du-arabic,.du-detail-ar,.hd-ar,.hd-arabic,.zk-ar,.zk-arabic,.zk-row-ar,
-  .nm-card-ar,.nm-det-ar,.hc-ar-text,.sh-ar) { color:#edfff6!important; text-shadow:none!important; }
+  .nm-card-ar,.nm-det-ar,.hc-ar-text,.sh-ar) { color:#E8E6E1!important; text-shadow:none!important; }
 
 /* Keep the source photographs intact; apply a designed dark scrim. */
 html[data-theme="dark"] #app .q-header::after,
 html[data-theme="dark"] #app :is(.qb-hdr .nm-tile-ov,.ms-hdr .nm-tile-ov,
   .hd-hdr--photo .nm-tile-ov,.zk-hdr-ov,.du-hdr .nm-tile-ov,.nm-header .nm-tile-ov,
   .st-header .nm-tile-ov,.hc-hdr .nm-tile-ov) {
-  background:linear-gradient(90deg,rgba(9,23,20,.97),rgba(9,23,20,.79) 59%,rgba(9,23,20,.18))!important;
+  background:linear-gradient(90deg,rgba(25,25,27,.97),rgba(25,25,27,.79) 59%,rgba(25,25,27,.18))!important;
 }
 html[data-theme="dark"][dir="rtl"] #app .q-header::after,
 html[data-theme="dark"][dir="rtl"] #app .zk-hdr-ov,
 html[data-theme="dark"][dir="rtl"] #app .ms-hdr .nm-tile-ov,
 html[data-theme="dark"][dir="rtl"] #app .hd-hdr--photo .nm-tile-ov { transform:scaleX(-1); }
 html[data-theme="dark"] #app :is(.ot-header,.sh-header,.hl-header,.qz-header,.mc-header) {
-  background:linear-gradient(90deg,rgba(9,23,20,.97),rgba(9,23,20,.72)),url('../assets/reference-ui/mosque-hero.png') center 48%/cover no-repeat!important;
+  background:linear-gradient(90deg,rgba(25,25,27,.97),rgba(25,25,27,.72)),url('../assets/reference-ui/mosque-hero.png') center 48%/cover no-repeat!important;
 }
 html[data-theme="dark"] #app :is(.qb-verse-intro,.ms-verse,.q-hero-verse,.q-hero-reference,.pm-hero-verse) { color:var(--text)!important; }
 html[data-theme="dark"] #app :is(.qb-verse-intro span,.ms-verse span,.q-hero-verse span,.pm-hero-verse span) { color:var(--text-2)!important; }
@@ -154,7 +154,7 @@ html[data-theme="dark"] #app :is(.pm-row--next,.mc-row-today td,.q-qori-card.act
   background:var(--primary-tint)!important; border-color:var(--border-gold)!important;
 }
 html[data-theme="dark"] #app :is(.pm-banner,.pm-card--gold,.pm-card--green,.qz-total-card) {
-  background:linear-gradient(135deg,#153a2b,#10251f)!important; border-color:var(--border-gold)!important;
+  background:linear-gradient(135deg,#39352B,#252527)!important; border-color:var(--border-gold)!important;
 }
 html[data-theme="dark"] #app .db-hadith-card { background:linear-gradient(135deg,#2b291a,#20251b)!important; border-color:#71613a!important; }
 html[data-theme="dark"] #app .db-hadith-arrow { color:var(--text)!important; }
@@ -188,7 +188,7 @@ html[data-theme="dark"] #app :is(.ls-card,.mz-card,.lc-feat,.zk-modal-box,.zk-go
 html[data-theme="dark"] #app :is(.ls-card--on,.mz-card--on,.zk-row-done) { background:var(--primary-tint)!important; border-color:var(--border-gold)!important; }
 html[data-theme="dark"] #app :is(.ls-name,.ls-botname,.mz-name,.mz-title,.lc-title,.lc-heading,.zk-ar-row,.zk-ar-big,.zk-big-num) { color:var(--text)!important; }
 html[data-theme="dark"] #app :is(.ls-sub,.ls-sg,.ls-sc,.ls-sa,.mz-subtitle,.mz-mintaqa,.lc-subtitle,.lc-desc,.lc-feat-txt,.lc-btn-skip,.zk-list-hint,.zk-uz-small,.zk-today-lbl,.zk-h-ar) { color:var(--text-2)!important; }
-html[data-theme="dark"] #app :is(.ls-ov,.mz-ov,.lc-ov) { background:linear-gradient(180deg,rgba(9,23,20,.30),var(--bg))!important; }
+html[data-theme="dark"] #app :is(.ls-ov,.mz-ov,.lc-ov) { background:linear-gradient(180deg,rgba(25,25,27,.30),var(--bg))!important; }
 html[data-theme="dark"] #app :is(.ls-btn,.mz-btn,.lc-btn-main,.btn-primary,.zk-tap,.zk-toggle.zk-on,.nm-zkr-plus) { color:#fff!important; background:var(--theme-action)!important; }
 html[data-theme="dark"] #app :is(.ls-btn-lbl,.mz-btn-lbl,.zk-tap .zk-ar-big) { color:#fff!important; }
 html[data-theme="dark"] #app :is(.ls-divider,.mz-divider,.lc-divider) { background:var(--border)!important; }
@@ -219,13 +219,13 @@ html[data-theme="dark"] #app .du-save-btn:not(.saved) { background:var(--theme-a
 html[data-theme="dark"] #app :is(.du-detail-ar,.hd-detail-ar,.du-detail-translit,.du-card-translit) { background:var(--surface-2)!important; }
 /* These exact legacy ink declarations appear in calendar event details and
    weather cells. Rebind their ink, without altering status colors or content. */
-html[data-theme="dark"] #app [style*="color:#16212B" i] { color:var(--text)!important; }
+html[data-theme="dark"] #app [style*="color:#302D28" i] { color:var(--text)!important; }
 html[data-theme="dark"] #app [style*="color:rgba(22,33,43" i] { color:var(--text-2)!important; }
-html[data-theme="dark"] #app [style*="color:#16794A" i] { color:var(--primary)!important; }
+html[data-theme="dark"] #app [style*="color:#80652E" i] { color:var(--primary)!important; }
 html[data-theme="dark"] #app .qb-compass-stack svg text { fill:var(--text-2)!important; }
-html[data-theme="dark"] #app .qb-compass-stack svg text[fill="#16794A"] { fill:var(--primary)!important; }
+html[data-theme="dark"] #app .qb-compass-stack svg text[fill="#80652E"] { fill:var(--primary)!important; }
 html[data-theme="dark"] #app #qb-bg stop { stop-color:#18372c; }
-html[data-theme="dark"] #app .qb-compass-stack svg circle[fill="#F6FAF8"] { fill:var(--surface-2); }
+html[data-theme="dark"] #app .qb-compass-stack svg circle[fill="#FFFDF7"] { fill:var(--surface-2); }
 
 /* Screenshot QA: remove remaining light shells and give photo captions and
    utility controls the same contrast as the main night cards. */
@@ -244,7 +244,7 @@ html[data-theme="dark"] #app :is(.du-ar-sub,.hd-ar-sub,.nm-title-ar,.nm-zikr-tot
 html[data-theme="dark"] #app :is(.nm-zikr-lbl,.qb-badge-dir,.pm-hdr-date,.pm-hdr-meta) { color:var(--text-2)!important; }
 html[data-theme="dark"] #app .db-hadith-icon { background:var(--theme-action)!important; }
 html[data-theme="dark"] #app .hd-chapter-hdr { opacity:1; }
-html[data-theme="dark"] #app .hc-sel-num { color:rgba(103,220,176,.3)!important; }
+html[data-theme="dark"] #app .hc-sel-num { color:rgba(201,176,120,.3)!important; }
 html[data-theme="dark"] .app-nav-item:not(.active) .app-nav-icon img {
   filter:brightness(0) saturate(100%) invert(84%) sepia(12%) saturate(428%) hue-rotate(97deg)!important;
 }

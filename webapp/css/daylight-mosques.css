@@ -135,3 +135,9 @@ html[data-theme="light"] #app #screen-quran{--bg:#f7f4ec;--surface:#fffdf7;--sur
 #app #screen-quran .q-audio-btns .q-audio-play{background:transparent!important;box-shadow:none!important;color:var(--gold)!important;border:2px solid var(--gold)!important}
 #app #screen-quran .q-audio-play svg{width:26px;height:26px}
 #app #screen-quran .q-audio-btn:disabled{opacity:.35}
+
+/* Global Premium Gold palette, preserving geometry and semantic status colors. */
+html:not([data-theme="dark"]){--bg:#F7F4EC;--bg-2:#F1ECE1;--surface:#FFFDF7;--surface-2:#F5F0E5;--surface-3:#EEE8DA;--surface-hover:#E8DFCD;--text:#302D28;--text-2:#706B62;--text-3:#81796D;--primary:#80652E;--gold:#80652E;--gold-light:#AD9053;--gold-dark:#705726;--green:#80652E;--green-light:#AD9053;--primary-tint:#EEE5CF;--border:#DDD4C2;--border-gold:#B9A77E;--ref-green:#80652E;--ref-green-dark:#705726;--ref-green-soft:#EEE5CF;--rp-green:#80652E;--rp-bg:#F7F4EC;--theme-action:#80652E}
+html[data-theme="dark"]{--bg:#19191B;--surface:#252527;--primary:#C9B078;--gold:#C9B078;--text:#E8E6E1;--text-2:#B5B2AC;--theme-action:#80652E}
+html body,html #app{background:var(--bg);color:var(--text)}
+#app :is(.bottom-nav,.nav-bar,.tab-bar,#bottom-nav){background:var(--surface)!important;border-color:var(--border)!important}

@@ -69,11 +69,11 @@ test('native status and navigation controls contrast with day and night backgrou
     SystemAppearance: { setTheme: value => { appearances.push(value.dark); } },
   } });
   assert.equal(styles.at(-1), 'LIGHT');
-  assert.equal(colors.at(-1), '#FFFFFF');
+  assert.equal(colors.at(-1), '#F7F4EC');
   assert.equal(appearances.at(-1), false);
   b.engine.setMode('night');
   assert.equal(styles.at(-1), 'DARK');
-  assert.equal(colors.at(-1), '#091714');
+  assert.equal(colors.at(-1), '#19191B');
   assert.equal(appearances.at(-1), true);
   b.engine.setMode('day');
   assert.equal(styles.at(-1), 'LIGHT');

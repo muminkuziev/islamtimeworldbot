@@ -13,8 +13,8 @@
     tg.expand();
     tg.enableClosingConfirmation();
     try { tg.disableVerticalSwipes(); }      catch (_) {}
-    try { tg.setHeaderColor(document.documentElement.dataset.theme === 'dark' ? '#091714' : '#FFFFFF'); }    catch (_) {}
-    try { tg.setBackgroundColor(document.documentElement.dataset.theme === 'dark' ? '#091714' : '#FFFFFF'); } catch (_) {}
+    try { tg.setHeaderColor(document.documentElement.dataset.theme === 'dark' ? '#19191B' : '#F7F4EC'); }    catch (_) {}
+    try { tg.setBackgroundColor(document.documentElement.dataset.theme === 'dark' ? '#19191B' : '#F7F4EC'); } catch (_) {}
   }
 
   /* Allow passive touch scroll in WebView */

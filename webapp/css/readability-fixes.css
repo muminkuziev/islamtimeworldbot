@@ -9,8 +9,8 @@ html[data-theme="light"] #app #screen-prayer .pm-content {
 html[data-theme="dark"] #app #screen-prayer,
 html[data-theme="dark"] #app #screen-prayer .screen-inner,
 html[data-theme="dark"] #app #screen-prayer .pm-content {
-  background:#091714!important;
-  color:#eef8f4!important;
+  background:#19191B!important;
+  color:#E8E6E1!important;
 }
 /* The weather and air quality templates still contain legacy translucent dark
    tiles and hard-coded ink. They must be bound to the selected theme. */
@@ -28,19 +28,19 @@ html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:rgba(22,
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:rgba(22,33,43" i] {
   color:#b6d4c7!important;
 }
-html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#16212B" i] {
+html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#302D28" i] {
   color:#edf8f2!important;
 }
-html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#16212B" i] {
+html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#302D28" i] {
   color:#172c26!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#4fcfa0" i] {
   color:#06724c!important;
 }
-html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#16794A" i] {
+html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#80652E" i] {
   color:#73e6ae!important;
 }
-html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#16794A" i] {
+html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#80652E" i] {
   color:#076840!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content .pm-section-lbl {

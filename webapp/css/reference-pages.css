@@ -16,7 +16,7 @@
 
 /* Photo-led headers, matching the supplied Quran / prayer references. */
 #screen-duas .du-hdr,#screen-names .nm-header,#screen-settings .st-header,
-#screen-calendar .hc-hdr { position:relative; overflow:hidden; min-height:190px; border-radius:0 0 24px 24px; background:#eef8f4; box-shadow:var(--rp-shadow); }
+#screen-calendar .hc-hdr { position:relative; overflow:hidden; min-height:190px; border-radius:0 0 24px 24px; background:#E8E6E1; box-shadow:var(--rp-shadow); }
 #screen-duas .du-hdr::before,#screen-names .nm-header::before,
 #screen-settings .st-header::before,#screen-calendar .hc-hdr::before { content:""; position:absolute; inset:0; background:url('../assets/reference-ui/makkah-hero.png') 58% 46%/cover no-repeat; }
 #screen-duas .nm-tile-bg,#screen-names .nm-tile-bg,#screen-settings .nm-tile-bg,#screen-calendar .nm-tile-bg { display:none!important; }

@@ -502,7 +502,7 @@ html[data-theme="dark"] #screen-prayer .pm-daily-tabs button.active { color:#052
   font-size: 11px;
   line-height: 1.45;
   font-weight: 600;
-  color: rgba(22, 121, 74, .88);
+  color: rgba(128,101,46, .88);
 }
 .section-quran-verse .verified-verse-copy {
   display: -webkit-box !important;

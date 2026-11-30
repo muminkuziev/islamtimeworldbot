@@ -335,7 +335,7 @@ html[data-theme="dark"] #app #screen-qibla .qb-map-v7-source,
 html[data-theme="dark"] #app #screen-qibla .qb-map-marker small {
   color:#e9fff5;
   background:rgba(7,43,34,.9);
-  border-color:rgba(103,220,176,.22);
+  border-color:rgba(201,176,120,.22);
 }
 
 @media (max-width:370px) {
