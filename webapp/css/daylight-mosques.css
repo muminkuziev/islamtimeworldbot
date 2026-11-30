@@ -141,3 +141,7 @@ html:not([data-theme="dark"]){--bg:#F7F4EC;--bg-2:#F1ECE1;--surface:#FFFDF7;--su
 html[data-theme="dark"]{--bg:#19191B;--surface:#252527;--primary:#C9B078;--gold:#C9B078;--text:#E8E6E1;--text-2:#B5B2AC;--theme-action:#80652E}
 html body,html #app{background:var(--bg);color:var(--text)}
 #app :is(.bottom-nav,.nav-bar,.tab-bar,#bottom-nav){background:var(--surface)!important;border-color:var(--border)!important}
+
+/* Keep nested play/pause SVG visible in both themes. */
+#app #screen-quran #quran-play-btn #quran-play-icon{color:var(--gold)!important;display:flex!important;align-items:center;justify-content:center;width:26px;height:26px;opacity:1!important}
+#app #screen-quran #quran-play-icon svg{color:var(--gold)!important;stroke:currentColor!important;display:block!important;width:26px!important;height:26px!important;flex-shrink:0;visibility:visible!important;opacity:1!important}
