@@ -78,3 +78,18 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-dhikr .zk-screen:not(.zk-personal-screen) > *{flex-shrink:0}
 #app #screen-dhikr .zk-ring-row{flex:0 0 auto!important;padding-block:4px!important}
 #app #screen-dhikr .zk-btns-row{flex-shrink:0!important;padding-bottom:12px!important}
+
+/* Compact both counter layouts. */
+#app #screen-dhikr .zk-screen .zk-hdr{min-height:90px!important;height:90px!important;padding:8px 12px!important}
+#app #screen-dhikr .zk-ar-block{padding:8px 12px!important;margin:0!important}
+#app #screen-dhikr .zk-ring-row svg{width:132px!important;height:132px!important}
+#app #screen-dhikr .zk-goal-row,#app #screen-dhikr .zk-ms-row{padding-block:4px!important;margin-block:0!important}
+#app #screen-dhikr .zk-screen .zk-tap{width:96px!important;height:96px!important;min-height:96px!important}
+#app #screen-dhikr .zk-personal-screen .ig-header{padding:6px 12px!important}
+#app #screen-dhikr .zk-personal-screen .ig-ar{padding:2px 12px!important}
+#app #screen-dhikr .zk-personal-screen .ig-ar div{font-size:25px!important}
+#app #screen-dhikr .zk-personal-screen .ig-ar p{margin:2px 0!important}
+#app #screen-dhikr .zk-personal{padding:2px 12px 8px!important}
+#app #screen-dhikr .zk-personal > div{margin-block:4px!important}
+#app #screen-dhikr .zk-personal > div:nth-child(2){width:112px!important}
+#app #screen-dhikr .zk-personal-screen{padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))!important}
