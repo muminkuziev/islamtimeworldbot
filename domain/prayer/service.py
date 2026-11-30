@@ -383,6 +383,7 @@ class PrayerService:
         return {
             "city":    geo_data.get("city", ""),
             "country": geo_data.get("country", ""),
+            "country_code": geo_data.get("country_code", ""),
             "month":   month,
             "year":    year,
             "days":    days,

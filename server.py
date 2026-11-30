@@ -2138,6 +2138,12 @@ async def api_prayer_times_month(
     return JSONResponse(data)
 
 
+@app.get("/api/ramadan/fitr")
+async def api_ramadan_fitr(country: str = Query(..., pattern="^[A-Za-z]{2}$"), year: int = Query(2027, ge=2025, le=2100)):
+    from domain.ramadan.fitr import fitr
+    return JSONResponse(await fitr(country, year))
+
+
 @app.get("/api/ramadan/announcement")
 async def api_ramadan_announcement(country: str = Query(..., pattern="^[A-Za-z]{2}$"), year: int = Query(2027, ge=2025, le=2100)):
     from domain.ramadan.announcements import announcement
