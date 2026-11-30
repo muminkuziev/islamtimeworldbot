@@ -725,11 +725,11 @@ const QuranScreen = (function () {
               <span id="quran-time-dur">--:--</span>
             </div>
             <div class="q-audio-btns">
-              <button class="q-audio-btn" id="quran-prev-btn" ${_surahIdx===0?'disabled':''}>◀</button>
+              <button class="q-audio-btn" id="quran-prev-btn" ${_surahIdx===0?'disabled':''}>${_goldIcon('prev')}</button>
               <button class="q-audio-play" id="quran-play-btn">
-                <span id="quran-play-icon">▶</span>
+                <span id="quran-play-icon">${_goldIcon('play')}</span>
               </button>
-              <button class="q-audio-btn" id="quran-next-btn" ${_surahIdx===SURAHS.length-1?'disabled':''}>▶</button>
+              <button class="q-audio-btn" id="quran-next-btn" ${_surahIdx===SURAHS.length-1?'disabled':''}>${_goldIcon('next')}</button>
               <button class="q-audio-btn q-audio-repeat" id="quran-repeat-btn" aria-label="${_modeLabel()}" title="${_modeLabel()}">${_modeIcon()}</button>
             </div>
           </div>
@@ -882,7 +882,11 @@ const QuranScreen = (function () {
   let _activeAyah = 0;
   let _playMode = 'once';
   try { const m=localStorage.getItem('quran_play_mode'); if(['once','repeat','next'].includes(m)) _playMode=m; } catch {}
-  function _modeIcon() { return {once:'&#9632;',repeat:'&#8635;1',next:'&#8649;'}[_playMode]; }
+  function _goldIcon(kind) {
+    const paths={prev:'<path d="M5 5v14M19 5 8 12l11 7z"/>',next:'<path d="M19 5v14M5 5l11 7-11 7z"/>',play:'<path d="m9 5 11 7-11 7z"/>',pause:'<circle cx="12" cy="12" r="9"/><path d="M10 9v6M14 9v6"/>',repeat:'<path d="M3 10V7a3 3 0 0 1 3-3h14m-4-3 4 3-4 3M21 14v3a3 3 0 0 1-3 3H4m4-3-4 3 4 3M12 10v5"/>',once:'<rect x="6" y="6" width="12" height="12" rx="2"/>',sequence:'<path d="M3 6h12M3 12h12M3 18h8m6-4 4 4-4 4"/>'};
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[kind]||paths.play}</svg>`;
+  }
+  function _modeIcon() { return _goldIcon({once:'once',repeat:'repeat',next:'sequence'}[_playMode]); }
   function _modeLabel() {
     const labels={uz:['Bir marta','Takrorlash','Ketma-ket'],ru:['Один раз','Повтор','По порядку'],en:['Play once','Repeat surah','Play next']};
     return (labels[_lang]||labels.en)[['once','repeat','next'].indexOf(_playMode)];
@@ -961,8 +965,8 @@ const QuranScreen = (function () {
     const icon = el.querySelector('#quran-play-icon');
     const btn  = el.querySelector('#quran-play-btn');
     if (!icon) return;
-    if (state==='play')  { icon.textContent='▶'; btn?.classList.remove('loading'); }
-    if (state==='pause') { icon.textContent='Ⅱ'; btn?.classList.remove('loading'); }
+    if (state==='play')  { icon.innerHTML=_goldIcon('play'); btn?.classList.remove('loading'); }
+    if (state==='pause') { icon.innerHTML=_goldIcon('pause'); btn?.classList.remove('loading'); }
     if (state==='load')  { icon.textContent='···'; btn?.classList.add('loading'); }
   }
 
