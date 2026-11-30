@@ -279,7 +279,7 @@ const MosquesScreen = (function () {
     const controller = new AbortController();
     _controller = controller;
     const requestId = ++_requestId;
-    const timeout = setTimeout(() => controller.abort(), 18000);
+    const timeout = setTimeout(() => controller.abort(), 35000);
     _loadError = false;
     _notFound = false;
     _noLocation = false;
@@ -310,10 +310,10 @@ out center tags;`.trim();
          Render egress path can never hold the mobile UI for 25 seconds. */
       const backendController = new AbortController();
       const abortBackend = () => backendController.abort();
-      const backendTimer = setTimeout(abortBackend, 7000);
+      const backendTimer = setTimeout(abortBackend, 23000);
       controller.signal.addEventListener('abort', abortBackend, { once: true });
       try {
-        const resp = await fetch('/api/mosques/nearby?' + params.toString(), {
+        const resp = await fetch((window.Capacitor?.isNativePlatform?.() ? 'https://islamtimeworldbot-dbup.onrender.com' : '') + '/api/mosques/nearby?' + params.toString(), {
           method: 'GET',
           headers: { 'Accept': 'application/json' },
           signal: backendController.signal,
