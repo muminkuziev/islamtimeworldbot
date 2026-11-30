@@ -1376,9 +1376,17 @@ async def lifespan(app: FastAPI):
     if os.getenv("ISLAMTIME_QA_MODE") != "1" and _is_production():
         await _init_bot()                             # webhook + commands (prod only)
     notif_task = asyncio.create_task(_notification_scheduler()) if scheduler_on else None
+    from domain.ramadan.announcements import refresh_loop
+    moon_task = asyncio.create_task(refresh_loop()) if scheduler_on else None
     print(f"[OK] Server ready — uptime tracking started", flush=True)
     print("[OK] Application startup complete", flush=True)
     yield
+    if moon_task:
+        moon_task.cancel()
+        try:
+            await moon_task
+        except asyncio.CancelledError:
+            pass
     if notif_task:
         notif_task.cancel()
         try:
@@ -2128,6 +2136,12 @@ async def api_prayer_times_month(
             status_code=503,
         )
     return JSONResponse(data)
+
+
+@app.get("/api/ramadan/announcement")
+async def api_ramadan_announcement(country: str = Query(..., pattern="^[A-Za-z]{2}$"), year: int = Query(2027, ge=2025, le=2100)):
+    from domain.ramadan.announcements import announcement
+    return JSONResponse(await announcement(country, year))
 
 
 @app.get("/api/weather")
