@@ -263,7 +263,7 @@ const DhikrScreen = (function () {
       <div style="position:relative;width:${S}px;height:${S}px;flex-shrink:0">
         <div style="position:absolute;inset:-4px;border-radius:50%;
           box-shadow:0 0 40px rgba(22,121,74,.13),0 0 80px rgba(22,121,74,.07);pointer-events:none"></div>
-        <svg width="${S}" height="${S}" style="transform:rotate(-90deg);position:absolute;inset:0">
+        <svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" style="transform:rotate(-90deg);position:absolute;inset:0">
           <defs>
             <linearGradient id="zkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%"   stop-color="${GOLDD}"/>
