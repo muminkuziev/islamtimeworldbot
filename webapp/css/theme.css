@@ -176,7 +176,7 @@ html[data-theme="dark"] .app-bottom-nav {
 }
 html[data-theme="dark"] .app-nav-item { color:var(--text-2)!important; }
 html[data-theme="dark"] .app-nav-item.active { color:var(--primary)!important; }
-html[data-theme="dark"] .app-nav-item.active .app-nav-icon img { filter:brightness(0) saturate(100%) invert(85%) sepia(43%) saturate(464%) hue-rotate(86deg)!important; }
+html[data-theme="dark"] .app-nav-item.active .app-nav-icon img { filter:var(--premium-icon-filter)!important; }
 html[data-theme="dark"] :is(.st-toast,.ls-wip-toast) { background:var(--surface-3)!important; color:var(--text)!important; border-color:var(--border)!important; }
 html[data-theme="dark"] :is(.hc-modal-overlay,.name-modal-overlay,.quran-overlay,.zk-modal-overlay) { background:rgba(7,6,3,.78)!important; }
 

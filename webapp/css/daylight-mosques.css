@@ -186,3 +186,10 @@ html body,html #app{background:var(--bg);color:var(--text)}
 #app #screen-prayer .screen-inner.q-screen{height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important;padding-bottom:calc(var(--nav-h,64px) + var(--sab,0px) + 24px)!important;box-sizing:border-box}
 #app #screen-prayer .pm-content{height:auto!important;max-height:none!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;padding-bottom:24px!important}
 #app #screen-prayer .pm-qazo-link{flex-shrink:0;min-height:48px;scroll-margin-bottom:24px}
+
+:root{--premium-icon-filter:brightness(0) saturate(100%) invert(59%) sepia(26%) saturate(650%) hue-rotate(5deg) brightness(96%) contrast(89%)}
+html[data-theme="dark"]{--premium-icon-filter:brightness(0) saturate(100%) invert(77%) sepia(25%) saturate(560%) hue-rotate(5deg) brightness(95%) contrast(91%)}
+#app #screen-dashboard .db-cell-icon img,#app #screen-dashboard .db-location-pin img,#app .app-nav-item.active .app-nav-icon img{filter:var(--premium-icon-filter)!important}
+#app #screen-dashboard .db-prayer-chip{height:auto!important;min-height:60px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;overflow:visible!important}
+#app #screen-dashboard .db-prayer-name{display:block!important;visibility:visible!important;opacity:1!important;line-height:1.25!important;height:auto!important;min-height:12px!important;font-size:10px!important;color:var(--text)!important}
+#app #screen-dashboard .db-prayer-chip.active .db-prayer-name{color:#fff!important}

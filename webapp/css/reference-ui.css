@@ -27,7 +27,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 .app-nav-item.active { color:var(--ref-green)!important; background:transparent!important; }
 .app-nav-icon { font-size:24px!important; }
 .app-nav-icon img { display:block; width:25px; height:25px; filter:invert(44%) sepia(10%) saturate(408%) hue-rotate(143deg) brightness(93%); }
-.app-nav-item.active .app-nav-icon img { filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+.app-nav-item.active .app-nav-icon img { filter:var(--premium-icon-filter); }
 .app-nav-label { font-size:10px!important; font-weight:700!important; }
 
 /* ---------- Dashboard ---------- */
@@ -42,7 +42,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-dashboard button.db-location-line:active { opacity:.6; }
 #screen-dashboard button.db-location-line:focus-visible { outline:2px solid currentColor; outline-offset:3px; border-radius:6px; }
 #screen-dashboard .db-location-pin { width:20px!important; height:24px!important; padding:0!important; color:var(--ref-green)!important; background:transparent!important; }
-#screen-dashboard .db-location-pin img { width:20px; height:24px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-dashboard .db-location-pin img { width:20px; height:24px; filter:var(--premium-icon-filter); }
 #screen-dashboard .db-city-name { font-size:15px!important; font-weight:800!important; color:#0b1820!important; letter-spacing:-.35px!important; }
 #screen-dashboard .db-location-date { margin:2px 0 0 28px!important; gap:5px!important; font-size:9px!important; color:#63727a!important; }
 #screen-dashboard .db-date-ar::before { content:'•'; margin-right:5px; }
@@ -75,7 +75,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-dashboard .db-tile-wrap { min-width:0!important; }
 #screen-dashboard .db-cell { min-height:89px!important; padding:8px 4px!important; border:0!important; border-radius:17px!important; background:#fff!important; box-shadow:0 4px 17px rgba(66,53,23,.075)!important; display:flex!important; flex-direction:column!important; align-items:center!important; justify-content:center!important; text-align:center!important; }
 #screen-dashboard .db-cell-icon { width:31px!important; height:31px!important; color:var(--ref-green)!important; background:transparent!important; margin:0 0 5px!important; }
-#screen-dashboard .db-cell-icon img { display:block; width:31px; height:31px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-dashboard .db-cell-icon img { display:block; width:31px; height:31px; filter:var(--premium-icon-filter); }
 #screen-dashboard .db-cell-title { align-self:center!important; margin:0!important; font-size:12px!important; line-height:1.15!important; font-weight:800!important; color:#102229!important; }
 #screen-dashboard .db-cell-sub { align-self:center!important; font-size:8.5px!important; line-height:1.25!important; color:#6f7d82!important; margin-top:3px!important; max-width:104px!important; text-align:center!important; }
 #screen-dashboard .db-hadith-card { position:relative; min-height:87px!important; margin:4px 0 0!important; gap:10px!important; padding:11px 26px 9px 12px!important; border:1px solid #efd89a!important; border-radius:17px!important; background:linear-gradient(135deg,#fffdf5,#fff9e7)!important; box-shadow:none!important; }
@@ -187,10 +187,10 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-quran .q-content { padding:9px 16px 90px!important; background:linear-gradient(#fcfbf8,#fff)!important; }
 #screen-quran .q-search-row { display:flex; align-items:center; gap:8px; margin-bottom:5px; }
 #screen-quran .q-search-box { flex:1; min-height:0!important; height:40px!important; box-sizing:border-box!important; margin-bottom:0!important; border:0!important; border-radius:14px!important; background:#f7f4ed!important; box-shadow:none!important; }
-#screen-quran .q-search-icon img { width:19px; height:19px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-quran .q-search-icon img { width:19px; height:19px; filter:var(--premium-icon-filter); }
 #screen-quran .q-search-input { font-size:10px!important; }
 #screen-quran .q-filter-toggle { width:40px; height:40px; flex:0 0 40px; padding:0; display:grid; place-items:center; border:1px solid var(--ref-line); border-radius:14px; background:#fff; }
-#screen-quran .q-filter-toggle img { width:20px; height:20px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-quran .q-filter-toggle img { width:20px; height:20px; filter:var(--premium-icon-filter); }
 #screen-quran .q-filters-row { gap:6px!important; margin-bottom:5px!important; }
 #screen-quran .q-filter-btn { min-height:32px!important; border-radius:13px!important; background:#fff!important; border:1px solid var(--ref-line)!important; color:#5d7075!important; font-size:8px!important; }
 #screen-quran .q-filter-btn.active { background:var(--ref-green)!important; border-color:var(--ref-green)!important; color:#fff!important; }
@@ -203,7 +203,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-quran .q-banner-title { font-size:11px!important; }
 #screen-quran .q-banner-sub { font-size:8px!important; }
 #screen-quran .q-banner-arrow { width:34px; height:34px; display:grid; place-items:center; border:1px solid var(--ref-green); border-radius:50%; }
-#screen-quran .q-banner-arrow img { width:18px; height:18px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-quran .q-banner-arrow img { width:18px; height:18px; filter:var(--premium-icon-filter); }
 #screen-quran .q-list-heading { display:flex; align-items:center; justify-content:space-between; margin:10px 2px 5px; }
 #screen-quran .q-list-heading strong { color:#10232b; font-size:13px; }
 #screen-quran .q-list-heading span { color:#718087; font-size:9px; }
@@ -228,7 +228,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-qibla .qb-back { visibility:visible!important; width:auto!important; overflow:visible!important; display:flex; align-items:center; gap:4px; color:#10262d!important; font-weight:700!important; font-size:10px!important; }
 #screen-qibla .qb-back img { width:20px; height:20px; transform:rotate(180deg); }
 #screen-qibla #qb-gps-badge { min-width:118px!important; min-height:34px!important; padding:0 12px; display:flex; align-items:center; gap:6px; border:0!important; border-radius:18px; background:#fff!important; box-shadow:var(--ref-shadow)!important; color:#10262d!important; }
-#screen-qibla #qb-gps-badge>img { width:16px; height:16px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-qibla #qb-gps-badge>img { width:16px; height:16px; filter:var(--premium-icon-filter); }
 #screen-qibla #qb-gps-badge .qb-gps-chevron { width:13px; height:13px; margin-left:auto; transform:rotate(90deg); filter:none; }
 #screen-qibla .qb-settings-btn { min-height:34px!important; width:34px; height:34px; display:grid; place-items:center; padding:0; border:1px solid #e9e5dc; border-radius:50%; background:#fff; color:#302711; box-shadow:var(--ref-shadow); }
 #screen-qibla .qb-settings-btn img { width:20px; height:20px; }
@@ -291,7 +291,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-prayer .q-back-btn { justify-self:start; display:flex!important; visibility:visible!important; opacity:1!important; align-items:center; gap:4px; color:#142b32!important; font-size:11px!important; font-weight:700!important; white-space:nowrap; }
 #screen-prayer .q-back-btn img { width:20px; height:20px; transform:rotate(180deg); }
 #screen-prayer .pm-location-pill { justify-self:center; min-height:36px; max-width:168px; padding:6px 11px; display:flex; align-items:center; gap:6px; border:0; border-radius:20px; background:rgba(255,255,255,.95); color:#10252d; box-shadow:var(--ref-shadow); font-size:10px; font-weight:800; white-space:nowrap; }
-#screen-prayer .pm-location-pill img { width:17px; height:17px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-prayer .pm-location-pill img { width:17px; height:17px; filter:var(--premium-icon-filter); }
 #screen-prayer .pm-location-pill span { overflow:hidden; text-overflow:ellipsis; }
 #screen-prayer .pm-location-pill .pm-location-chevron { width:14px; height:14px; flex:0 0 14px; transform:rotate(90deg); filter:none; }
 #screen-prayer .pm-tools-btn { position:relative; top:auto; right:auto; justify-self:end; z-index:4; width:36px; height:36px; padding:0; display:grid; place-items:center; border:1px solid #ebe7df; border-radius:50%; background:#fff; color:#10252d; box-shadow:var(--ref-shadow); }
@@ -320,7 +320,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-prayer .pm-vaqt-list { display:flex!important; flex-direction:column!important; gap:5px!important; }
 #screen-prayer .pm-row { min-height:0!important; height:42px!important; box-sizing:border-box!important; padding:3px 10px 3px 47px!important; border-radius:15px!important; background:#fff!important; border:1px solid #efede7!important; box-shadow:0 4px 14px rgba(70,57,25,.05)!important; position:relative!important; opacity:1!important; }
 #screen-prayer .pm-row::before { display:none!important; }
-#screen-prayer .pm-row-leading { position:absolute; left:13px; top:50%; width:23px; height:23px; transform:translateY(-50%); filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-prayer .pm-row-leading { position:absolute; left:13px; top:50%; width:23px; height:23px; transform:translateY(-50%); filter:var(--premium-icon-filter); }
 #screen-prayer .pm-row--next { background:#f7f3ea!important; border-color:#daccab!important; }
 #screen-prayer .pm-row-info { display:flex; flex-direction:column; justify-content:center; min-width:0; }
 #screen-prayer .pm-row-info small { margin-top:1px; color:#62747a; font-size:8px; line-height:1.1; }
@@ -330,7 +330,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-prayer .pm-row-time--next { color:var(--ref-green)!important; }
 #screen-prayer .pm-row-right { gap:8px!important; }
 #screen-prayer .pm-row-check { width:22px!important; height:22px!important; flex:0 0 22px; }
-#screen-prayer .pm-row-check img { width:14px; height:14px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-prayer .pm-row-check img { width:14px; height:14px; filter:var(--premium-icon-filter); }
 #screen-prayer .pm-row-chevron { width:16px; height:16px; opacity:.62; }
 #screen-prayer .pm-card { margin-top:9px!important; border-radius:18px!important; background:#fff!important; border:1px solid #edeae2!important; box-shadow:var(--ref-shadow)!important; }
 #screen-prayer .pm-card--gold { background:linear-gradient(135deg,#fff,#fbf9f3)!important; }
@@ -352,14 +352,14 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-mosques .ms-back img { width:20px; height:20px; transform:rotate(180deg); }
 #screen-mosques .ms-nav-actions { margin-left:auto; display:flex; align-items:center; gap:8px; }
 #screen-mosques .ms-change-loc { max-width:170px; padding:5px 10px; display:flex; align-items:center; gap:6px; background:#fff!important; border:0!important; min-height:34px!important; border-radius:18px!important; box-shadow:var(--ref-shadow)!important; color:#10252d!important; font-size:9px; font-weight:800; }
-#screen-mosques .ms-change-loc img { width:16px; height:16px; flex:0 0 16px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-mosques .ms-change-loc img { width:16px; height:16px; flex:0 0 16px; filter:var(--premium-icon-filter); }
 #screen-mosques .ms-change-loc span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #screen-mosques .ms-change-loc .ms-location-chevron { width:13px; height:13px; transform:rotate(90deg); filter:none; }
 #screen-mosques .ms-settings-btn { width:34px; height:34px; padding:0; display:grid; place-items:center; border:1px solid #e9e5dc; border-radius:50%; background:#fff; box-shadow:var(--ref-shadow); }
 #screen-mosques .ms-settings-btn img { width:20px; height:20px; }
 #screen-mosques .ms-title { margin-top:12px; font-family:Georgia,'Times New Roman',serif!important; font-size:29px!important; line-height:1!important; letter-spacing:-.8px!important; color:#061b25!important; }
 #screen-mosques .ms-loc { margin-top:5px!important; color:#4a646b!important; font-size:11px!important; font-weight:600; }
-#screen-mosques .ms-loc::before { content:''; display:inline-block; width:15px; height:15px; margin-right:5px; vertical-align:-3px; background:url('../assets/icons/tabler/mosque.svg') center/contain no-repeat; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-mosques .ms-loc::before { content:''; display:inline-block; width:15px; height:15px; margin-right:5px; vertical-align:-3px; background:url('../assets/icons/tabler/mosque.svg') center/contain no-repeat; filter:var(--premium-icon-filter); }
 #screen-mosques .ms-verse { max-width:245px; margin-top:6px; color:#203940; font-size:9px; line-height:1.4; }
 #screen-mosques .ms-verse span { color:#5c7176; }
 #screen-mosques .ms-divider { display:none!important; }
@@ -373,9 +373,9 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-mosques .ms-radius-btn { flex:0 0 auto; min-width:59px; height:30px; padding:0 10px; border:1px solid #ece8df; border-radius:18px; background:#fff; color:#617479; font-size:9px; font-weight:700; }
 #screen-mosques .ms-radius-btn.active { border-color:var(--ref-green); background:var(--ref-green); color:#fff; }
 #screen-mosques .ms-radius-filter { margin-left:auto; color:var(--ref-green-dark); font-size:9px; font-weight:800; white-space:nowrap; }
-#screen-mosques .ms-radius-filter img { width:16px; height:16px; margin-right:4px; vertical-align:middle; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-mosques .ms-radius-filter img { width:16px; height:16px; margin-right:4px; vertical-align:middle; filter:var(--premium-icon-filter); }
 #screen-mosques .ms-found-bar { min-height:36px; margin:0 0 5px; padding:6px 11px; display:flex; align-items:center; gap:8px; border:1px solid #ece8df; border-radius:14px; background:#fdfcfa; color:#40575e; font-size:9px; }
-#screen-mosques .ms-found-bar>img { width:18px; height:18px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-mosques .ms-found-bar>img { width:18px; height:18px; filter:var(--premium-icon-filter); }
 #screen-mosques .ms-found-bar strong { color:var(--ref-green); font-size:12px; }
 #screen-mosques .ms-found-bar .ms-found-info { margin-left:auto; filter:none; opacity:.7; }
 #screen-mosques .ms-list { display:flex!important; flex-direction:column!important; gap:11px!important; }
@@ -392,7 +392,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-mosques .ms-open-line { display:flex; align-items:center; gap:4px; min-height:12px; }
 #screen-mosques .ms-prayer-mini { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
 #screen-mosques .ms-prayer-mini span { min-width:0; padding:4px 3px; display:grid; grid-template-columns:18px 1fr; align-items:center; column-gap:4px; border:1px solid #f0eee8; border-radius:9px; background:#fefdfb; }
-#screen-mosques .ms-prayer-mini img { grid-row:1 / span 2; width:17px; height:17px; filter:invert(38%) sepia(42%) saturate(1150%) hue-rotate(112deg) brightness(88%); }
+#screen-mosques .ms-prayer-mini img { grid-row:1 / span 2; width:17px; height:17px; filter:var(--premium-icon-filter); }
 #screen-mosques .ms-prayer-mini small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; color:#65777c; font-size:6px; }
 #screen-mosques .ms-prayer-mini strong { color:#13272e; font-size:8px; }
 #screen-mosques .ms-facilities { display:flex; gap:3px; overflow:hidden; }
