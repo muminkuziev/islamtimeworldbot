@@ -807,6 +807,7 @@ const QuranScreen = (function () {
           <div class="quran-ayah-header">
             <div class="quran-ayah-num-badge">${num}:${n}</div>
             <div class="quran-ayah-actions">
+              <button class="quran-ayah-icon-btn" data-action="listen" data-n="${n}" aria-label="Play ayah ${n}">&#9654;</button>
               <button class="quran-ayah-icon-btn${isBm?' bm-on':''}"
                       data-action="bm" data-n="${n}" data-sn="${num}">
                 ${isBm?'🔖':'🏷️'}
@@ -832,8 +833,9 @@ const QuranScreen = (function () {
     const source = window.QuranProvider?.getSourceMeta(_lang === 'uz_cyr' ? 'uz' : _lang);
     const attribution = source ? `<div class="quran-source-note">${_esc(source.translator || source.edition || 'quran-uthmani')} · Al-Quran Cloud</div>` : '';
     body.innerHTML = `${attribution}${basmala}<div class="quran-ayahs-list">${ayahsHTML}</div>`;
-    if (_playing && _getReciter().id === "mishary") _markAyah(el,_activeAyah);
+    if (_playing) _markAyah(el,_activeAyah);
 
+    body.querySelectorAll('[data-action="listen"]').forEach(btn => btn.addEventListener("click",()=>{ _initAudio(el,num,Number(btn.dataset.n)); _togglePlay(el); }));
     body.querySelectorAll('[data-action="bm"]').forEach(btn => {
       btn.addEventListener('click', () => {
         const n = parseInt(btn.dataset.n), sn = parseInt(btn.dataset.sn);
@@ -907,7 +909,7 @@ const QuranScreen = (function () {
       }
     }
   }
-  function _initAudio(el, surahNum) {
+  function _initAudio(el, surahNum, selectedAyah = 0) {
     if (_audio) { _audio.pause(); _audio.src = ''; }
     _audio   = new Audio();
     _playing = false;
@@ -917,13 +919,14 @@ const QuranScreen = (function () {
     const count = surah[3];
     const offset = SURAHS.filter(x=>x[0]<surahNum).reduce((a,x)=>a+x[3],0);
     const audio = _audio;
-    _activeAyah = 1;
-    const ayahUrl = n => `https://cdn.islamic.network/quran/audio/128/${reciter.edition}/${offset+n}.mp3`;
-    const synced = reciter.id === 'mishary';
-    audio.src = synced ? ayahUrl(1) : _reciterAudioUrl(surahNum);
+    _activeAyah = selectedAyah || 1;
+    const ayahUrl = n => `https://cdn.islamic.network/quran/audio/128/${reciter.edition || "ar.alafasy"}/${offset+n}.mp3`;
+    const synced = !!selectedAyah || reciter.id === 'mishary';
+    audio.src = synced ? ayahUrl(_activeAyah) : _reciterAudioUrl(surahNum);
     audio.addEventListener('playing',()=>{if(_audio===audio && synced)_markAyah(el,_activeAyah);});
     audio.addEventListener('ended',()=>{
       if(_audio!==audio || !synced)return;
+      if(selectedAyah) { _playing=false; _setPlayIcon(el,"play"); _setWave(el,false); return; }
       if(_activeAyah<count) {
         _activeAyah=_activeAyah<count?_activeAyah+1:1;
         audio.src=ayahUrl(_activeAyah);
