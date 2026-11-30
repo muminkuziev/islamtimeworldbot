@@ -377,7 +377,7 @@ const DhikrScreen = (function () {
     const z    = _zikr;
     if(z.id === "k5") {
       goalState = goalState || _goalLoad();
-      return `<div class="zk-screen zk-personal-screen"><div class="ig-header"><button class="zk-back" id="zk-tb-back">← ${_goalText("Orqaga","Назад","Back")}</button><strong>${_goalText("Istig‘for","Истигфар","Istighfar")}</strong></div><div class="ig-ar"><div lang="ar" dir="rtl">${z.ar}</div><p>${_zUz(z)}</p></div>${_goalHTML()}</div>`;
+      return `<div class="zk-screen zk-personal-screen"><div class="ig-header"><button class="zk-back" id="zk-tb-back">← ${_goalText("Orqaga","Назад","Back")}</button><strong>${_goalText("Istig‘for","Истигфар","Istighfar")}</strong></div><div class="ig-ar"><div lang="ar" dir="rtl">${z.ar}</div><p class="ig-translit">${z.tr}</p><p>${_zUz(z)}</p></div>${_goalHTML()}</div>`;
     }
     const done = _cnt >= z.t;
     const next = z.ms.find(m => _cnt < m) || z.ms[z.ms.length - 1];
