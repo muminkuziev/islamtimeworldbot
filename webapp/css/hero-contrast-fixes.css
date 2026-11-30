@@ -4,7 +4,7 @@
 /* Hadith hero is a bright dawn photo. Use a dedicated, opaque-enough
    surface behind the source-backed 53:3 verse, independent of theme. */
 #app #screen-hadith .hd-hdr--photo .nm-tile-ov {
-  background:linear-gradient(180deg,rgba(4,30,29,.48) 0%,rgba(4,30,29,.36) 43%,rgba(2,25,23,.88) 100%)!important;
+  background:linear-gradient(180deg,rgba(25,20,9,.48) 0%,rgba(25,20,9,.36) 43%,rgba(20,16,7,.88) 100%)!important;
 }
 #app #screen-hadith .hd-hdr .section-quran-verse {
   inset-inline:14px!important;
@@ -13,11 +13,11 @@
   width:calc(100% - 28px)!important;
   box-sizing:border-box!important;
   padding:9px 12px!important;
-  background:rgba(3,33,29,.86)!important;
-  border:1px solid rgba(214,244,228,.28)!important;
+  background:rgba(27,21,9,.86)!important;
+  border:1px solid rgba(241,234,217,.28)!important;
   border-radius:12px!important;
-  box-shadow:0 4px 14px rgba(0,12,12,.24)!important;
-  color:#f6fff8!important;
+  box-shadow:0 4px 14px rgba(9,7,3,.24)!important;
+  color:#fdfbf8!important;
   font-size:12px!important;
   line-height:1.5!important;
   font-weight:700!important;
@@ -25,14 +25,14 @@
   z-index:5!important;
 }
 #app #screen-hadith .hd-hdr .section-quran-verse .verified-verse-copy {
-  color:#f6fff8!important;
+  color:#fdfbf8!important;
   opacity:1!important;
   text-shadow:0 1px 3px rgba(0,0,0,.8)!important;
   overflow-wrap:anywhere;
 }
 #app #screen-hadith .hd-hdr .section-quran-verse small {
   display:block!important;
-  color:#c7efd7!important;
+  color:#ece2ca!important;
   font-size:10px!important;
   font-weight:650!important;
   opacity:1!important;
@@ -40,7 +40,7 @@
   text-shadow:0 1px 3px rgba(0,0,0,.75)!important;
 }
 #app #screen-hadith .hd-chapter-hdr {
-  color:#20634b!important;
+  color:#614e22!important;
 }
 
 /* The 20:8 translation used to end under the light photo/search seam. Make
@@ -55,13 +55,13 @@
   bottom:0!important;
 }
 #app #screen-names .nm-header .nm-tile-ov {
-  background:linear-gradient(90deg,rgba(4,27,23,.95),rgba(4,27,23,.82) 66%,rgba(4,27,23,.58))!important;
+  background:linear-gradient(90deg,rgba(23,19,8,.95),rgba(23,19,8,.82) 66%,rgba(23,19,8,.58))!important;
 }
 #app #screen-names .nm-header .section-quran-verse {
   margin:8px 0 13px!important;
   padding:9px 11px!important;
-  background:rgba(3,34,29,.77)!important;
-  border:1px solid rgba(225,250,239,.22)!important;
+  background:rgba(27,22,10,.77)!important;
+  border:1px solid rgba(246,241,229,.22)!important;
   border-radius:10px!important;
   font-size:12px!important;
   line-height:1.5!important;
@@ -74,7 +74,7 @@
   font-weight:700!important;
 }
 #app #screen-names .nm-header .section-quran-verse small {
-  color:#c7efdb!important;
+  color:#ece2ca!important;
   font-size:10px!important;
   font-weight:650!important;
   opacity:1!important;

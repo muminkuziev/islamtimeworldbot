@@ -163,7 +163,7 @@ html[data-theme="dark"] #app .db-prayer-chip.active { color:#fff!important; }
 html[data-theme="dark"] #app .pm-daily-tabs span { color:var(--text-2); }
 html[data-theme="dark"] #app .mc-table th { background:var(--surface-2)!important; color:var(--text-2)!important; }
 html[data-theme="dark"] #app .mc-table td { border-color:var(--border)!important; }
-html[data-theme="dark"] #app .qb-compass-stack { background:rgba(14,39,30,.9)!important; border-color:var(--border-gold)!important; }
+html[data-theme="dark"] #app .qb-compass-stack { background:rgba(39,32,14,.9)!important; border-color:var(--border-gold)!important; }
 html[data-theme="dark"] #app .qb-calibrate-tip img { mix-blend-mode:normal; border-radius:8px; }
 
 /* Only monochrome interface symbols are recolored. Photography, map tiles,
@@ -172,13 +172,13 @@ html[data-theme="dark"] #app img[src*="assets/icons/tabler/"] { filter:brightnes
 html[data-theme="dark"] #app :is(.db-prayer-chip.active,.q-tab-btn.active,.q-tab.active,.qb-tab.active,.ms-tab.active,
   .du-tab.active,.hd-tab.active,.hc-tab.active,.zk-list-tab.active,.ms-card-route,.db-hadith-icon,.db-next-time-line) img[src*="assets/icons/tabler/"] { filter:brightness(0) invert(1)!important; }
 html[data-theme="dark"] .app-bottom-nav {
-  background:rgba(12,29,24,.97)!important; border-color:var(--border)!important; box-shadow:0 -8px 24px rgba(0,0,0,.18)!important;
+  background:rgba(29,24,12,.97)!important; border-color:var(--border)!important; box-shadow:0 -8px 24px rgba(0,0,0,.18)!important;
 }
 html[data-theme="dark"] .app-nav-item { color:var(--text-2)!important; }
 html[data-theme="dark"] .app-nav-item.active { color:var(--primary)!important; }
 html[data-theme="dark"] .app-nav-item.active .app-nav-icon img { filter:brightness(0) saturate(100%) invert(85%) sepia(43%) saturate(464%) hue-rotate(86deg)!important; }
 html[data-theme="dark"] :is(.st-toast,.ls-wip-toast) { background:var(--surface-3)!important; color:var(--text)!important; border-color:var(--border)!important; }
-html[data-theme="dark"] :is(.hc-modal-overlay,.name-modal-overlay,.quran-overlay,.zk-modal-overlay) { background:rgba(0,10,6,.78)!important; }
+html[data-theme="dark"] :is(.hc-modal-overlay,.name-modal-overlay,.quran-overlay,.zk-modal-overlay) { background:rgba(7,6,3,.78)!important; }
 
 /* Onboarding, tasbih and detail screens share the same palette. */
 html[data-theme="dark"] #app :is(.ls-header,.mz-header,.lc-header,.ls-footer,.mz-footer,.lc-footer,.zk-screen) { background:var(--bg)!important; }
@@ -224,7 +224,7 @@ html[data-theme="dark"] #app [style*="color:rgba(22,33,43" i] { color:var(--text
 html[data-theme="dark"] #app [style*="color:#80652E" i] { color:var(--primary)!important; }
 html[data-theme="dark"] #app .qb-compass-stack svg text { fill:var(--text-2)!important; }
 html[data-theme="dark"] #app .qb-compass-stack svg text[fill="#80652E"] { fill:var(--primary)!important; }
-html[data-theme="dark"] #app #qb-bg stop { stop-color:#18372c; }
+html[data-theme="dark"] #app #qb-bg stop { stop-color:#372e18; }
 html[data-theme="dark"] #app .qb-compass-stack svg circle[fill="#FFFDF7"] { fill:var(--surface-2); }
 
 /* Screenshot QA: remove remaining light shells and give photo captions and

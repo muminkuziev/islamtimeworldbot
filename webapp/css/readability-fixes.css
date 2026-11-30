@@ -3,8 +3,8 @@
 html[data-theme="light"] #app #screen-prayer,
 html[data-theme="light"] #app #screen-prayer .screen-inner,
 html[data-theme="light"] #app #screen-prayer .pm-content {
-  background:#f4faf7!important;
-  color:#172d27!important;
+  background:#faf8f4!important;
+  color:#2d2617!important;
 }
 html[data-theme="dark"] #app #screen-prayer,
 html[data-theme="dark"] #app #screen-prayer .screen-inner,
@@ -16,42 +16,42 @@ html[data-theme="dark"] #app #screen-prayer .pm-content {
    tiles and hard-coded ink. They must be bound to the selected theme. */
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="background:rgba(255,255,255" i] {
   background:#fff!important;
-  border-color:#dce8e2!important;
+  border-color:#e8e4dc!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="background:rgba(255,255,255" i] {
-  background:#153128!important;
-  border-color:#33584b!important;
+  background:#312915!important;
+  border-color:#584d33!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:rgba(22,33,43" i] {
-  color:#496459!important;
+  color:#645c49!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:rgba(22,33,43" i] {
-  color:#b6d4c7!important;
+  color:#d4cbb6!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#302D28" i] {
-  color:#edf8f2!important;
+  color:#f8f5ed!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#302D28" i] {
-  color:#172c26!important;
+  color:#2c2617!important;
 }
-html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#4fcfa0" i] {
-  color:#06724c!important;
+html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#c5a559" i] {
+  color:#59481f!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#80652E" i] {
-  color:#73e6ae!important;
+  color:#d4bc85!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#80652E" i] {
-  color:#076840!important;
+  color:#52421d!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content .pm-section-lbl {
-  color:#426557!important;
+  color:#655b42!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content .pm-section-lbl {
-  color:#c2e2d3!important;
+  color:#e2d8c2!important;
 }
 /* Prevent a white photo overlay from washing out the Names of Allah hero. */
 #app #screen-names .nm-header .nm-tile-ov {
-  background:linear-gradient(90deg,rgba(7,31,27,.94),rgba(7,31,27,.78) 60%,rgba(7,31,27,.46))!important;
+  background:linear-gradient(90deg,rgba(28,23,10,.94),rgba(28,23,10,.78) 60%,rgba(28,23,10,.46))!important;
 }
 #app #screen-names .nm-header .nm-title {
   color:#fff!important;
@@ -63,13 +63,13 @@ html[data-theme="dark"] #app #screen-prayer .pm-content .pm-section-lbl {
 }
 #app #screen-names .nm-header .section-quran-verse,
 #app #screen-names .nm-header .section-quran-verse * {
-  color:#edf9f2!important;
+  color:#f9f5ed!important;
   opacity:1!important;
   text-shadow:0 1px 6px rgba(0,0,0,.75)!important;
 }
 #app #screen-names .nm-header .section-quran-verse small,
 #app #screen-names .nm-header .section-quran-verse .verse-source {
-  color:#bcead1!important;
+  color:#e8dcbe!important;
 }
 #app #screen-names .nm-header .nm-back-btn {
   color:#fff!important;

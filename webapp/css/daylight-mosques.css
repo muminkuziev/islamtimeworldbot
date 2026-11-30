@@ -2,34 +2,34 @@
 html[data-theme="light"] #app #screen-prayer .pm-toggle-row,
 html[data-theme="light"] #app #screen-prayer .pm-timing-row,
 html[data-theme="light"] #app #screen-prayer .pm-info-block {
- background:#fff!important;border:1px solid #d9e7df!important;
- box-shadow:0 3px 15px rgba(10,66,47,.055)!important;
+ background:#fff!important;border:1px solid #e7e3d9!important;
+ box-shadow:0 3px 15px rgba(56,45,20,.055)!important;
 }
-html[data-theme="light"] #app #screen-prayer :is(.pm-toggle-label,.pm-toggle-sub,.pm-timing-name,.pm-info-val) {color:#18392d!important;opacity:1!important}
-html[data-theme="light"] #app #screen-prayer .pm-toggle-sub {color:#52695e!important}
-html[data-theme="light"] #app #screen-prayer .pm-timing-btn {background:#f1f7f4!important;color:#254d3a!important;border-color:#d4e5db!important}
-html[data-theme="light"] #app #screen-prayer .pm-timing-btn--on {background:#d7f5e8!important;color:#075f3d!important}
+html[data-theme="light"] #app #screen-prayer :is(.pm-toggle-label,.pm-toggle-sub,.pm-timing-name,.pm-info-val) {color:#392f18!important;opacity:1!important}
+html[data-theme="light"] #app #screen-prayer .pm-toggle-sub {color:#696252!important}
+html[data-theme="light"] #app #screen-prayer .pm-timing-btn {background:#f7f5f1!important;color:#4d4125!important;border-color:#e5e0d4!important}
+html[data-theme="light"] #app #screen-prayer .pm-timing-btn--on {background:#f2ebda!important;color:#4b3d1b!important}
 html[data-theme="light"] #app #screen-dhikr .zk-screen,
-html[data-theme="light"] #app #screen-dhikr .zk-list-body {background:#f4f9f6!important;color:#162f26!important}
-html[data-theme="light"] #app #screen-dhikr :is(.zk-list-tabs,.zk-row,.zk-list-search) {background:#fff!important;border-color:#d5e5dc!important;box-shadow:0 3px 14px rgba(8,58,39,.045)!important}
-html[data-theme="light"] #app #screen-dhikr :is(.zk-info,.zk-ar-row,.zk-sub,.zk-list-hint,.zk-list-search input) {color:#25483a!important;opacity:1!important}
-html[data-theme="light"] #app #screen-dhikr .zk-tr-row {color:#11704e!important}
-html[data-theme="light"] #app #screen-dhikr .zk-row-ico {background:#e7f5ec!important;border-color:#c8e6d4!important}
-html[data-theme="light"] #app #screen-dhikr .zk-list-tab:not(.active) {color:#365d4a!important}
+html[data-theme="light"] #app #screen-dhikr .zk-list-body {background:#f9f8f4!important;color:#2f2816!important}
+html[data-theme="light"] #app #screen-dhikr :is(.zk-list-tabs,.zk-row,.zk-list-search) {background:#fff!important;border-color:#e5e0d5!important;box-shadow:0 3px 14px rgba(49,39,17,.045)!important}
+html[data-theme="light"] #app #screen-dhikr :is(.zk-info,.zk-ar-row,.zk-sub,.zk-list-hint,.zk-list-search input) {color:#483e25!important;opacity:1!important}
+html[data-theme="light"] #app #screen-dhikr .zk-tr-row {color:#5f4d22!important}
+html[data-theme="light"] #app #screen-dhikr .zk-row-ico {background:#f5f1e7!important;border-color:#e6ddc8!important}
+html[data-theme="light"] #app #screen-dhikr .zk-list-tab:not(.active) {color:#5d5136!important}
 html[data-theme="dark"] #app #screen-prayer .pm-toggle-row,
 html[data-theme="dark"] #app #screen-prayer .pm-timing-row,
-html[data-theme="dark"] #app #screen-dhikr .zk-row {background:#153128!important;border-color:#2e5949!important}
+html[data-theme="dark"] #app #screen-dhikr .zk-row {background:#312915!important;border-color:#594c2e!important}
 html[data-theme="dark"] #app #screen-prayer :is(.pm-toggle-label,.pm-toggle-sub,.pm-timing-name),
-html[data-theme="dark"] #app #screen-dhikr :is(.zk-ar-row,.zk-info,.zk-sub) {color:#edf7f1!important;opacity:1!important}
+html[data-theme="dark"] #app #screen-dhikr :is(.zk-ar-row,.zk-info,.zk-sub) {color:#f7f4ed!important;opacity:1!important}
 /* Mosque empty-state: vector icon rather than the cartoon emoji. */
 #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {
  display:flex!important;align-items:center;justify-content:center;
  width:94px!important;height:94px!important;margin:0 auto 16px!important;
- background:#eaf5ef!important;border:1px solid #c8e5d5!important;border-radius:25px!important;
- box-shadow:0 10px 30px rgba(3,70,39,.07)!important;
+ background:#f5f2ea!important;border:1px solid #e5dcc8!important;border-radius:25px!important;
+ box-shadow:0 10px 30px rgba(54,44,19,.07)!important;
 }
 #app #screen-mosques .ms-modern-mosque img {width:60px;height:60px;object-fit:contain;filter:invert(34%) sepia(41%) saturate(912%) hue-rotate(107deg) brightness(87%)}
-html[data-theme="dark"] #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {background:#16362a!important;border-color:#326149!important}
+html[data-theme="dark"] #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {background:#362c16!important;border-color:#615332!important}
 html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:invert(80%) sepia(32%) saturate(441%) hue-rotate(94deg)}
 
 /* Quran reader: compact header and theme-aware reading surface. */
@@ -175,3 +175,14 @@ html body,html #app{background:var(--bg);color:var(--text)}
 #app #screen-dhikr .zk-mini-ring circle:nth-child(2){stroke:var(--gold)!important}
 #app #screen-dhikr .zk-screen:has(.zk-list-body) :is(.zk-back,.zk-today-badge){background:#302D28!important;color:#F7F4EC!important;border-color:#AD9053!important;box-shadow:none!important}
 #app #screen-dhikr .zk-screen:has(.zk-list-body) .zk-hdr-ov{background:linear-gradient(90deg,rgba(25,25,27,.65),rgba(25,25,27,.15))!important}
+
+/* Final theme contrast and navigation */
+#app input::placeholder,#app textarea::placeholder{color:var(--text-2)!important;opacity:1!important}
+#app :is(.bottom-nav,.nav-bar,.tab-bar,#bottom-nav) :is(.active,.selected,[aria-current="page"]){color:var(--gold)!important}
+#app :is(.bottom-nav,.nav-bar,.tab-bar,#bottom-nav) :is(.active,.selected,[aria-current="page"]) svg{color:var(--gold)!important;stroke:currentColor!important}
+
+/* Prayer: scroll the entire page, including the header, above fixed navigation. */
+#app #screen-prayer{overflow-y:auto!important;overflow-x:hidden!important;min-height:0!important;overscroll-behavior-y:contain;touch-action:pan-y}
+#app #screen-prayer .screen-inner.q-screen{height:auto!important;min-height:100%!important;max-height:none!important;overflow:visible!important;flex:0 0 auto!important;padding-bottom:calc(var(--nav-h,64px) + var(--sab,0px) + 24px)!important;box-sizing:border-box}
+#app #screen-prayer .pm-content{height:auto!important;max-height:none!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;padding-bottom:24px!important}
+#app #screen-prayer .pm-qazo-link{flex-shrink:0;min-height:48px;scroll-margin-bottom:24px}

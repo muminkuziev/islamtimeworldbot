@@ -914,8 +914,11 @@ const QuranScreen = (function () {
     }
   }
   function _initAudio(el, surahNum, selectedAyah = 0) {
-    if (_audio) { _audio.pause(); _audio.src = ''; }
-    _audio   = new Audio();
+    if (_audio) { _audio.pause(); _audio.removeAttribute('src'); _audio.load(); _audio.remove(); }
+    _audio = document.createElement('audio');
+    _audio.setAttribute('playsinline','');
+    _audio.hidden = true;
+    document.body.appendChild(_audio);
     _playing = false;
     _audio.preload = 'none';
     const reciter = _getReciter();
@@ -925,6 +928,16 @@ const QuranScreen = (function () {
     const audio = _audio;
     _activeAyah = selectedAyah || 1;
     const ayahUrl = n => `https://cdn.islamic.network/quran/audio/128/${reciter.edition || "ar.alafasy"}/${offset+n}.mp3`;
+    const session = navigator.mediaSession;
+    const state = value => { if(session && _audio===audio) try { session.playbackState=value; } catch {} };
+    const metadata = () => { if(session && typeof MediaMetadata !== 'undefined') try { session.metadata=new MediaMetadata({title:surah[1] + (selectedAyah ? ' · '+selectedAyah : ''),artist:reciter.name || 'Quran',album:'Islam Time World'}); } catch {} };
+    const play = () => { if(_audio===audio) { metadata(); audio.play().catch(()=>state('paused')); } };
+    const move = delta => { if(_audio!==audio)return; const i=_surahIdx+delta; if(i<0||i>=SURAHS.length)return; _surahIdx=i; _openSurah(el); _audio?.play().catch(()=>{}); };
+    if(session) { for(const [action,handler] of Object.entries({play,pause:()=>audio.pause(),stop:()=>_stopAudio(),previoustrack:()=>move(-1),nexttrack:()=>move(1),seekto:e=>{if(Number.isFinite(e.seekTime)&&Number.isFinite(audio.duration))audio.currentTime=Math.min(audio.duration,Math.max(0,e.seekTime));}})) try { session.setActionHandler(action,handler); } catch {} }
+    audio.addEventListener('playing',()=>{metadata();state('playing');});
+    audio.addEventListener('pause',()=>state('paused'));
+    audio.addEventListener('ended',()=>state('paused'));
+    audio.addEventListener('timeupdate',()=>{if(session && _audio===audio && Number.isFinite(audio.duration)&&audio.duration>0)try{session.setPositionState({duration:audio.duration,position:Math.min(audio.duration,audio.currentTime),playbackRate:audio.playbackRate});}catch{}});
     const synced = !!selectedAyah || reciter.id === 'mishary';
     audio.src = synced ? ayahUrl(_activeAyah) : _reciterAudioUrl(surahNum);
     audio.addEventListener('playing',()=>{if(_audio===audio && synced)_markAyah(el,_activeAyah);});
@@ -957,7 +970,8 @@ const QuranScreen = (function () {
   }
 
   function _stopAudio() {
-    if (_audio) { _audio.pause(); _audio.src=''; _audio=null; }
+    if (_audio) { _audio.pause(); _audio.removeAttribute('src'); _audio.load(); _audio.remove(); _audio=null; }
+    if(navigator.mediaSession) { try { navigator.mediaSession.playbackState='none'; navigator.mediaSession.metadata=null; } catch {} }
     _playing = false;
   }
 
