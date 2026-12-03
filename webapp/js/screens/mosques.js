@@ -380,7 +380,7 @@ out center tags;`.trim();
           lat, lon,
           name : t.name || t['name:en'] || t['name:ar'] || t['name:pl'] || t['name:ru'] || '',
           ar   : t['name:ar'] || '',
-          addr : [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '),
+          addr : t['addr:full'] || [t['addr:street'], t['addr:housenumber']].filter(Boolean).join(' '),
           opening_hours: t.opening_hours || '',
           phone: t.phone || t['contact:phone'] || t['contact:mobile'] || '',
           juma : t['prayer:friday'] || '',

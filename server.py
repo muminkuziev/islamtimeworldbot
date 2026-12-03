@@ -1748,6 +1748,25 @@ async def api_nearby_mosques(
             headers={"Cache-Control": "public, max-age=120", "X-IslamTime-Cache": "HIT"},
         )
 
+    google_key = os.getenv("GOOGLE_PLACES_API_KEY") or os.getenv("GOOGLE_MAPS_API_KEY")
+    if google_key:
+        try:
+            async with _aiohttp.ClientSession(timeout=_aiohttp.ClientTimeout(total=5)) as session:
+                async with session.post("https://places.googleapis.com/v1/places:searchNearby",
+                    headers={"X-Goog-Api-Key": google_key, "X-Goog-FieldMask": "places.id,places.displayName,places.location,places.formattedAddress"},
+                    json={"includedTypes": ["mosque"], "maxResultCount": 20, "rankPreference": "DISTANCE",
+                          "locationRestriction": {"circle": {"center": {"latitude": lat, "longitude": lon}, "radius": radius}}}) as response:
+                    if response.status == 200:
+                        rows = (await response.json()).get("places", [])
+                        elements = [{"type": "google", "id": r["id"], "lat": r["location"]["latitude"], "lon": r["location"]["longitude"],
+                                     "tags": {"name": r.get("displayName", {}).get("text", "Mosque"), "addr:full": r.get("formattedAddress", "")}}
+                                    for r in rows if r.get("id") and r.get("location")]
+                        if elements:
+                            return JSONResponse({"elements": elements, "provider": "google_places", "radius": radius, "lat": lat, "lon": lon},
+                                                headers={"Cache-Control": "no-store"})
+        except Exception as exc:
+            print(f"[WARN] Google Places: {type(exc).__name__}", flush=True)
+
     # Small query: the old 12-clause node/way/relation version regularly
     # exceeded the mobile client's timeout on public Overpass instances.
     query = f"""[out:json][timeout:7];
@@ -1762,6 +1781,7 @@ out center tags;""".strip()
         "https://overpass-api.de/api/interpreter",
         "https://overpass.private.coffee/api/interpreter",
         "https://overpass.kumi.systems/api/interpreter",
+        "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
     )
     headers = {
         "User-Agent": "IslamTimeWorld/1.0 (nearby-mosques; https://islamtimeworld.com)",
@@ -1795,11 +1815,15 @@ out center tags;""".strip()
         except Exception as exc:
             return None, f"{endpoint}: {type(exc).__name__}"
 
+    empty_payload = None
     async with _aiohttp.ClientSession(timeout=timeout, headers=headers) as session:
         tasks = [asyncio.create_task(_fetch_one(session, endpoint)) for endpoint in endpoints]
         try:
             for future in asyncio.as_completed(tasks, timeout=10):
                 payload, error = await future
+                if payload is not None and not payload["elements"]:
+                    empty_payload = payload
+                    continue
                 if payload is not None:
                     _MOSQUE_API_CACHE[cache_key] = (time.monotonic(), payload)
                     for task in tasks:
@@ -1902,6 +1926,9 @@ out center tags;""".strip()
                 errors.append(f"Nominatim: HTTP {response.status}")
     except Exception as exc:
         errors.append(f"Nominatim: {type(exc).__name__}")
+
+    if empty_payload is not None:
+        return JSONResponse(empty_payload, headers={"Cache-Control": "no-store"})
 
     print(f"[WARN] nearby mosques failed: {'; '.join(errors)}", flush=True)
     return JSONResponse(
