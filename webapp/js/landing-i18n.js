@@ -92,7 +92,7 @@
   function applyLang(code) {
     if (!P[code]) code = 'uz';
     var p = P[code], meta = languageMeta(code);
-    if (p) { p = Object.assign({}, p, { langs: fixLangCount(p.langs) }); }
+    // The app ships 15 languages (13 + Chechen and Avar), so the stored '15' counts stay as they are.
     document.documentElement.lang = code;
     document.documentElement.dir = meta[4];
     localStorage.setItem('islamtime_lang', code);
