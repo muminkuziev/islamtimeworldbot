@@ -165,9 +165,17 @@
   const ICON_X = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6l-12 12"/><path d="M6 6l12 12"/></svg>';
   const ICON_SEARCH = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a7 7 0 1 0 14 0a7 7 0 1 0-14 0"/><path d="M21 21l-6-6"/></svg>';
 
+  /* Uzbek country names, generated from ICU (tools/gen-country-names.cjs): some
+     Telegram / Android WebViews have no Uzbek locale data and show "Uzbekistan". */
+  const COUNTRY_NAMES = {
+    uz: {AE:"Birlashgan Arab Amirliklari",AF:"Afg'oniston",AL:"Albaniya",AM:"Armaniston",AR:"Argentina",AT:"Avstriya",AU:"Avstraliya",AZ:"Ozarbayjon",BA:"Bosniya va Gertsegovina",BD:"Bangladesh",BE:"Belgiya",BG:"Bolgariya",BH:"Bahrayn",BN:"Bruney",BR:"Braziliya",BY:"Belarus",CA:"Kanada",CH:"Shveytsariya",CI:"Kot-d'Ivuar",CL:"Chili",CN:"Xitoy",CO:"Kolumbiya",CY:"Kipr",CZ:"Chexiya",DE:"Germaniya",DK:"Daniya",DZ:"Jazoir",EE:"Estoniya",EG:"Misr",ES:"Ispaniya",ET:"Efiopiya",FI:"Finlandiya",FR:"Fransiya",GB:"Buyuk Britaniya",GE:"Gruziya",GH:"Gana",GR:"Gretsiya",HK:"Gonkong (Xitoy MMH)",HR:"Xorvatiya",HU:"Vengriya",ID:"Indoneziya",IE:"Irlandiya",IN:"Hindiston",IQ:"Iroq",IR:"Eron",IT:"Italiya",JO:"Iordaniya",JP:"Yaponiya",KE:"Keniya",KG:"Qirg'iziston",KR:"Janubiy Koreya",KW:"Quvayt",KZ:"Qozog'iston",LB:"Livan",LK:"Shri-Lanka",LT:"Litva",LV:"Latviya",LY:"Liviya",MA:"Marokash",MD:"Moldova",MK:"Shimoliy Makedoniya",ML:"Mali",MR:"Mavritaniya",MV:"Maldiv orollari",MX:"Meksika",MY:"Malayziya",NE:"Niger",NG:"Nigeriya",NL:"Niderlandiya",NO:"Norvegiya",NP:"Nepal",NZ:"Yangi Zelandiya",OM:"Ummon",PE:"Peru",PH:"Filippin",PK:"Pokiston",PL:"Polsha",PS:"Falastin hududlari",PT:"Portugaliya",QA:"Qatar",RO:"Ruminiya",RS:"Serbiya",RU:"Rossiya",SA:"Saudiya Arabistoni",SD:"Sudan",SE:"Shvetsiya",SG:"Singapur",SN:"Senegal",SO:"Somali",SY:"Suriya",TD:"Chad",TH:"Tailand",TJ:"Tojikiston",TM:"Turkmaniston",TN:"Tunis",TR:"Turkiya",TZ:"Tanzaniya",UA:"Ukraina",UG:"Uganda",US:"Amerika Qo'shma Shtatlari",UZ:"O'zbekiston",XK:"Kosovo",YE:"Yaman",ZA:"Janubiy Afrika Respublikasi"},
+    uz_cyr: {AE:"Бирлашган Араб Амирликлари",AF:"Афғонистон",AL:"Албания",AM:"Арманистон",AR:"Аргентина",AT:"Австрия",AU:"Австралия",AZ:"Озарбайжон",BA:"Босния ва Герцеговина",BD:"Бангладеш",BE:"Бельгия",BG:"Болгария",BH:"Баҳрайн",BN:"Бруней",BR:"Бразилия",BY:"Беларус",CA:"Канада",CH:"Швейцария",CI:"Кот-д’Ивуар",CL:"Чили",CN:"Хитой",CO:"Колумбия",CY:"Кипр",CZ:"Чехия",DE:"Германия",DK:"Дания",DZ:"Жазоир",EE:"Эстония",EG:"Миср",ES:"Испания",ET:"Эфиопия",FI:"Финляндия",FR:"Франция",GB:"Буюк Британия",GE:"Грузия",GH:"Гана",GR:"Греция",HK:"Гонконг (Хитой ММҲ)",HR:"Хорватия",HU:"Венгрия",ID:"Индонезия",IE:"Ирландия",IN:"Ҳиндистон",IQ:"Ироқ",IR:"Эрон",IT:"Италия",JO:"Иордания",JP:"Япония",KE:"Кения",KG:"Қирғизистон",KR:"Жанубий Корея",KW:"Қувайт",KZ:"Қозоғистон",LB:"Ливан",LK:"Шри-Ланка",LT:"Литва",LV:"Латвия",LY:"Ливия",MA:"Марокаш",MD:"Молдова",MK:"Шимолий Македония",ML:"Мали",MR:"Мавритания",MV:"Мальдив ороллари",MX:"Мексика",MY:"Малайзия",NE:"Нигер",NG:"Нигерия",NL:"Нидерландия",NO:"Норвегия",NP:"Непал",NZ:"Янги Зеландия",OM:"Уммон",PE:"Перу",PH:"Филиппин",PK:"Покистон",PL:"Польша",PS:"Фаластин ҳудуди",PT:"Португалия",QA:"Қатар",RO:"Руминия",RS:"Сербия",RU:"Россия",SA:"Саудия Арабистони",SD:"Судан",SE:"Швеция",SG:"Сингапур",SN:"Сенегал",SO:"Сомали",SY:"Сурия",TD:"Чад",TH:"Таиланд",TJ:"Тожикистон",TM:"Туркманистон",TN:"Тунис",TR:"Туркия",TZ:"Танзания",UA:"Украина",UG:"Уганда",US:"Америка Қўшма Штатлари",UZ:"Ўзбекистон",XK:"Косово",YE:"Яман",ZA:"Жанубий Африка Республикаси"},
+  };
   const _regions = {};
   function country(cc, l) {
     if (!cc) return '';
+    const fixed = COUNTRY_NAMES[l] && COUNTRY_NAMES[l][cc];
+    if (fixed) return fixed;
     try {
       const tag = l === 'uz_cyr' ? 'uz-Cyrl' : (l === 'ce' || l === 'av' ? 'ru' : l);
       const dn = _regions[tag] || (_regions[tag] = new Intl.DisplayNames([tag], { type: 'region' }));
@@ -213,7 +221,12 @@
     const mine = ++_request;
     if (_abort) { try { _abort.abort(); } catch (_) {} }
     _abort = typeof win.AbortController === 'function' ? new win.AbortController() : null;
-    setStatus(t('searching', l));
+    /* Results already on screen: search online quietly. Never leave "Searching…" up:
+       the request is cut after 6 s and the status is cleared on every outcome. */
+    if (!_items.length) setStatus(t('searching', l));
+    const ctl = _abort;
+    const cut = win.setTimeout(() => { try { ctl && ctl.abort(); } catch (_) {} }, 6000);
+    const settle = () => { win.clearTimeout(cut); if (mine === _request && _root) setStatus(_items.length ? '' : t('none', l)); };
     const accept = l === 'uz_cyr' ? 'uz' : (l === 'ce' || l === 'av' ? 'ru' : l);
     win.fetch('https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&limit=6&q=' + encodeURIComponent(q), {
       headers: { 'Accept-Language': accept }, signal: _abort ? _abort.signal : undefined,
@@ -230,11 +243,7 @@
         known.push(item); _items.push(item);
       });
       _root.querySelector('#cp-list').innerHTML = rowsHTML(l);
-      setStatus(_items.length ? '' : t('none', l));
-    }).catch(() => {
-      if (mine !== _request || !_root) return;
-      setStatus(_items.length ? '' : t('none', l));
-    });
+    }).catch(() => {}).then(settle);
   }
 
   function onInput() {
