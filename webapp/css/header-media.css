@@ -143,10 +143,10 @@ html[dir="rtl"] #app :is(#screen-hadith, #screen-duas, #screen-dhikr, #screen-na
   inset: 0 0 auto 0 !important;
   height: var(--hero-h) !important;
   background:
-    linear-gradient(var(--hero-dir), rgba(36,29,12,var(--hero-scrim)) 0%,
-      rgba(36,29,12,calc(var(--hero-scrim) * .5)) 52%, rgba(6,28,44,.06) 100%),
-    linear-gradient(180deg, rgba(4,22,32,.36) 0%, rgba(4,22,32,0) 40%,
-      rgba(24,20,9,calc(var(--hero-scrim) * .55)) 100%) !important;
+    linear-gradient(var(--hero-dir), rgba(12,23,20,var(--hero-scrim)) 0%,
+      rgba(12,23,20,calc(var(--hero-scrim) * .5)) 52%, color-mix(in srgb,var(--text) 6%,transparent) 100%),
+    linear-gradient(180deg, rgba(12,54,43,.36) 0%, color-mix(in srgb,var(--text) 0%,transparent) 40%,
+      rgba(12,23,20,calc(var(--hero-scrim) * .55)) 100%) !important;
   transform: none !important;
 }
 
@@ -162,19 +162,19 @@ html[dir="rtl"] #app :is(#screen-hadith, #screen-duas, #screen-dhikr, #screen-na
   #screen-dhikr .zk-h-title, #screen-names .nm-title,
   #screen-dhikr .zk-hdr-cnt > div > div[style]) {
   color: #fff !important;
-  text-shadow: 0 2px 14px rgba(13,11,5,.5);
+  text-shadow: 0 2px 14px rgba(12,54,43,.5);
 }
 #app :is(#screen-duas .du-ar-sub, #screen-dhikr .zk-h-ar, #screen-names .nm-title-ar) {
-  color: #f1d58a !important;
-  text-shadow: 0 1px 8px rgba(13,11,5,.55);
+  color: #7FD6B5 !important;
+  text-shadow: 0 1px 8px rgba(12,54,43,.55);
 }
 #app :is(#screen-hadith .hd-back, #screen-duas .du-back, #screen-names .nm-back-btn) {
   color: rgba(255,255,255,.9) !important;
-  text-shadow: 0 1px 6px rgba(13,11,5,.5);
+  text-shadow: 0 1px 6px rgba(12,54,43,.5);
 }
 #app :is(#screen-hadith .hd-book-btn, #screen-duas .du-lang-badge,
   #screen-names .nm-zikr-badge, #screen-dhikr .zk-today-badge) {
-  background: rgba(29,23,10,.46) !important;
+  background: rgba(12,54,43,.46) !important;
   border: 1px solid rgba(255,255,255,.28) !important;
   color: #fff !important;
   -webkit-backdrop-filter: blur(8px);
@@ -184,7 +184,7 @@ html[dir="rtl"] #app :is(#screen-hadith, #screen-duas, #screen-dhikr, #screen-na
   color: rgba(255,255,255,.82) !important;
 }
 #app :is(#screen-hadith .hd-book-name, #screen-names .nm-zikr-tot, #screen-dhikr .zk-today-num) {
-  color: #f1d58a !important;
+  color: #7FD6B5 !important;
 }
 
 /* Per-screen placement: keep the landmark clear and let the first control
@@ -206,8 +206,8 @@ html[dir="rtl"] #app :is(#screen-hadith, #screen-duas, #screen-dhikr, #screen-na
 #app #screen-names .nm-title-wrap { margin-top: 25px !important; }
 #app :is(#screen-hadith .hd-tabs, #screen-duas .du-search-wrap, #screen-names .nm-search-box) {
   position: relative;
-  background: #fff !important;
-  box-shadow: 0 8px 22px rgba(29,23,10,.16) !important;
+  background: var(--surface) !important;
+  box-shadow: 0 8px 22px rgba(12,54,43,.16) !important;
 }
 html[data-theme="dark"] #app :is(#screen-hadith .hd-tabs, #screen-duas .du-search-wrap,
   #screen-names .nm-search-box) {
@@ -224,15 +224,15 @@ html[data-theme="dark"] #app #screen-hadith .hd-hdr { background-image: none !im
 /* Home has text beside the photo. Keep its complete image on the far side
    and mirror only the scrim direction in RTL, never the photograph itself. */
 #app #screen-dashboard .db-hero-overlay {
-  background-image: linear-gradient(90deg,#56451e 0%,#56451e 30%,rgba(86,69,30,.76) 53%,rgba(53,43,19,.04)),url('../assets/reference-ui/makkah-hero.png') !important;
+  background-image: linear-gradient(90deg,#0C362B 0%,#0C362B 30%,rgba(12,54,43,.76) 53%,rgba(12,54,43,.04)),url('../assets/reference-ui/makkah-hero.png') !important;
   background-size: 100% 100%, cover !important;
   background-position: center, 58% center !important;
   background-repeat: no-repeat !important;
-  background-color: #56451e !important;
+  background-color: #0C362B !important;
   transform: none !important;
 }
 html[dir="rtl"] #app #screen-dashboard .db-hero-overlay {
-  background-image: linear-gradient(270deg,#56451e 0%,#56451e 30%,rgba(86,69,30,.76) 53%,rgba(53,43,19,.04)),url('../assets/reference-ui/makkah-hero.png') !important;
+  background-image: linear-gradient(270deg,#0C362B 0%,#0C362B 30%,rgba(12,54,43,.76) 53%,rgba(12,54,43,.04)),url('../assets/reference-ui/makkah-hero.png') !important;
   background-position: center, left center !important;
 }
 

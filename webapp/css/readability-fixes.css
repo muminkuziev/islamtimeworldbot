@@ -3,73 +3,57 @@
 html[data-theme="light"] #app #screen-prayer,
 html[data-theme="light"] #app #screen-prayer .screen-inner,
 html[data-theme="light"] #app #screen-prayer .pm-content {
-  background:#faf8f4!important;
-  color:#2d2617!important;
+  background:var(--bg)!important;
+  color:var(--text)!important;
 }
 html[data-theme="dark"] #app #screen-prayer,
 html[data-theme="dark"] #app #screen-prayer .screen-inner,
 html[data-theme="dark"] #app #screen-prayer .pm-content {
-  background:#19191B!important;
-  color:#E8E6E1!important;
+  background:var(--bg)!important;
+  color:var(--text)!important;
 }
 /* The weather and air quality templates still contain legacy translucent dark
    tiles and hard-coded ink. They must be bound to the selected theme. */
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="background:rgba(255,255,255" i] {
-  background:#fff!important;
-  border-color:#e8e4dc!important;
+  background:var(--surface)!important;
+  border-color:var(--border)!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="background:rgba(255,255,255" i] {
-  background:#312915!important;
-  border-color:#584d33!important;
+  background:color-mix(in srgb,var(--primary) 10%,var(--surface))!important;
+  border-color:var(--primary-hover)!important;
 }
 html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:rgba(22,33,43" i] {
-  color:#645c49!important;
+  color:var(--primary-hover)!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:rgba(22,33,43" i] {
-  color:#d4cbb6!important;
-}
-html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#302D28" i] {
-  color:#f8f5ed!important;
-}
-html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#302D28" i] {
-  color:#2c2617!important;
-}
-html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#c5a559" i] {
-  color:#59481f!important;
-}
-html[data-theme="dark"] #app #screen-prayer .pm-content [style*="color:#80652E" i] {
-  color:#d4bc85!important;
-}
-html[data-theme="light"] #app #screen-prayer .pm-content [style*="color:#80652E" i] {
-  color:#52421d!important;
-}
-html[data-theme="light"] #app #screen-prayer .pm-content .pm-section-lbl {
-  color:#655b42!important;
+  color:var(--muted)!important;
+}html[data-theme="light"] #app #screen-prayer .pm-content .pm-section-lbl {
+  color:var(--primary-hover)!important;
 }
 html[data-theme="dark"] #app #screen-prayer .pm-content .pm-section-lbl {
-  color:#e2d8c2!important;
+  color:#E4EEEA!important;
 }
 /* Prevent a white photo overlay from washing out the Names of Allah hero. */
 #app #screen-names .nm-header .nm-tile-ov {
-  background:linear-gradient(90deg,rgba(28,23,10,.94),rgba(28,23,10,.78) 60%,rgba(28,23,10,.46))!important;
+  background:linear-gradient(90deg,rgba(12,23,20,.94),rgba(12,23,20,.78) 60%,rgba(12,23,20,.46))!important;
 }
 #app #screen-names .nm-header .nm-title {
   color:#fff!important;
   text-shadow:0 2px 8px rgba(0,0,0,.55)!important;
 }
 #app #screen-names .nm-header .nm-title-ar {
-  color:#e3d7a9!important;
+  color:#7FD6B5!important;
   text-shadow:0 2px 7px rgba(0,0,0,.5)!important;
 }
 #app #screen-names .nm-header .section-quran-verse,
 #app #screen-names .nm-header .section-quran-verse * {
-  color:#f9f5ed!important;
+  color:#F6FAF8!important;
   opacity:1!important;
   text-shadow:0 1px 6px rgba(0,0,0,.75)!important;
 }
 #app #screen-names .nm-header .section-quran-verse small,
 #app #screen-names .nm-header .section-quran-verse .verse-source {
-  color:#e8dcbe!important;
+  color:#F6FAF8!important;
 }
 #app #screen-names .nm-header .nm-back-btn {
   color:#fff!important;

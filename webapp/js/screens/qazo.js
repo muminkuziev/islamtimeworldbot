@@ -13,12 +13,12 @@ const QazoScreen = (function () {
   const LS = 'qazo_counts_v1';
 
   const CATEGORIES = [
-    { id: 'bomdod', icon: '🌅' },
-    { id: 'peshin',  icon: '☀️' },
-    { id: 'asr',     icon: '🌇' },
-    { id: 'shom',    icon: '🌆' },
-    { id: 'xufton',  icon: '🌙' },
-    { id: 'vitr',    icon: '✨' },
+    { id: 'bomdod', icon: '<i class="ic ic-sunrise" aria-hidden="true"></i>' },
+    { id: 'peshin',  icon: '<i class="ic ic-sun" aria-hidden="true"></i>' },
+    { id: 'asr',     icon: '<i class="ic ic-sun" aria-hidden="true"></i>' },
+    { id: 'shom',    icon: '<i class="ic ic-sunset" aria-hidden="true"></i>' },
+    { id: 'xufton',  icon: '<i class="ic ic-moon" aria-hidden="true"></i>' },
+    { id: 'vitr',    icon: '<i class="ic ic-sparkles" aria-hidden="true"></i>' },
   ];
 
   let _lang = 'uz';

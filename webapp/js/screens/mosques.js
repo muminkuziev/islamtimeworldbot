@@ -528,7 +528,7 @@ out center tags;`.trim();
       const dist   = _fmtDist(m.distance);
       const walk   = Math.max(1, Math.round(m.distance / 80));
       const isOpen = _isOpen(m.opening_hours);
-      const dot    = isOpen === true ? '#4fcfa0' : isOpen === false ? '#e05555' : 'rgba(22,33,43,.28)';
+      const dot    = isOpen === true ? 'var(--success)' : isOpen === false ? 'var(--danger)' : 'var(--muted)';
       const txt    = isOpen === true ? `${_T('Ochiq','Очиқ','Открыто','Open')} · ${m.closes || ''}`.trimEnd().replace(/·\s*$/, '') : isOpen === false ? _T('Yopiq','Ёпиқ','Закрыто','Closed') : '';
       const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lon}`;
       const facility = [m.wheelchair ? _T('Nogironlar uchun','Ногиронлар учун','Доступная среда','Wheelchair access') : '', m.toilets ? _T('Qulayliklar','Қулайликлар','Удобства','Facilities') : ''].filter(Boolean);
@@ -570,7 +570,7 @@ out center tags;`.trim();
     const bus      = Math.max(1, Math.round(m.distance / 300));
     const drive    = Math.max(1, Math.round(m.distance / 500));
     const isOpen   = _isOpen(m.opening_hours);
-    const openC    = isOpen === true ? '#4fcfa0' : isOpen === false ? '#e05555' : '#16212B';
+    const openC    = isOpen === true ? 'var(--success)' : isOpen === false ? 'var(--danger)' : 'var(--text)';
     const openTxt  = isOpen === true ? _T('Ochiq','Очиқ','Открыто','Open') : isOpen === false ? _T('Yopiq','Ёпиқ','Закрыто','Closed') : '—';
     const routeUrl = `https://www.google.com/maps/dir/?api=1&destination=${m.lat},${m.lon}`;
     const rows = [
@@ -595,9 +595,9 @@ out center tags;`.trim();
 </div>
 <div class="ms-sec-lbl">${_T("YO'NALISH","ЙЎНАЛИШ","МАРШРУТ","DIRECTIONS")}</div>
 ${[
-  { ic:'🚶', l:_T('Piyoda','Пиёда','Пешком','Walking'),   t:`~${walk} ${_T('daqiqa','дақиқа','мин.','min')}`,  c:'#4fcfa0' },
+  { ic:'🚶', l:_T('Piyoda','Пиёда','Пешком','Walking'),   t:`~${walk} ${_T('daqiqa','дақиқа','мин.','min')}`,  c:'var(--success)' },
   { ic:'🚌', l:_T('Avtobus','Автобус','Автобус','Bus'),    t:`${bus} ${_T('daqiqa','дақиқа','мин.','min')}`,  c:'#5b9bd5' },
-  { ic:'🚗', l:_T('Mashina','Машина','Машина','Car'),      t:`${drive} ${_T('daqiqa','дақиқа','мин.','min')}`, c:'#16794A' },
+  { ic:'🚗', l:_T('Mashina','Машина','Машина','Car'),      t:`${drive} ${_T('daqiqa','дақиқа','мин.','min')}`, c:'var(--primary)' },
 ].map(r => `
 <a class="ms-route-row" href="${routeUrl}" target="_blank" rel="noopener">
   <span class="ms-route-ic">${r.ic}</span>
@@ -701,7 +701,7 @@ ${[
     return `<div class="ms-sec-lbl">${_T('NAMOZ VAQTLARI (JUMA)','НАМОЗ ВАҚТЛАРИ (ЖУМА)','РАСПИСАНИЕ НАМАЗОВ (ДЖУМА)','PRAYER SCHEDULE (FRIDAY)')}</div>
 ${_mosques.slice(0, 8).map(m => {
   const isOpen = _isOpen(m.opening_hours);
-  const dot    = isOpen === true ? '#4fcfa0' : isOpen === false ? '#e05555' : 'rgba(22,33,43,.28)';
+  const dot    = isOpen === true ? 'var(--success)' : isOpen === false ? 'var(--danger)' : 'var(--muted)';
   const txt    = isOpen === true ? _T('Ochiq','Очиқ','Открыто','Open') : isOpen === false ? _T('Yopiq','Ёпиқ','Закрыто','Closed') : '—';
   const walk   = Math.max(1, Math.round(m.distance / 80));
   return `<div class="ms-jadval-card">

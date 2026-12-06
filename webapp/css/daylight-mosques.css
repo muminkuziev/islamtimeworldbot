@@ -2,35 +2,34 @@
 html[data-theme="light"] #app #screen-prayer .pm-toggle-row,
 html[data-theme="light"] #app #screen-prayer .pm-timing-row,
 html[data-theme="light"] #app #screen-prayer .pm-info-block {
- background:#fff!important;border:1px solid #e7e3d9!important;
- box-shadow:0 3px 15px rgba(56,45,20,.055)!important;
+ background:#fff!important;border:1px solid var(--border)!important;
+ box-shadow:0 3px 15px rgba(12,54,43,.055)!important;
 }
-html[data-theme="light"] #app #screen-prayer :is(.pm-toggle-label,.pm-toggle-sub,.pm-timing-name,.pm-info-val) {color:#392f18!important;opacity:1!important}
-html[data-theme="light"] #app #screen-prayer .pm-toggle-sub {color:#696252!important}
-html[data-theme="light"] #app #screen-prayer .pm-timing-btn {background:#f7f5f1!important;color:#4d4125!important;border-color:#e5e0d4!important}
-html[data-theme="light"] #app #screen-prayer .pm-timing-btn--on {background:#f2ebda!important;color:#4b3d1b!important}
+html[data-theme="light"] #app #screen-prayer :is(.pm-toggle-label,.pm-toggle-sub,.pm-timing-name,.pm-info-val) {color:var(--text)!important;opacity:1!important}
+html[data-theme="light"] #app #screen-prayer .pm-toggle-sub {color:var(--muted)!important}
+html[data-theme="light"] #app #screen-prayer .pm-timing-btn {background:var(--bg)!important;color:var(--primary-hover)!important;border-color:var(--border)!important}
+html[data-theme="light"] #app #screen-prayer .pm-timing-btn--on {background:color-mix(in srgb,var(--primary) 8%,var(--surface))!important;color:var(--primary-hover)!important}
 html[data-theme="light"] #app #screen-dhikr .zk-screen,
-html[data-theme="light"] #app #screen-dhikr .zk-list-body {background:#f9f8f4!important;color:#2f2816!important}
-html[data-theme="light"] #app #screen-dhikr :is(.zk-list-tabs,.zk-row,.zk-list-search) {background:#fff!important;border-color:#e5e0d5!important;box-shadow:0 3px 14px rgba(49,39,17,.045)!important}
-html[data-theme="light"] #app #screen-dhikr :is(.zk-info,.zk-ar-row,.zk-sub,.zk-list-hint,.zk-list-search input) {color:#483e25!important;opacity:1!important}
-html[data-theme="light"] #app #screen-dhikr .zk-tr-row {color:#5f4d22!important}
-html[data-theme="light"] #app #screen-dhikr .zk-row-ico {background:#f5f1e7!important;border-color:#e6ddc8!important}
-html[data-theme="light"] #app #screen-dhikr .zk-list-tab:not(.active) {color:#5d5136!important}
+html[data-theme="light"] #app #screen-dhikr .zk-list-body {background:var(--bg)!important;color:var(--text)!important}
+html[data-theme="light"] #app #screen-dhikr :is(.zk-list-tabs,.zk-row,.zk-list-search) {background:var(--surface)!important;border-color:var(--border)!important;box-shadow:0 3px 14px rgba(12,54,43,.045)!important}
+html[data-theme="light"] #app #screen-dhikr :is(.zk-info,.zk-ar-row,.zk-sub,.zk-list-hint,.zk-list-search input) {color:var(--primary-hover)!important;opacity:1!important}
+html[data-theme="light"] #app #screen-dhikr .zk-tr-row {color:var(--primary-hover)!important}
+html[data-theme="light"] #app #screen-dhikr .zk-row-ico {background:color-mix(in srgb,var(--primary) 8%,var(--surface))!important;border-color:var(--border)!important}
+html[data-theme="light"] #app #screen-dhikr .zk-list-tab:not(.active) {color:var(--primary-hover)!important}
 html[data-theme="dark"] #app #screen-prayer .pm-toggle-row,
 html[data-theme="dark"] #app #screen-prayer .pm-timing-row,
-html[data-theme="dark"] #app #screen-dhikr .zk-row {background:#312915!important;border-color:#594c2e!important}
+html[data-theme="dark"] #app #screen-dhikr .zk-row {background:color-mix(in srgb,var(--primary) 10%,var(--surface))!important;border-color:var(--border)!important}
 html[data-theme="dark"] #app #screen-prayer :is(.pm-toggle-label,.pm-toggle-sub,.pm-timing-name),
-html[data-theme="dark"] #app #screen-dhikr :is(.zk-ar-row,.zk-info,.zk-sub) {color:#f7f4ed!important;opacity:1!important}
+html[data-theme="dark"] #app #screen-dhikr :is(.zk-ar-row,.zk-info,.zk-sub) {color:#E4EEEA!important;opacity:1!important}
 /* Mosque empty-state: vector icon rather than the cartoon emoji. */
 #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {
  display:flex!important;align-items:center;justify-content:center;
  width:94px!important;height:94px!important;margin:0 auto 16px!important;
- background:#f5f2ea!important;border:1px solid #e5dcc8!important;border-radius:25px!important;
- box-shadow:0 10px 30px rgba(54,44,19,.07)!important;
+ background:color-mix(in srgb,var(--primary) 4%,var(--surface))!important;border:1px solid var(--border)!important;border-radius:25px!important;
+ box-shadow:0 10px 30px rgba(12,54,43,.07)!important;
 }
-#app #screen-mosques .ms-modern-mosque img {width:60px;height:60px;object-fit:contain;filter:invert(34%) sepia(41%) saturate(912%) hue-rotate(107deg) brightness(87%)}
-html[data-theme="dark"] #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {background:#362c16!important;border-color:#615332!important}
-html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:invert(80%) sepia(32%) saturate(441%) hue-rotate(94deg)}
+#app #screen-mosques .ms-modern-mosque img {width:60px;height:60px;object-fit:contain;filter:var(--premium-icon-filter)}
+html[data-theme="dark"] #app #screen-mosques .ms-noloc-icon.ms-modern-mosque {background:color-mix(in srgb,var(--primary) 10%,var(--surface))!important;border-color:var(--border)!important}
 
 /* Quran reader: compact header and theme-aware reading surface. */
 #app #screen-quran {background:var(--bg)!important;color:var(--text)!important}
@@ -109,8 +108,6 @@ html[data-theme="dark"] #app #screen-mosques .ms-modern-mosque img {filter:inver
 #app #screen-dhikr .zk-screen:not(.zk-personal-screen) .zk-btns-row{margin-top:auto;padding-bottom:8px!important}
 
 /* Premium Gold pilot: Quran only. */
-html[data-theme="dark"] #app #screen-quran{--bg:#19191b;--surface:#252527;--surface-2:#303032;--text:#e8e6e1;--text-2:#b5b2ac;--gold:#c9b078;--gold-dim:#39352b;--border:#625944}
-html[data-theme="light"] #app #screen-quran{--bg:#f7f4ec;--surface:#fffdf7;--surface-2:#eee8da;--text:#302d28;--text-2:#706b62;--gold:#80652e;--gold-dim:#eee5cf;--border:#b9a77e}
 #app #screen-quran :is(.q-sura-title-card,.q-audio-card,.quran-ayah-block){border:1px solid var(--border)!important;border-radius:18px!important;background:var(--surface)!important}
 #app #screen-quran :is(.q-sura-title-uz,.quran-ayah-translit,.quran-ayah-icon-btn,.q-audio-btn,.q-translit-toggle){color:var(--gold)!important}
 #app #screen-quran .q-audio-play{border:2px solid var(--gold)!important;color:var(--gold)!important;background:var(--surface-2)!important}
@@ -136,9 +133,10 @@ html[data-theme="light"] #app #screen-quran{--bg:#f7f4ec;--surface:#fffdf7;--sur
 #app #screen-quran .q-audio-play svg{width:26px;height:26px}
 #app #screen-quran .q-audio-btn:disabled{opacity:.35}
 
-/* Global Premium Gold palette, preserving geometry and semantic status colors. */
-html:not([data-theme="dark"]){--bg:#F7F4EC;--bg-2:#F1ECE1;--surface:#FFFDF7;--surface-2:#F5F0E5;--surface-3:#EEE8DA;--surface-hover:#E8DFCD;--text:#302D28;--text-2:#706B62;--text-3:#81796D;--primary:#80652E;--gold:#80652E;--gold-light:#AD9053;--gold-dark:#705726;--green:#80652E;--green-light:#AD9053;--primary-tint:#EEE5CF;--border:#DDD4C2;--border-gold:#B9A77E;--ref-green:#80652E;--ref-green-dark:#705726;--ref-green-soft:#EEE5CF;--rp-green:#80652E;--rp-bg:#F7F4EC;--theme-action:#80652E}
-html[data-theme="dark"]{--bg:#19191B;--surface:#252527;--primary:#C9B078;--gold:#C9B078;--text:#E8E6E1;--text-2:#B5B2AC;--theme-action:#80652E}
+/* Palette B (emerald): the single token definition. Last stylesheet, so it wins. */
+html:not([data-theme="dark"]){--primary:#0D7E5D;--primary-hover:#095A42;--primary-ink:#FFFFFF;--accent:#C9A45C;--accent-ink:#0C362B;--bg:#F6FAF8;--surface:#FFFFFF;--text:#0C362B;--muted:#4F665C;--success:#1E6E43;--danger:#B3261E;--bg-2:color-mix(in srgb,var(--primary) 4%,var(--bg));--surface-2:color-mix(in srgb,var(--primary) 4%,var(--surface));--surface-3:color-mix(in srgb,var(--primary) 8%,var(--surface));--surface-hover:color-mix(in srgb,var(--primary) 10%,var(--surface));--primary-tint:color-mix(in srgb,var(--primary) 10%,var(--surface));--border-gold:color-mix(in srgb,var(--primary) 22%,var(--surface));--border:color-mix(in srgb,var(--text) 14%,var(--surface));--border-strong:color-mix(in srgb,var(--text) 24%,var(--surface));--shadow-sm:0 2px 8px rgba(12,54,43,.06);--shadow-md:0 4px 20px rgba(12,54,43,.08);--shadow-lg:0 8px 40px rgba(12,54,43,.12);--shadow-gold:0 4px 24px color-mix(in srgb,var(--primary) 16%,transparent)}
+html[data-theme="dark"]{color-scheme:dark;--primary:#5CC8A0;--primary-hover:#7FD6B5;--primary-ink:#04261B;--accent:#D9B86A;--accent-ink:#1A1508;--bg:#0C1714;--surface:#15231F;--text:#E4EEEA;--muted:#A3B8AF;--success:#7BD3A1;--danger:#F28B82;--bg-2:color-mix(in srgb,var(--text) 4%,var(--bg));--surface-2:color-mix(in srgb,var(--primary) 6%,var(--surface));--surface-3:color-mix(in srgb,var(--primary) 10%,var(--surface));--surface-hover:color-mix(in srgb,var(--primary) 12%,var(--surface));--primary-tint:color-mix(in srgb,var(--primary) 16%,var(--surface));--border-gold:color-mix(in srgb,var(--primary) 35%,var(--surface));--border:color-mix(in srgb,var(--text) 18%,var(--surface));--border-strong:color-mix(in srgb,var(--text) 28%,var(--surface));--shadow-sm:0 2px 8px rgba(0,0,0,.13);--shadow-md:0 4px 20px rgba(0,0,0,.18);--shadow-lg:0 8px 40px rgba(0,0,0,.25);--shadow-gold:0 4px 24px rgba(0,0,0,.20)}
+html{--green:var(--primary);--gold:var(--primary);--text-gold:var(--primary);--ref-green:var(--primary);--rp-green:var(--primary);--theme-action:var(--primary);--theme-action-hover:var(--primary-hover);--gold-dark:var(--primary-hover);--primary-dark:var(--primary-hover);--ref-green-dark:var(--primary-hover);--gold-light:var(--primary-hover);--green-light:var(--primary-hover);--primary-light:var(--primary-hover);--gold-dim:var(--primary-tint);--ref-green-soft:var(--primary-tint);--gold-active:color-mix(in srgb,var(--primary) 40%,transparent);--gold-glow:color-mix(in srgb,var(--primary) 16%,transparent);--ref-ink:var(--text);--rp-dark:var(--text);--text-2:var(--muted);--text-3:var(--muted);--ref-muted:var(--muted);--rp-muted:var(--muted);--ref-line:var(--border);--rp-line:var(--border);--rp-bg:var(--bg);--gold-border:var(--border-gold);--ref-shadow:var(--shadow-md);--rp-shadow:var(--shadow-md);--itw-deep:#0C1714;--itw-deep2:#15231F;--itw-card:rgba(21,35,31,.88);--itw-card2:rgba(21,35,31,.76);--itw-line:rgba(92,200,160,.25);--itw-mint:#5CC8A0;--itw-green:#5CC8A0;--itw-ink:#E4EEEA;--itw-muted:#A3B8AF;--itw-glow:radial-gradient(circle,rgba(92,200,160,.22),rgba(92,200,160,.09))}
 html body,html #app{background:var(--bg);color:var(--text)}
 #app :is(.bottom-nav,.nav-bar,.tab-bar,#bottom-nav){background:var(--surface)!important;border-color:var(--border)!important}
 
@@ -152,29 +150,29 @@ html body,html #app{background:var(--bg);color:var(--text)}
 #app #screen-location :is(.lc-header,.lc-body,.lc-footer){background:var(--bg)!important;flex-shrink:0!important;overflow:visible!important}
 #app #screen-location .lc-body{flex:1 0 auto!important}
 #app #screen-location .lc-icon-wrap{height:180px!important;min-height:180px!important;flex:0 0 180px!important;display:grid!important;place-items:center!important;overflow:hidden!important}
-#app #screen-location .lc-ring-outer{width:140px!important;height:140px!important;background:rgba(128,101,46,.25)!important;display:grid!important;place-items:center!important}
+#app #screen-location .lc-ring-outer{width:140px!important;height:140px!important;background:color-mix(in srgb,var(--primary) 25%,transparent)!important;display:grid!important;place-items:center!important}
 #app #screen-location .lc-ring-inner{width:100px!important;height:100px!important;background:var(--surface)!important;display:grid!important;place-items:center!important;border-color:var(--gold)!important}
 #app #screen-location :is(.lc-feat,.lc-back,.lc-feat-ic){background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important}
 #app #screen-location :is(.lc-heading,.lc-title,.lc-feat-txt,.lc-back){color:var(--text)!important}
 #app #screen-location :is(.lc-desc,.lc-subtitle,.lc-btn-skip){color:var(--text-2)!important}
-#app #screen-location .lc-btn-main{background:#80652E!important;color:#fff!important;box-shadow:none!important}
+#app #screen-location .lc-btn-main{background:var(--primary)!important;color:var(--primary-ink)!important;box-shadow:none!important}
 #app #screen-location .lc-footer{padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important}
 
 /* Dhikr list only: premium palette, without changing counters. */
 #app #screen-dhikr .zk-screen:has(.zk-list-body),#app #screen-dhikr .zk-list-body{background:var(--bg)!important;color:var(--text)!important}
 #app #screen-dhikr :is(.zk-list-tools,.zk-list-tabs,.zk-list-search,.zk-row){background:var(--surface)!important;border-color:var(--border)!important;box-shadow:none!important}
 #app #screen-dhikr .zk-list-tab{background:transparent!important;color:var(--text)!important;box-shadow:none!important}
-#app #screen-dhikr .zk-list-tab.active{background:#80652E!important;color:white!important}
+#app #screen-dhikr .zk-list-tab.active{background:var(--primary)!important;color:var(--primary-ink)!important}
 #app #screen-dhikr .zk-list-search input{background:transparent!important;color:var(--text)!important;opacity:1!important}
 #app #screen-dhikr .zk-list-search input::placeholder{color:var(--text-2)!important;opacity:1!important}
 #app #screen-dhikr :is(.zk-tr-row,.zk-ref,.zk-mini-num,.zk-list-search span){color:var(--gold)!important}
 #app #screen-dhikr .zk-ar-row{color:var(--text)!important}
 #app #screen-dhikr :is(.zk-sub,.zk-list-hint){color:var(--text-2)!important}
-#app #screen-dhikr .zk-row-ico{background:var(--gold-dim,#EEE5CF)!important;border-color:var(--gold)!important;color:var(--gold)!important;box-shadow:none!important}
+#app #screen-dhikr .zk-row-ico{background:var(--gold-dim,color-mix(in srgb,var(--primary) 14%,var(--surface)))!important;border-color:var(--gold)!important;color:var(--gold)!important;box-shadow:none!important}
 #app #screen-dhikr .zk-mini-ring circle:first-child{stroke:var(--border)!important}
 #app #screen-dhikr .zk-mini-ring circle:nth-child(2){stroke:var(--gold)!important}
-#app #screen-dhikr .zk-screen:has(.zk-list-body) :is(.zk-back,.zk-today-badge){background:#302D28!important;color:#F7F4EC!important;border-color:#AD9053!important;box-shadow:none!important}
-#app #screen-dhikr .zk-screen:has(.zk-list-body) .zk-hdr-ov{background:linear-gradient(90deg,rgba(25,25,27,.65),rgba(25,25,27,.15))!important}
+#app #screen-dhikr .zk-screen:has(.zk-list-body) :is(.zk-back,.zk-today-badge){background:#0C362B!important;color:#F6FAF8!important;border-color:var(--accent)!important;box-shadow:none!important}
+#app #screen-dhikr .zk-screen:has(.zk-list-body) .zk-hdr-ov{background:linear-gradient(90deg,rgba(12,23,20,.65),rgba(12,23,20,.15))!important}
 
 /* Final theme contrast and navigation */
 #app input::placeholder,#app textarea::placeholder{color:var(--text-2)!important;opacity:1!important}
@@ -187,9 +185,24 @@ html body,html #app{background:var(--bg);color:var(--text)}
 #app #screen-prayer .pm-content{height:auto!important;max-height:none!important;min-height:0!important;flex:0 0 auto!important;overflow:visible!important;padding-bottom:24px!important}
 #app #screen-prayer .pm-qazo-link{flex-shrink:0;min-height:48px;scroll-margin-bottom:24px}
 
-:root{--premium-icon-filter:brightness(0) saturate(100%) invert(59%) sepia(26%) saturate(650%) hue-rotate(5deg) brightness(96%) contrast(89%)}
-html[data-theme="dark"]{--premium-icon-filter:brightness(0) saturate(100%) invert(77%) sepia(25%) saturate(560%) hue-rotate(5deg) brightness(95%) contrast(91%)}
+:root{--premium-icon-filter:brightness(0) saturate(100%) invert(89%) sepia(54%) saturate(886%) hue-rotate(81deg) brightness(49%) contrast(92%);--muted-icon-filter:brightness(0) saturate(100%) invert(59%) sepia(22%) saturate(513%) hue-rotate(102deg) brightness(51%) contrast(66%)}
+html[data-theme="dark"]{--premium-icon-filter:brightness(0) saturate(100%) invert(98%) sepia(80%) saturate(1403%) hue-rotate(68deg) brightness(127%) contrast(57%);--muted-icon-filter:brightness(0) saturate(100%) invert(81%) sepia(8%) saturate(503%) hue-rotate(102deg) brightness(102%) contrast(60%)}
 #app #screen-dashboard .db-cell-icon img,#app #screen-dashboard .db-location-pin img,#app .app-nav-item.active .app-nav-icon img{filter:var(--premium-icon-filter)!important}
 #app #screen-dashboard .db-prayer-chip{height:auto!important;min-height:60px!important;display:flex!important;flex-direction:column!important;justify-content:center!important;gap:3px!important;overflow:visible!important}
 #app #screen-dashboard .db-prayer-name{display:block!important;visibility:visible!important;opacity:1!important;line-height:1.25!important;height:auto!important;min-height:12px!important;font-size:10px!important;color:var(--text)!important}
-#app #screen-dashboard .db-prayer-chip.active .db-prayer-name{color:#fff!important}
+#app #screen-dashboard .db-prayer-chip.active .db-prayer-name{color:var(--primary-ink)!important}
+
+/* Palette B contrast: text on photo header and on filled primary controls. */
+#app #screen-prayer .pm-hdr-city{color:#7FD6B5!important}
+html[data-theme="dark"] #app #screen-calendar .hc-cell[style*="background:var(--primary);"] .hc-day-num{color:var(--primary-ink)!important}
+#app #sh-memorize-shahada:not(.active){color:var(--primary-hover)!important}
+#app #screen-hadith .hd-hdr .hd-lang-badge,#app #screen-hadith .hd-hdr .hd-lang-badge *:not(small),#app #screen-names .nm-header .nm-zikr-tot{color:#7FD6B5!important}
+
+/* Palette B fix loop: small text on primary tints, light-theme icons, quieter dark segmented tabs. */
+html:not([data-theme="dark"]) #app :is(#prayer-retry,#quran-translit-btn,.quran-ayah-num-badge,#screen-quran .q-sura-badge,.qz-fiqh-madhhab){color:var(--primary-hover)!important}
+/* Light-theme prayer header base is emerald, not near-black. */
+html:not([data-theme="dark"]) #app #screen-prayer .q-header{background-color:var(--primary-hover)!important}
+/* :where() = zero specificity, so every existing icon filter still wins; only unfiltered (black) icons turn muted. */
+:where(html:not([data-theme="dark"])) :where(img[src*="assets/icons/tabler/"]){filter:var(--muted-icon-filter)}
+html[data-theme="dark"] #app :is(.q-tab-btn.active,.q-tab.active,.qb-tab.active,.ms-tab.active,.du-tab.active,.hd-tab.active,.hc-tab.active,.zk-list-tab.active,#screen-dhikr .zk-list-tab.active){background:var(--primary-tint)!important;color:var(--primary)!important;border-color:var(--border-gold)!important}
+html[data-theme="dark"] #app :is(.q-tab-btn.active,.q-tab.active,.qb-tab.active,.ms-tab.active,.du-tab.active,.hd-tab.active,.hc-tab.active,.zk-list-tab.active,#screen-dhikr .zk-list-tab.active) img[src*="assets/icons/tabler/"]{filter:var(--premium-icon-filter)!important}

@@ -4,13 +4,13 @@
 
 const DhikrScreen = (function () {
 
-  const GOLD   = '#16794A', GOLDD = '#0F5C39', GOLDL = '#CFEEDD';
+  const GOLD   = 'var(--primary)', GOLDD = 'var(--primary-hover)', GOLDL = 'color-mix(in srgb,var(--primary) 14%,var(--surface))';
   const NAVY   = '#FFFFFF';
-  const CREAM  = '#16212B';
-  const CREAMD = 'rgba(22,33,43,.55)';
-  const CREAMM = 'rgba(22,33,43,.28)';
-  const GREEN  = '#4fcfa0';
-  const RED    = '#e05555';
+  const CREAM  = 'var(--text)';
+  const CREAMD = 'var(--text)';
+  const CREAMM = 'var(--muted)';
+  const GREEN  = 'var(--success)';
+  const RED    = 'var(--danger)';
   const BLUE   = '#5b9bd5';
   const PURPLE = '#c084fc';
 
@@ -262,13 +262,13 @@ const DhikrScreen = (function () {
     return `
       <div style="position:relative;width:${S}px;height:${S}px;flex-shrink:0">
         <div style="position:absolute;inset:-4px;border-radius:50%;
-          box-shadow:0 0 40px rgba(22,121,74,.13),0 0 80px rgba(22,121,74,.07);pointer-events:none"></div>
+          box-shadow:0 0 40px color-mix(in srgb,var(--primary) 13%,transparent),0 0 80px color-mix(in srgb,var(--primary) 7%,transparent);pointer-events:none"></div>
         <svg viewBox="0 0 ${S} ${S}" width="${S}" height="${S}" style="transform:rotate(-90deg);position:absolute;inset:0">
           <defs>
             <linearGradient id="zkGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%"   stop-color="${GOLDD}"/>
-              <stop offset="50%"  stop-color="${GOLD}"/>
-              <stop offset="100%" stop-color="${GOLDL}"/>
+              <stop offset="0%"   style="stop-color:${GOLDD}"/>
+              <stop offset="50%"  style="stop-color:${GOLD}"/>
+              <stop offset="100%" style="stop-color:${GOLDL}"/>
             </linearGradient>
             <filter id="zkGlow">
               <feGaussianBlur stdDeviation="3" result="b"/>
@@ -333,7 +333,7 @@ const DhikrScreen = (function () {
           <div class="zk-modal-title">${_T('Tabriklaymiz!','Табриклаймиз!','Поздравляем!','Congratulations!')}</div>
           <div class="zk-modal-sub">${fin ? _T('Siz maqsadga yetdingiz!','Сиз мақсадга етдингиз!','Вы достигли цели!','You reached your goal!') : `${_T('Siz','Сиз','Вы','You')} ${val}-${_T('maqsadga yetdingiz!','мақсадга етдингиз!','-я цель достигнута!',' goal reached!')}`}</div>
           <div class="zk-modal-dua">${_T('Alloh qabul qilsin','Аллоҳ қабул қилсин','Да примет Аллах','May Allah accept')} 🤲</div>
-          <button class="zk-modal-btn" id="zk-m-cont">${fin ? '✨ ' + _T('Yana bir marta','Яна бир марта','Ещё раз','Again') : '▶ ' + _T('Davom etish','Давом этиш','Продолжить','Continue')}</button>
+          <button class="zk-modal-btn" id="zk-m-cont">${fin ? '<i class="ic ic-sparkles" aria-hidden="true"></i> ' + _T('Yana bir marta','Яна бир марта','Ещё раз','Again') : '▶ ' + _T('Davom etish','Давом этиш','Продолжить','Continue')}</button>
           ${fin ? `<button class="zk-modal-btn2" id="zk-m-end">✓ ${_T('Tugatish','Тугатиш','Завершить','Finish')}</button>` : ''}
         </div>
       </div>`;

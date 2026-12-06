@@ -102,7 +102,7 @@ const DuasScreen = (function () {
         📂 ${_T('Kategoriya','Категория','Категории','Categories')}
       </button>
       <button class="du-tab${_tab === 'saqlangan' ? ' active' : ''}" data-tab="saqlangan">
-        ⭐ ${_T('Saqlangan','Сақланган','Сохранённые','Saved')}${favCnt > 0 ? ' · ' + favCnt : ''}
+        <i class="ic ic-star" aria-hidden="true"></i> ${_T('Saqlangan','Сақланган','Сохранённые','Saved')}${favCnt > 0 ? ' · ' + favCnt : ''}
       </button>
     </div>
   </div>
@@ -181,7 +181,7 @@ ${results.length === 0
     <span class="du-detail-manba-val">${_esc(dua.source || '')}</span>
   </div>
   <button class="du-save-btn${saved ? ' saved' : ''}" id="du-save-btn" data-id="${dua.id}">
-    ${saved ? '⭐ ' + _T('Saqlangan','Сақланган','Сохранено','Saved') : '⭐ ' + _T('Saqlash','Сақлаш','Сохранить','Save')}
+    ${saved ? '<i class="ic ic-star" aria-hidden="true"></i> ' + _T('Saqlangan','Сақланган','Сохранено','Saved') : '<i class="ic ic-star" aria-hidden="true"></i> ' + _T('Saqlash','Сақлаш','Сохранить','Save')}
   </button>
 </div>`;
   }
@@ -189,7 +189,7 @@ ${results.length === 0
   /* ── Saved tab ── */
   function _buildSaved() {
     const favIds = _getFavs();
-    if (!favIds.length) return `<div class="du-empty">⭐ ${_T('Hali hech narsa saqlanmagan','Ҳали ҳеч нарса сақланмаган','Пока ничего не сохранено','Nothing saved yet')}</div>`;
+    if (!favIds.length) return `<div class="du-empty"><i class="ic ic-star" aria-hidden="true"></i> ${_T('Hali hech narsa saqlanmagan','Ҳали ҳеч нарса сақланмаган','Пока ничего не сохранено','Nothing saved yet')}</div>`;
     const all   = (typeof DUAS_DATA !== 'undefined') ? Object.values(DUAS_DATA).flat() : [];
     const saved = all.filter(d => favIds.includes(d.id));
     const favs  = _getFavs();
@@ -209,7 +209,7 @@ ${saved.map(d => _buildCard(d, favs, false)).join('\n')}`;
   <div class="du-card-uz">"${_esc(transl)}"</div>` : ''}
   <div class="du-card-foot">
     <span class="du-card-src">${_esc(dua.source || '')}</span>
-    <button class="du-card-star${saved ? ' saved' : ''}" data-id="${dua.id}">⭐</button>
+    <button class="du-card-star${saved ? ' saved' : ''}" data-id="${dua.id}"><i class="ic ic-star" aria-hidden="true"></i></button>
   </div>
 </div>`;
   }
@@ -277,7 +277,7 @@ ${saved.map(d => _buildCard(d, favs, false)).join('\n')}`;
         const id = saveBtn.dataset.id;
         _toggleFav(id);
         const isSaved = _getFavs().includes(id);
-        saveBtn.textContent = isSaved ? '⭐ ' + _T('Saqlangan','Сақланган','Сохранено','Saved') : '⭐ ' + _T('Saqlash','Сақлаш','Сохранить','Save');
+        saveBtn.innerHTML = isSaved ? '<i class="ic ic-star" aria-hidden="true"></i> ' + _T('Saqlangan','Сақланган','Сохранено','Saved') : '<i class="ic ic-star" aria-hidden="true"></i> ' + _T('Saqlash','Сақлаш','Сохранить','Save');
         saveBtn.classList.toggle('saved', isSaved);
         _updateFavTab(el);
         window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('medium');
@@ -300,7 +300,7 @@ ${saved.map(d => _buildCard(d, favs, false)).join('\n')}`;
           const cnt  = body?.querySelectorAll('.du-card').length || 0;
           const lbl  = body?.querySelector('.du-sec-lbl');
           if (lbl) lbl.textContent = `${_T('SAQLANGAN','САҚЛАНГАН','СОХРАНЁННЫЕ','SAVED')} · ${cnt} ${_T('TA','ТА','ШТ.','ITEMS')}`;
-          if (cnt === 0 && body) body.innerHTML = `<div class="du-empty">⭐ ${_T('Hali hech narsa saqlanmagan','Ҳали ҳеч нарса сақланмаган','Пока ничего не сохранено','Nothing saved yet')}</div>`;
+          if (cnt === 0 && body) body.innerHTML = `<div class="du-empty"><i class="ic ic-star" aria-hidden="true"></i> ${_T('Hali hech narsa saqlanmagan','Ҳали ҳеч нарса сақланмаган','Пока ничего не сохранено','Nothing saved yet')}</div>`;
         }
         window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('medium');
         return;
@@ -340,7 +340,7 @@ ${saved.map(d => _buildCard(d, favs, false)).join('\n')}`;
   function _updateFavTab(el) {
     const cnt = _getFavs().length;
     const btn = el.querySelector('.du-tab[data-tab="saqlangan"]');
-    if (btn) btn.textContent = `⭐ ${_T('Saqlangan','Сақланган','Сохранённые','Saved')}${cnt > 0 ? ' · ' + cnt : ''}`;
+    if (btn) btn.innerHTML = `<i class="ic ic-star" aria-hidden="true"></i> ${_T('Saqlangan','Сақланган','Сохранённые','Saved')}${cnt > 0 ? ' · ' + cnt : ''}`;
   }
 
   function _backLabel() {

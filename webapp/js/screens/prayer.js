@@ -41,7 +41,7 @@ const PrayerScreen = (function () {
     { max:300, label:'Juda zararli',         label_cyr:'Жуда зарарли',        label_ru:'Очень вредно',      label_en:'Very Unhealthy',
                label_tr:'Çok sağlıksız',    label_ar:'ضار جداً',            label_kk:'Өте зиянды',       label_tg:'Хеле зарарнок',
                label_ky:'Абдан зыяндуу',   label_de:'Sehr ungesund',       label_fr:'Très malsain',      label_id:'Sangat tidak sehat',
-               label_hi:'बहुत अस्वस्थ',     label_ur:'بہت نقصاندہ',         color:'#e05555', safe:false },
+               label_hi:'बहुत अस्वस्थ',     label_ur:'بہت نقصاندہ',         color:'var(--danger)', safe:false },
     { max:500, label:'Xavfli',              label_cyr:'Хавфли',              label_ru:'Опасно',            label_en:'Hazardous',
                label_tr:'Tehlikeli',        label_ar:'خطر',                 label_kk:'Қауіпті',          label_tg:'Хатарнок',
                label_ky:'Кооптуу',          label_de:'Gefährlich',          label_fr:'Dangereux',         label_id:'Berbahaya',
@@ -762,22 +762,22 @@ const PrayerScreen = (function () {
   function _weatherSvg(hour, size) {
     size = size || 22;
     const isDay = hour >= 4 && hour < 19;
-    const G = '#16794A', GL = '#CFEEDD', C = 'rgba(22,33,43,.55)';
+    const G = 'var(--primary)', GL = 'color-mix(in srgb,var(--primary) 14%,var(--surface))', C = 'var(--muted)';
     if (!isDay) {
-      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><path d="M22 4a13 13 0 1 0 6 14 11 11 0 0 1-6-14Z" fill="${C}"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><path d="M22 4a13 13 0 1 0 6 14 11 11 0 0 1-6-14Z" style="fill:${C}"/></svg>`;
     }
     if (hour >= 10 && hour <= 16) {
       const rays = [0,60,120,180,240,300].map(a => {
         const r = a*Math.PI/180;
-        return `<line x1="${(13+8.5*Math.cos(r)).toFixed(1)}" y1="${(12+8.5*Math.sin(r)).toFixed(1)}" x2="${(13+11.5*Math.cos(r)).toFixed(1)}" y2="${(12+11.5*Math.sin(r)).toFixed(1)}" stroke="${G}" stroke-width="2" stroke-linecap="round"/>`;
+        return `<line x1="${(13+8.5*Math.cos(r)).toFixed(1)}" y1="${(12+8.5*Math.sin(r)).toFixed(1)}" x2="${(13+11.5*Math.cos(r)).toFixed(1)}" y2="${(12+11.5*Math.sin(r)).toFixed(1)}" style="stroke:${G}" stroke-width="2" stroke-linecap="round"/>`;
       }).join('');
-      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="12" r="6" fill="${G}"/>${rays}<path d="M11 25a5 5 0 0 1-.6-9.97A6.5 6.5 0 0 1 23 14.2 5.5 5.5 0 0 1 26.5 25H11Z" fill="${C}"/></svg>`;
+      return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><circle cx="13" cy="12" r="6" style="fill:${G}"/>${rays}<path d="M11 25a5 5 0 0 1-.6-9.97A6.5 6.5 0 0 1 23 14.2 5.5 5.5 0 0 1 26.5 25H11Z" style="fill:${C}"/></svg>`;
     }
     const rays = [0,45,90,135,180,225,270,315].map(a => {
       const r = a*Math.PI/180;
-      return `<line x1="${(16+10*Math.cos(r)).toFixed(1)}" y1="${(16+10*Math.sin(r)).toFixed(1)}" x2="${(16+14*Math.cos(r)).toFixed(1)}" y2="${(16+14*Math.sin(r)).toFixed(1)}" stroke="${G}" stroke-width="2" stroke-linecap="round"/>`;
+      return `<line x1="${(16+10*Math.cos(r)).toFixed(1)}" y1="${(16+10*Math.sin(r)).toFixed(1)}" x2="${(16+14*Math.cos(r)).toFixed(1)}" y2="${(16+14*Math.sin(r)).toFixed(1)}" style="stroke:${G}" stroke-width="2" stroke-linecap="round"/>`;
     }).join('');
-    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="7" fill="${G}"/>${rays}</svg>`;
+    return `<svg width="${size}" height="${size}" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="7" style="fill:${G}"/>${rays}</svg>`;
   }
 
   /* ── Sun arc card — elliptical arc, fully contained ───────────── */
@@ -801,13 +801,13 @@ const PrayerScreen = (function () {
     const sy = (52  - 38  * Math.sin(θ)).toFixed(1);   /* max rise = 38px */
 
     const sunDot = isDay ? `
-      <circle cx="${sx}" cy="${sy}" r="10" fill="#16794A" fill-opacity=".18"/>
-      <circle cx="${sx}" cy="${sy}" r="5"  fill="#16794A"/>` : '';
+      <circle cx="${sx}" cy="${sy}" r="10" style="fill:var(--primary)" fill-opacity=".18"/>
+      <circle cx="${sx}" cy="${sy}" r="5"  style="fill:var(--primary)"/>` : '';
 
     return `
-      <div style="background:rgba(22,121,74,.06);border:1px solid rgba(22,121,74,.16);
+      <div style="background:color-mix(in srgb,var(--primary) 6%,transparent);border:1px solid color-mix(in srgb,var(--primary) 16%,transparent);
                   border-radius:16px;padding:14px 16px 12px;margin-bottom:10px;overflow:hidden">
-        <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);
+        <div style="font-size:9px;font-weight:700;color:var(--muted);
                     letter-spacing:1.3px;text-transform:uppercase;margin-bottom:10px">
           ${_l('sunArc', _lang)}
         </div>
@@ -816,31 +816,31 @@ const PrayerScreen = (function () {
           <defs>
             <linearGradient id="sunArcG" x1="0%" y1="0%" x2="100%" y2="0%">
               <stop offset="0%"   stop-color="#5b9bd5" stop-opacity=".4"/>
-              <stop offset="50%"  stop-color="#16794A"/>
+              <stop offset="50%"  style="stop-color:var(--primary)"/>
               <stop offset="100%" stop-color="#5b9bd5" stop-opacity=".4"/>
             </linearGradient>
           </defs>
           <line x1="12" y1="52" x2="268" y2="52"
-                stroke="rgba(22,33,43,.1)" stroke-width="1" stroke-dasharray="4 4"/>
+                style="stroke:var(--muted)" stroke-width="1" stroke-dasharray="4 4"/>
           <path d="M12 52 A128 38 0 0 1 268 52"
                 fill="none" stroke="url(#sunArcG)" stroke-width="2.5"
                 stroke-linecap="round" opacity=".7"/>
-          <circle cx="12"  cy="52" r="3.5" fill="rgba(22,33,43,.22)"/>
-          <circle cx="268" cy="52" r="3.5" fill="rgba(22,33,43,.22)"/>
+          <circle cx="12"  cy="52" r="3.5" style="fill:var(--muted)"/>
+          <circle cx="268" cy="52" r="3.5" style="fill:var(--muted)"/>
           ${sunDot}
         </svg>
         <div style="display:flex;justify-content:space-between;align-items:flex-start">
           <div>
-            <div style="font-size:9px;color:rgba(22,33,43,.38);margin-bottom:3px">🌅 ${_l('sunRise', _lang)}</div>
-            <div style="font-size:13px;font-weight:700;color:#16212B">${riseTime}</div>
+            <div style="font-size:9px;color:var(--muted);margin-bottom:3px"><i class="ic ic-sunrise" aria-hidden="true"></i> ${_l('sunRise', _lang)}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text)">${riseTime}</div>
           </div>
           <div style="text-align:center">
-            <div style="font-size:9px;color:rgba(22,33,43,.38);margin-bottom:3px">${_l('dayLen', _lang)}</div>
-            <div style="font-size:13px;font-weight:700;color:#16794A">${dayLen}</div>
+            <div style="font-size:9px;color:var(--muted);margin-bottom:3px">${_l('dayLen', _lang)}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--primary)">${dayLen}</div>
           </div>
           <div style="text-align:right">
-            <div style="font-size:9px;color:rgba(22,33,43,.38);margin-bottom:3px">🌇 ${_l('sunSet', _lang)}</div>
-            <div style="font-size:13px;font-weight:700;color:#16212B">${setTime}</div>
+            <div style="font-size:9px;color:var(--muted);margin-bottom:3px">🌇 ${_l('sunSet', _lang)}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--text)">${setTime}</div>
           </div>
         </div>
       </div>`;
@@ -851,16 +851,16 @@ const PrayerScreen = (function () {
     const items = hourly.map((h, i) => {
       const hr  = parseInt((h.time||'0').split(':')[0]);
       const pop = h.precip_pct || h.pop || 0;
-      const BG  = i===0 ? 'rgba(22,121,74,.1)'  : 'rgba(255,255,255,.04)';
-      const BD  = i===0 ? 'rgba(22,121,74,.25)' : 'rgba(255,255,255,.06)';
-      const TC  = i===0 ? '#16794A'              : 'rgba(22,33,43,.28)';
+      const BG  = i===0 ? 'color-mix(in srgb,var(--primary) 10%,transparent)'  : 'rgba(255,255,255,.04)';
+      const BD  = i===0 ? 'color-mix(in srgb,var(--primary) 25%,transparent)' : 'rgba(255,255,255,.06)';
+      const TC  = i===0 ? 'var(--primary)'              : 'var(--muted)';
       return `
         <div style="flex-shrink:0;background:${BG};border:1px solid ${BD};border-radius:12px;
                     padding:10px 10px 8px;text-align:center;min-width:56px;
                     display:flex;flex-direction:column;align-items:center;gap:6px">
           <div style="font-size:10px;font-weight:700;color:${TC}">${i===0?_l('now',_lang):h.time}</div>
           ${_weatherSvg(hr, 24)}
-          <div style="font-size:14px;font-weight:800;color:#16212B">${h.temp_c}°</div>
+          <div style="font-size:14px;font-weight:800;color:var(--text)">${h.temp_c}°</div>
           <div style="font-size:9px;color:#5b9bd5;font-weight:600;visibility:${pop>0?'visible':'hidden'}">💧${pop}%</div>
         </div>`;
     }).join('');
@@ -883,16 +883,16 @@ const PrayerScreen = (function () {
         <div style="display:flex;align-items:center;gap:10px;
                     background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);
                     border-radius:12px;padding:9px 12px">
-          <span style="font-size:12px;font-weight:700;color:${i===0?'#16794A':'#16212B'};width:72px;flex-shrink:0">${i===0?_l('today',_lang):_esc(day.day_name||day.date||'')}</span>
+          <span style="font-size:12px;font-weight:700;color:${i===0?'var(--primary)':'var(--text)'};width:72px;flex-shrink:0">${i===0?_l('today',_lang):_esc(day.day_name||day.date||'')}</span>
           ${_weatherSvg(hr, 22)}
           <span style="font-size:9px;color:#5b9bd5;font-weight:600;width:34px;text-align:center;visibility:${pop>0?'visible':'hidden'}">${pop}%</span>
           <div style="flex:1;display:flex;align-items:center;gap:6px;justify-content:flex-end">
-            <span style="font-size:11px;color:rgba(22,33,43,.55);font-weight:600">${mn == null ? '—' : mn+'°'}</span>
+            <span style="font-size:11px;color:var(--text);font-weight:600">${mn == null ? '—' : mn+'°'}</span>
             <div style="width:46px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);position:relative;overflow:hidden">
               <div style="position:absolute;left:${left}%;width:${width}%;height:100%;
-                          background:linear-gradient(90deg,#5b9bd5,#16794A);border-radius:2px"></div>
+                          background:linear-gradient(90deg,#5b9bd5,var(--primary));border-radius:2px"></div>
             </div>
-            <span style="font-size:12px;color:#16212B;font-weight:800">${mx == null ? '—' : mx+'°'}</span>
+            <span style="font-size:12px;color:var(--text);font-weight:800">${mx == null ? '—' : mx+'°'}</span>
           </div>
         </div>`;
     }).join('');
@@ -917,14 +917,14 @@ const PrayerScreen = (function () {
         return `
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:16px;text-align:center">
           <div style="width:44px;height:44px;border:3px solid rgba(91,155,213,.15);border-top-color:#5b9bd5;border-radius:50%;animation:spin 1s linear infinite"></div>
-          <div style="font-size:13px;color:rgba(22,33,43,.5)">${_T('Ob-havo yuklanmoqda…','Об-ҳаво юкланмоқда…','Погода загружается…','Weather loading…')}</div>
+          <div style="font-size:13px;color:var(--muted)">${_T('Ob-havo yuklanmoqda…','Об-ҳаво юкланмоқда…','Погода загружается…','Weather loading…')}</div>
         </div>`;
       }
       /* All retries exhausted — show error state */
       return `
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:14px;text-align:center">
           <div style="font-size:36px">🌦️</div>
-          <div style="font-size:13px;color:rgba(22,33,43,.55);line-height:1.6">${_T("Ob-havo ma'lumoti vaqtincha mavjud emas","Об-ҳаво маълумоти вақтинча мавжуд эмас","Данные о погоде временно недоступны","Weather data temporarily unavailable")}</div>
+          <div style="font-size:13px;color:var(--text);line-height:1.6">${_T("Ob-havo ma'lumoti vaqtincha mavjud emas","Об-ҳаво маълумоти вақтинча мавжуд эмас","Данные о погоде временно недоступны","Weather data temporarily unavailable")}</div>
           <button onclick="PrayerScreen._retryWeatherFull&&PrayerScreen._retryWeatherFull()"
             style="background:rgba(91,155,213,.12);border:1px solid rgba(91,155,213,.25);border-radius:12px;color:#5b9bd5;font-size:12px;font-weight:700;padding:8px 20px;cursor:pointer">
             ${_l('refresh',_lang)}
@@ -940,16 +940,16 @@ const PrayerScreen = (function () {
       <div style="height:1px;background:rgba(91,155,213,.18);margin:12px 0 10px"></div>
       <div style="display:flex;justify-content:space-between">
         <div style="display:flex;align-items:center;gap:5px">
-          <span style="font-size:10px;color:rgba(22,33,43,.28)">${_T('Eng yuqori','Энг юқори','Макс.','Max.')}</span>
-          <span style="font-size:13px;font-weight:800;color:#16794A">${w.temp_max_c}°</span>
+          <span style="font-size:10px;color:var(--muted)">${_T('Eng yuqori','Энг юқори','Макс.','Max.')}</span>
+          <span style="font-size:13px;font-weight:800;color:var(--primary)">${w.temp_max_c}°</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px">
-          <span style="font-size:10px;color:rgba(22,33,43,.28)">${_T('Eng past','Энг паст','Мин.','Min.')}</span>
+          <span style="font-size:10px;color:var(--muted)">${_T('Eng past','Энг паст','Мин.','Min.')}</span>
           <span style="font-size:13px;font-weight:800;color:#5b9bd5">${w.temp_min_c}°</span>
         </div>
         <div style="display:flex;align-items:center;gap:5px">
-          <span style="font-size:10px;color:rgba(22,33,43,.28)">${_T('Yangilandi','Янгиланди','Обновлено','Updated')}</span>
-          <span style="font-size:11px;font-weight:700;color:rgba(22,33,43,.55)">${nowStr}</span>
+          <span style="font-size:10px;color:var(--muted)">${_T('Yangilandi','Янгиланди','Обновлено','Updated')}</span>
+          <span style="font-size:11px;font-weight:700;color:var(--text)">${nowStr}</span>
         </div>
       </div>` : '';
 
@@ -959,12 +959,12 @@ const PrayerScreen = (function () {
         <div style="display:flex;justify-content:space-between;align-items:center">
           <div>
             <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">${_weatherSvg(nowH, 40)}</div>
-            <div style="font-size:13px;color:#16212B;font-weight:600">${_esc(w.description)}</div>
-            <div style="font-size:10px;color:rgba(22,33,43,.28);margin-top:2px">📍 ${_esc(w.city || _data.city || '')}</div>
+            <div style="font-size:13px;color:var(--text);font-weight:600">${_esc(w.description)}</div>
+            <div style="font-size:10px;color:var(--muted);margin-top:2px">📍 ${_esc(w.city || _data.city || '')}</div>
           </div>
           <div style="text-align:right">
-            <div style="font-size:48px;font-weight:800;color:#16212B;letter-spacing:-2px;line-height:1">${w.temp_c}°</div>
-            <div style="font-size:10px;color:rgba(22,33,43,.55);margin-top:4px">${_T('His qilinadi','Ҳис қилинади','Ощущается','Feels like')}: ${w.feels_like_c}°</div>
+            <div style="font-size:48px;font-weight:800;color:var(--text);letter-spacing:-2px;line-height:1">${w.temp_c}°</div>
+            <div style="font-size:10px;color:var(--text);margin-top:4px">${_T('His qilinadi','Ҳис қилинади','Ощущается','Feels like')}: ${w.feels_like_c}°</div>
           </div>
         </div>
         ${minMaxHtml}
@@ -978,18 +978,18 @@ const PrayerScreen = (function () {
 
     /* ── Hourly (React prototype exact, inline styles only) ── */
     const hourlyHtml = (w.hourly && w.hourly.length) ? `
-      <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.3px;text-transform:uppercase;margin-top:14px;margin-bottom:8px">${_T('SOATLIK PROGNOZ','СОАТЛИК ПРОГНОЗ','ПОЧАСОВОЙ ПРОГНОЗ','HOURLY FORECAST')}</div>
+      <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-top:14px;margin-bottom:8px">${_T('SOATLIK PROGNOZ','СОАТЛИК ПРОГНОЗ','ПОЧАСОВОЙ ПРОГНОЗ','HOURLY FORECAST')}</div>
       <div style="display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:14px;padding-bottom:2px">
         ${w.hourly.map((h, i) => {
           const hr  = parseInt((h.time||'0').split(':')[0]);
           const pop = h.precip_pct || 0;
-          const BG  = i===0 ? 'rgba(22,121,74,.1)'  : 'rgba(255,255,255,.04)';
-          const BD  = i===0 ? 'rgba(22,121,74,.25)' : 'rgba(255,255,255,.06)';
-          const TC  = i===0 ? '#16794A'              : 'rgba(22,33,43,.28)';
+          const BG  = i===0 ? 'color-mix(in srgb,var(--primary) 10%,transparent)'  : 'rgba(255,255,255,.04)';
+          const BD  = i===0 ? 'color-mix(in srgb,var(--primary) 25%,transparent)' : 'rgba(255,255,255,.06)';
+          const TC  = i===0 ? 'var(--primary)'              : 'var(--muted)';
           return `<div style="flex-shrink:0;background:${BG};border:1px solid ${BD};border-radius:12px;padding:10px 10px 8px;text-align:center;min-width:52px;display:flex;flex-direction:column;align-items:center;gap:6px">
             <div style="font-size:9px;font-weight:700;color:${TC}">${i===0?_l('now',_lang):h.time}</div>
             ${_weatherSvg(hr, 22)}
-            <div style="font-size:13px;font-weight:800;color:#16212B">${h.temp_c}°</div>
+            <div style="font-size:13px;font-weight:800;color:var(--text)">${h.temp_c}°</div>
             <div style="font-size:8px;color:#5b9bd5;font-weight:600;visibility:${pop>0?'visible':'hidden'}">💧${pop}%</div>
           </div>`;
         }).join('')}
@@ -1000,27 +1000,27 @@ const PrayerScreen = (function () {
       { ic:'💨', l:_T('Shamol','Шамол','Ветер','Wind'),           v: w.wind_kmph     != null ? `${w.wind_kmph} km/h`  : '—', sub: w.wind_dir_full || w.wind_dir || '' },
       { ic:'💧', l:_T('Namlik','Намлик','Влажность','Humidity'),     v: w.humidity      != null ? `${w.humidity}%`        : '—', sub: _T('Qulay daraja','Қулай даража','Комфортный уровень','Comfortable level')  },
       { ic:'🌡️', l:_T('Bosim','Босим','Давление','Pressure'),       v: w.pressure_hpa  != null ? `${w.pressure_hpa}`    : '—', sub: _T('hPa · Barqaror','hPa · Барқарор','гПа · Устойчиво','hPa · Stable') },
-      { ic:'☀️', l:_T('UV indeksi','УВ индекси','УФ-индекс','UV index'), v: w.uv_index  != null ? `${w.uv_index}`         : '—', sub: _T("O'rtacha",'Ўртача','Умеренно','Moderate')                       },
+      { ic:'<i class="ic ic-sun" aria-hidden="true"></i>', l:_T('UV indeksi','УВ индекси','УФ-индекс','UV index'), v: w.uv_index  != null ? `${w.uv_index}`         : '—', sub: _T("O'rtacha",'Ўртача','Умеренно','Moderate')                       },
       { ic:'👁️', l:_T("Ko'rinish",'Кўриниш','Видимость','Visibility'), v: w.visibility_km != null ? `${w.visibility_km} km`: '—', sub: _T('Aniq','Аниқ','Ясно','Clear')                               },
       { ic:'❄️', l:_T('Shabnam nuq.','Шабнам нуқ.','Точка росы','Dew point'), v: w.dew_point_c != null ? `${w.dew_point_c}°`: '—', sub: _T('Qulay','Қулай','Комфортно','Comfortable')                   },
     ];
     const batafsil = `
-      <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T('BATAFSIL','БАТАФСИЛ','ПОДРОБНЕЕ','DETAILS')}</div>
+      <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T('BATAFSIL','БАТАФСИЛ','ПОДРОБНЕЕ','DETAILS')}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px">
         ${details.map(x => `
           <div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:10px 12px">
             <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
               <span style="font-size:13px">${x.ic}</span>
-              <span style="font-size:8px;font-weight:700;color:rgba(22,33,43,.45);letter-spacing:.5px;text-transform:uppercase">${x.l}</span>
+              <span style="font-size:8px;font-weight:700;color:var(--muted);letter-spacing:.5px;text-transform:uppercase">${x.l}</span>
             </div>
-            <div style="font-size:16px;font-weight:800;color:#16212B;letter-spacing:-.3px;margin-bottom:2px">${x.v}</div>
-            <div style="font-size:8px;color:rgba(22,33,43,.35)">${x.sub}</div>
+            <div style="font-size:16px;font-weight:800;color:var(--text);letter-spacing:-.3px;margin-bottom:2px">${x.v}</div>
+            <div style="font-size:8px;color:var(--muted)">${x.sub}</div>
           </div>`).join('')}
       </div>`;
 
     /* ── 5-day forecast (React prototype exact, inline styles only) ── */
     const forecastHtml = (w.forecast && w.forecast.length) ? `
-      <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T('5 KUNLIK PROGNOZ','5 КУНЛИК ПРОГНОЗ','5-ДНЕВНЫЙ ПРОГНОЗ','5-DAY FORECAST')}</div>
+      <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T('5 KUNLIK PROGNOZ','5 КУНЛИК ПРОГНОЗ','5-ДНЕВНЫЙ ПРОГНОЗ','5-DAY FORECAST')}</div>
       <div style="display:flex;flex-direction:column;gap:5px">
         ${w.forecast.map((day, i) => {
           const mn  = day.temp_min_c != null ? day.temp_min_c : null;
@@ -1029,15 +1029,15 @@ const PrayerScreen = (function () {
           const lft = Math.max(0, ((mn - 8) / 22) * 100).toFixed(0);
           const wid = Math.min(100, ((mx - mn) / 22) * 100).toFixed(0);
           return `<div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:9px 12px">
-            <span style="font-size:11px;font-weight:700;color:${i===0?'#16794A':'#16212B'};width:62px;flex-shrink:0">${i===0?_l('today',_lang):_esc(day.day_name||day.date||'')}</span>
+            <span style="font-size:11px;font-weight:700;color:${i===0?'var(--primary)':'var(--text)'};width:62px;flex-shrink:0">${i===0?_l('today',_lang):_esc(day.day_name||day.date||'')}</span>
             ${_weatherSvg(14, 20)}
             <span style="font-size:9px;color:#5b9bd5;font-weight:600;width:34px;text-align:center;visibility:${pop>0?'visible':'hidden'}">${pop}%</span>
             <div style="flex:1;display:flex;align-items:center;gap:6px;justify-content:flex-end">
-              <span style="font-size:11px;color:rgba(22,33,43,.55);font-weight:600">${mn == null ? '—' : mn+'°'}</span>
+              <span style="font-size:11px;color:var(--text);font-weight:600">${mn == null ? '—' : mn+'°'}</span>
               <div style="width:46px;height:3px;border-radius:2px;background:rgba(255,255,255,.08);position:relative;overflow:hidden">
-                <div style="position:absolute;left:${lft}%;width:${wid}%;height:100%;background:linear-gradient(90deg,#5b9bd5,#16794A);border-radius:2px"></div>
+                <div style="position:absolute;left:${lft}%;width:${wid}%;height:100%;background:linear-gradient(90deg,#5b9bd5,var(--primary));border-radius:2px"></div>
               </div>
-              <span style="font-size:11px;color:#16212B;font-weight:800">${mx == null ? '—' : mx+'°'}</span>
+              <span style="font-size:11px;color:var(--text);font-weight:800">${mx == null ? '—' : mx+'°'}</span>
             </div>
           </div>`;
         }).join('')}
@@ -1062,7 +1062,7 @@ const PrayerScreen = (function () {
       return `
         <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;padding:60px 20px;gap:16px;text-align:center">
           <div style="width:44px;height:44px;border:3px solid rgba(91,155,213,.15);border-top-color:#5b9bd5;border-radius:50%;animation:spin 1s linear infinite"></div>
-          <div id="prayer-aqi-loading" style="font-size:13px;color:rgba(22,33,43,.5)">${_T('Havo sifati yuklanmoqda…','Ҳаво сифати юкланмоқда…','Качество воздуха загружается…','Air quality loading…')}</div>
+          <div id="prayer-aqi-loading" style="font-size:13px;color:var(--muted)">${_T('Havo sifati yuklanmoqda…','Ҳаво сифати юкланмоқда…','Качество воздуха загружается…','Air quality loading…')}</div>
           <button onclick="(function(){var b=document.getElementById('prayer-aqi-btn');if(b)b.disabled=true;PrayerScreen._retryWeather&&PrayerScreen._retryWeather();})()" id="prayer-aqi-btn"
             style="background:rgba(91,155,213,.12);border:1px solid rgba(91,155,213,.25);border-radius:12px;color:#5b9bd5;font-size:12px;font-weight:700;padding:8px 20px;cursor:pointer;margin-top:4px">
             ${_l('refresh',_lang)}
@@ -1092,7 +1092,7 @@ const PrayerScreen = (function () {
                   <stop offset="0%" stop-color="#4fcfa0"/>
                   <stop offset="35%" stop-color="#a3e635"/>
                   <stop offset="60%" stop-color="#f59e0b"/>
-                  <stop offset="80%" stop-color="#e05555"/>
+                  <stop offset="80%" style="stop-color:var(--danger)"/>
                   <stop offset="100%" stop-color="#c084fc"/>
                 </linearGradient>
               </defs>
@@ -1102,21 +1102,21 @@ const PrayerScreen = (function () {
             </svg>
             <div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center">
               <div style="font-size:32px;font-weight:800;color:${lvl.color};letter-spacing:-1px;line-height:1">${aqiVal}</div>
-              <div style="font-size:8px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1px;text-transform:uppercase;margin-top:2px">AQI</div>
+              <div style="font-size:8px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;margin-top:2px">AQI</div>
             </div>
           </div>
           <div style="flex:1">
-            <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">${_T('HAVO SIFATI','ҲАВО СИФАТИ','КАЧЕСТВО ВОЗДУХА','AIR QUALITY')}</div>
+            <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.2px;text-transform:uppercase;margin-bottom:4px">${_T('HAVO SIFATI','ҲАВО СИФАТИ','КАЧЕСТВО ВОЗДУХА','AIR QUALITY')}</div>
             <div style="font-size:18px;font-weight:800;color:${lvl.color};letter-spacing:-.3px;margin-bottom:6px">${_aqiLabel(lvl)}</div>
-            <div style="font-size:10px;color:rgba(22,33,43,.55);line-height:1.6">📍 ${_esc(_data.city || '')}<br>${_T('Yangilandi','Янгиланди','Обновлено','Updated')}: ${nowStr}</div>
+            <div style="font-size:10px;color:var(--text);line-height:1.6">📍 ${_esc(_data.city || '')}<br>${_T('Yangilandi','Янгиланди','Обновлено','Updated')}: ${nowStr}</div>
           </div>
         </div>
         <div style="margin-top:14px">
-          <div style="height:6px;border-radius:3px;overflow:hidden;background:linear-gradient(90deg,#4fcfa0,#a3e635,#f59e0b,#e05555,#c084fc);position:relative">
+          <div style="height:6px;border-radius:3px;overflow:hidden;background:linear-gradient(90deg,#4fcfa0,#a3e635,#f59e0b,var(--danger),#c084fc);position:relative">
             <div style="position:absolute;top:-2px;left:${needlePct}%;width:2px;height:10px;background:#fff;border-radius:1px;transform:translateX(-50%)"></div>
           </div>
           <div style="display:flex;justify-content:space-between;margin-top:4px">
-            ${['0','50','100','150','200+'].map(l=>`<span style="font-size:7px;color:rgba(22,33,43,.28)">${l}</span>`).join('')}
+            ${['0','50','100','150','200+'].map(l=>`<span style="font-size:7px;color:var(--muted)">${l}</span>`).join('')}
           </div>
         </div>
       </div>`;
@@ -1136,13 +1136,13 @@ const PrayerScreen = (function () {
         <div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:10px 8px;text-align:center">
           <div style="position:relative;width:40px;height:40px;margin:0 auto 6px;opacity:.25">
             <svg width="40" height="40" style="transform:rotate(-90deg)"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="3.5"/></svg>
-            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:rgba(22,33,43,.3)">—</div>
+            <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:var(--muted)">—</div>
           </div>
-          <div style="font-size:10px;font-weight:700;color:#16212B">${p.k}</div>
-          <div style="font-size:7px;color:rgba(22,33,43,.28);margin-top:1px">${p.desc}</div>
+          <div style="font-size:10px;font-weight:700;color:var(--text)">${p.k}</div>
+          <div style="font-size:7px;color:var(--muted);margin-top:1px">${p.desc}</div>
         </div>`;
       const pct = Math.min((p.v / p.max) * 100, 100);
-      const c   = pct<30?'#4fcfa0':pct<60?'#a3e635':pct<80?'#f59e0b':'#e05555';
+      const c   = pct<30?'#4fcfa0':pct<60?'#a3e635':pct<80?'#f59e0b':'var(--danger)';
       return `
         <div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:10px 8px;text-align:center">
           <div style="position:relative;width:40px;height:40px;margin:0 auto 6px">
@@ -1153,8 +1153,8 @@ const PrayerScreen = (function () {
             </svg>
             <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:800;color:${c}">${p.v}</div>
           </div>
-          <div style="font-size:10px;font-weight:700;color:#16212B">${p.k}</div>
-          <div style="font-size:7px;color:rgba(22,33,43,.28);margin-top:1px">${p.desc}</div>
+          <div style="font-size:10px;font-weight:700;color:var(--text)">${p.k}</div>
+          <div style="font-size:7px;color:var(--muted);margin-top:1px">${p.desc}</div>
         </div>`;
     }).join('');
 
@@ -1163,9 +1163,9 @@ const PrayerScreen = (function () {
       ? a.hourly.map(h => h.aqi || aqiVal)
       : Array.from({length:24}, (_, i) => Math.round(aqiVal + Math.sin(i/2.8)*Math.min(aqiVal*0.3,15)));
     const trendBarsHtml = trendVals.map((v, i) => {
-      const c = v<50?'#4fcfa0':v<100?'#a3e635':v<150?'#f59e0b':'#e05555';
+      const c = v<50?'#4fcfa0':v<100?'#a3e635':v<150?'#f59e0b':'var(--danger)';
       const h = Math.max(3, Math.round((v/120)*54));
-      return `<div style="flex:1;height:${h}px;background:${i===nowH?'#16794A':c};opacity:${i===nowH?1:.55};border-radius:2px;align-self:flex-end"></div>`;
+      return `<div style="flex:1;height:${h}px;background:${i===nowH?'var(--primary)':c};opacity:${i===nowH?1:.55};border-radius:2px;align-self:flex-end"></div>`;
     }).join('');
 
     /* ── Health recommendations ── */
@@ -1177,30 +1177,30 @@ const PrayerScreen = (function () {
     ];
 
     return heroGauge + `
-      <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T('ZARRACHALAR VA GAZLAR','ЗАРРАЧАЛАР ВА ГАЗЛАР','ЧАСТИЦЫ И ГАЗЫ','PARTICLES AND GASES')}</div>
+      <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T('ZARRACHALAR VA GAZLAR','ЗАРРАЧАЛАР ВА ГАЗЛАР','ЧАСТИЦЫ И ГАЗЫ','PARTICLES AND GASES')}</div>
       <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px;margin-bottom:14px">${miniHtml}</div>
 
-      <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T("24 SOATLIK O'ZGARISH","24 СОАТЛИК ЎЗГАРИШ","24-ЧАСОВАЯ ДИНАМИКА",'24-HOUR TREND')}</div>
+      <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T("24 SOATLIK O'ZGARISH","24 СОАТЛИК ЎЗГАРИШ","24-ЧАСОВАЯ ДИНАМИКА",'24-HOUR TREND')}</div>
       <div style="background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:14px;padding:12px 12px 8px;margin-bottom:14px">
         <div style="display:flex;align-items:flex-end;gap:4px;height:54px">${trendBarsHtml}</div>
         <div style="display:flex;justify-content:space-between;margin-top:6px">
-          ${['00:00','06:00','12:00','18:00', _l('now',_lang)].map(l=>`<span style="font-size:7px;color:rgba(22,33,43,.28)">${l}</span>`).join('')}
+          ${['00:00','06:00','12:00','18:00', _l('now',_lang)].map(l=>`<span style="font-size:7px;color:var(--muted)">${l}</span>`).join('')}
         </div>
       </div>
 
-      <div style="font-size:9px;font-weight:700;color:rgba(22,33,43,.28);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T("SOG'LIQ TAVSIYALARI","СОҒЛИҚ ТАВСИЯЛАРИ","РЕКОМЕНДАЦИИ ДЛЯ ЗДОРОВЬЯ",'HEALTH RECOMMENDATIONS')}</div>
+      <div style="font-size:9px;font-weight:700;color:var(--muted);letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px">${_T("SOG'LIQ TAVSIYALARI","СОҒЛИҚ ТАВСИЯЛАРИ","РЕКОМЕНДАЦИИ ДЛЯ ЗДОРОВЬЯ",'HEALTH RECOMMENDATIONS')}</div>
       <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:14px">
         ${recs.map(x=>`
           <div style="display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.025);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:9px 12px">
             <span style="font-size:16px">${x.ic}</span>
-            <span style="flex:1;font-size:11px;font-weight:600;color:#16212B">${x.t}</span>
-            <span style="font-size:10px;font-weight:700;color:${lvl.safe?'#4fcfa0':lvl.color};text-align:right;max-width:130px;line-height:1.35">${x.v}</span>
+            <span style="flex:1;font-size:11px;font-weight:600;color:var(--text)">${x.t}</span>
+            <span style="font-size:10px;font-weight:700;color:${lvl.safe?'var(--success)':lvl.color};text-align:right;max-width:130px;line-height:1.35">${x.v}</span>
           </div>`).join('')}
       </div>
 
-      <div style="background:${lvl.safe?'rgba(22,121,74,.07)':lvl.color+'0d'};border:1px solid ${lvl.safe?'rgba(22,121,74,.2)':lvl.color+'33'};border-radius:12px;padding:10px 12px">
-        <div style="font-size:9px;font-weight:700;color:${lvl.safe?'#16794A':lvl.color};letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px">${_T("NAMOZGA TA'SIR","НАМОЗГА ТА'СИР","ВЛИЯНИЕ НА НАМАЗ",'EFFECT ON PRAYER')}</div>
-        <div style="font-size:11px;font-weight:600;color:${lvl.safe?'#4fcfa0':lvl.color}">
+      <div style="background:${lvl.safe?'color-mix(in srgb,var(--primary) 7%,transparent)':lvl.color+'0d'};border:1px solid ${lvl.safe?'color-mix(in srgb,var(--primary) 20%,transparent)':lvl.color+'33'};border-radius:12px;padding:10px 12px">
+        <div style="font-size:9px;font-weight:700;color:${lvl.safe?'var(--primary)':lvl.color};letter-spacing:1.2px;text-transform:uppercase;margin-bottom:5px">${_T("NAMOZGA TA'SIR","НАМОЗГА ТА'СИР","ВЛИЯНИЕ НА НАМАЗ",'EFFECT ON PRAYER')}</div>
+        <div style="font-size:11px;font-weight:600;color:${lvl.safe?'var(--success)':lvl.color}">
           ${lvl.safe?`✓ ${_T("Havo toza — masjidga borishga to'sqinlik yo'q","Ҳаво тоза — масжидга боришга тўсқинлик йўқ","Воздух чистый — посещение мечети не ограничено","Air is clean — no restriction on mosque visit")}`:`⚠ ${_T("Havo ifloslanishi yuqori — ehtiyot bo'ling","Ҳаво ифлосланиши юқори — эҳтиёт бўлинг","Высокое загрязнение — соблюдайте осторожность",'High pollution — take precautions')}`}
         </div>
       </div>`;

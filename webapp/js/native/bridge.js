@@ -54,7 +54,7 @@
   if (StatusBar) {
     const dark = document.documentElement.getAttribute('data-theme') === 'dark';
     StatusBar.setStyle({ style: dark ? 'DARK' : 'LIGHT' }).catch(() => {});
-    StatusBar.setBackgroundColor({ color: dark ? '#031B17' : '#FFFFFF' }).catch(() => {});
+    StatusBar.setBackgroundColor({ color: dark ? '#0C1714' : '#F6FAF8' }).catch(() => {});
     Plugins.SystemAppearance?.setTheme({ dark }).catch(() => {});
   }
 
@@ -220,7 +220,7 @@
           schedule: { at },
           channelId,
           smallIcon: 'ic_notification',
-          iconColor: '#16794A',
+          iconColor: '#0D7E5D',
           extra: { screen: 'prayer', prayer: p.key, mode: safeMode }
         };
         if (platform === 'ios') {

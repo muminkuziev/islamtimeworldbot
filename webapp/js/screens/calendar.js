@@ -89,7 +89,7 @@ const CalendarScreen = (function () {
   /* ── Full event data (9 events) ── */
   const HIJRI_EVENTS = [
     {
-      id:'arafa', icon:'🕋', type:'muhim', color:'#16794A',
+      id:'arafa', icon:'🕋', type:'muhim', color:'var(--primary)',
       nomi:'Arafa kuni', nomi_cyr:'Арафа куни', nomi_ru:'День Арафа', nomi_en:'Day of Arafah', arNomi:'يوم عرفة',
       nomi_tr:'Arefe Günü', nomi_kk:'Арафа күні', nomi_tg:'Рӯзи Арафа', nomi_ky:'Арафа күнү',
       nomi_de:'Tag von Arafah', nomi_fr:"Jour d'Arafah", nomi_id:'Hari Arafah', nomi_hi:'अरफा का दिन', nomi_ur:'یوم عرفہ',
@@ -103,7 +103,7 @@ const CalendarScreen = (function () {
       duo:{ar:"لاَ إِلَهَ إِلاَّ اللَّهُ وَحْدَهُ لاَ شَرِيكَ لَهُ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",tr:"La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay'in qodir",uz:"Allohdan boshqa iloh yo'q, U yagonadir, mulk Uniki, hamd Uniki, U hamma narsaga qodirdir.",manba:"Tirmiziy · 3585 — Arofatning eng afzal zikri"},
     },
     {
-      id:'qurbon', icon:'🐑', type:'bayram', color:'#4fcfa0',
+      id:'qurbon', icon:'🐑', type:'bayram', color:'var(--success)',
       nomi:'Iyd al-Adha', nomi_cyr:'Ийд ал-Адҳа', nomi_ru:'Ид аль-Адха', nomi_en:'Eid al-Adha', arNomi:'عيد الأضحى',
       nomi_tr:'Kurban Bayramı', nomi_kk:'Құрбан айт', nomi_tg:'Иди Қурбон', nomi_ky:'Курман айт',
       nomi_de:'Eid al-Adha', nomi_fr:'Aïd al-Adha', nomi_id:'Hari Raya Idul Adha', nomi_hi:'ईद अल-अधा', nomi_ur:'عید الاضحی',
@@ -116,7 +116,7 @@ const CalendarScreen = (function () {
       duo:{ar:"تَقَبَّلَ اللَّهُ مِنَّا وَمِنْكُمْ وَتَقَبَّلْ مِنِّي يَا رَبِّ",tr:"Taqabbalallahu minna wa minkum wa taqabbal minni ya Rabb",uz:"Alloh bizdan ham, sizdan ham qabul qilsin. Ya Rabb, mendan qabul qilgin.",manba:"Sahoba rivoyati"},
     },
     {
-      id:'yangi_yil', icon:'🌙', type:'bayram', color:'#4fcfa0',
+      id:'yangi_yil', icon:'<i class="ic ic-moon" aria-hidden="true"></i>', type:'bayram', color:'var(--success)',
       nomi:'Yangi Hijriy yil', nomi_cyr:'Янги Ҳижрий йил', nomi_ru:'Исламский Новый год', nomi_en:'Islamic New Year', arNomi:'رأس السنة الهجرية',
       nomi_tr:'İslam Yeni Yılı', nomi_kk:'Ислам Жаңа жылы', nomi_tg:'Соли нави ислом', nomi_ky:'Ислам жаны жылы',
       nomi_de:'Islamisches Neujahr', nomi_fr:'Nouvel An Islamique', nomi_id:'Tahun Baru Islam', nomi_hi:'इस्लामी नया साल', nomi_ur:'اسلامی نیا سال',
@@ -129,7 +129,7 @@ const CalendarScreen = (function () {
       duo:{ar:"اللَّهُمَّ أَدْخِلْهُ عَلَيْنَا بِالأَمْنِ وَالإِيمَانِ",tr:"Allohim, adkhilhu alayna bil-amni wal-iymaan",uz:"Allohim, uni bizga xavfsizlik va iymon bilan kirgaz.",manba:"Tabaroniy"},
     },
     {
-      id:'ashura', icon:'⭐', type:'muhim', color:'#16794A',
+      id:'ashura', icon:'<i class="ic ic-star" aria-hidden="true"></i>', type:'muhim', color:'var(--primary)',
       nomi:'Ashura kuni', nomi_cyr:'Ашура куни', nomi_ru:'День Ашура', nomi_en:'Day of Ashura', arNomi:'يوم عاشوراء',
       nomi_tr:'Aşure Günü', nomi_kk:'Ашура күні', nomi_tg:'Рӯзи Ошура', nomi_ky:'Ашура күнү',
       nomi_de:'Tag von Ashura', nomi_fr:"Jour d'Achoura", nomi_id:'Hari Asyura', nomi_hi:'अशूरा का दिन', nomi_ur:'یوم عاشورا',
@@ -144,7 +144,7 @@ const CalendarScreen = (function () {
       duo:{ar:"اللَّهُمَّ اغْفِرْ لِي ذُنُوبِي وَخَطَايَايَ كُلَّهَا",tr:"Allohim, ag'fir li zunubi va khatayaya kullaha",uz:"Allohim, barcha gunohlarimni va xatolarimni kechir.",manba:"Abu Dovud"},
     },
     {
-      id:'isro_meraj', icon:'🌟', type:'muhim', color:'#c084fc',
+      id:'isro_meraj', icon:'<i class="ic ic-star" aria-hidden="true"></i>', type:'muhim', color:'#c084fc',
       nomi:"Isro' va Me'roj", nomi_cyr:'Исро ва Меърож', nomi_ru:'Исра и Мирадж', nomi_en:"Isra' and Mi'raj", arNomi:'الإسراء والمعراج',
       nomi_tr:'İsra ve Miraç', nomi_kk:'Исра жəне Мирадж', nomi_tg:'Исро ва Меъроҷ', nomi_ky:'Исра жана Мирадж',
       nomi_de:'Isra und Miraj', nomi_fr:"Isra' et Mi'raj", nomi_id:'Isra Miraj', nomi_hi:'इसरा और मेराज', nomi_ur:'اسراء اور معراج',
@@ -157,7 +157,7 @@ const CalendarScreen = (function () {
       duo:{ar:"اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ",tr:"Allohim solli ala Muhammadin va ala ali Muhammad",uz:"Allohim, Muhammadga va Muhammad oilasiga salavot ayta.",manba:"Buxoriy · 3370"},
     },
     {
-      id:'barat', icon:'🌙', type:'muhim', color:'#5b9bd5',
+      id:'barat', icon:'<i class="ic ic-moon" aria-hidden="true"></i>', type:'muhim', color:'#5b9bd5',
       nomi:'Barat kechasi', nomi_cyr:'Барот кечаси', nomi_ru:'Ночь Бараат', nomi_en:"Laylat al-Bara'ah", arNomi:"ليلة البراءة",
       nomi_tr:'Berat Gecesi', nomi_kk:'Бәрат кешесі', nomi_tg:'Шаби Барот', nomi_ky:'Бараат кечеси',
       nomi_de:'Nacht der Vergebung', nomi_fr:'Nuit du Pardon', nomi_id:"Lailatul Bara'ah", nomi_hi:'बरात की रात', nomi_ur:'شب برات',
@@ -170,7 +170,7 @@ const CalendarScreen = (function () {
       duo:{ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ كَرِيمٌ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",tr:"Allohim, innaka afuvvun keriymun tuhibbul afva fa'fu anni",uz:"Allohim, Sen kechiruvchisan, saxiysan, afvni yaxshi ko'rasan — meni afv et.",manba:"Tirmiziy · 3513"},
     },
     {
-      id:'ramazon', icon:'🌙', type:'bayram', color:'#4fcfa0',
+      id:'ramazon', icon:'<i class="ic ic-moon" aria-hidden="true"></i>', type:'bayram', color:'var(--success)',
       nomi:'Ramazon boshi', nomi_cyr:'Рамазон боши', nomi_ru:'Начало Рамадана', nomi_en:'Beginning of Ramadan', arNomi:'بداية رمضان',
       nomi_tr:'Ramazan Başlangıcı', nomi_kk:'Рамазан басталуы', nomi_tg:'Оғози Рамазон', nomi_ky:'Рамазан башталуу',
       nomi_de:'Beginn des Ramadans', nomi_fr:'Début du Ramadan', nomi_id:'Awal Ramadan', nomi_hi:'रमजान की शुरुआत', nomi_ur:'رمضان کا آغاز',
@@ -183,7 +183,7 @@ const CalendarScreen = (function () {
       duo:{ar:"اللَّهُمَّ بَلِّغْنَا رَمَضَانَ وَبَلِّغْنَا لَيْلَةَ الْقَدْرِ",tr:"Allohim, ballig'na Ramadona wa ballig'na laylatal-Qadr",uz:"Allohim, bizni Ramazonga yetkazgin va Qadr kechasiga ham yetkazgin.",manba:"Hadis"},
     },
     {
-      id:'qadr', icon:'✨', type:'eng_muhim', color:'#c084fc',
+      id:'qadr', icon:'<i class="ic ic-sparkles" aria-hidden="true"></i>', type:'eng_muhim', color:'#c084fc',
       nomi:'Qadr kechasi', nomi_cyr:'Қадр кечаси', nomi_ru:'Ночь Кадр', nomi_en:'Laylat al-Qadr', arNomi:'ليلة القدر',
       nomi_tr:'Kadir Gecesi', nomi_kk:'Қадір кешесі', nomi_tg:'Шаби Қадр', nomi_ky:'Кадыр кечеси',
       nomi_de:'Nacht der Macht', nomi_fr:'Nuit du Destin', nomi_id:'Lailatul Qadar', nomi_hi:'लैलतुल क़द्र', nomi_ur:'لیلۃ القدر',
@@ -196,7 +196,7 @@ const CalendarScreen = (function () {
       duo:{ar:"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي",tr:"Allohim, innaka afuvvun tuhibbul afva fa'fu anni",uz:"Allohim, Sen kechiruvchisan, afvni yaxshi ko'rasan — meni afv et.",manba:"Tirmiziy · 3513 — Oisha r.a. so'ragan duo"},
     },
     {
-      id:'iyd_fitr', icon:'🎉', type:'bayram', color:'#4fcfa0',
+      id:'iyd_fitr', icon:'🎉', type:'bayram', color:'var(--success)',
       nomi:'Iyd al-Fitr', nomi_cyr:'Ийд ал-Фитр', nomi_ru:'Ид аль-Фитр', nomi_en:'Eid al-Fitr', arNomi:'عيد الفطر',
       nomi_tr:'Ramazan Bayramı', nomi_kk:'Ораза айт', nomi_tg:'Иди Фитр', nomi_ky:'Орозо айт',
       nomi_de:'Eid al-Fitr', nomi_fr:'Aïd al-Fitr', nomi_id:'Hari Raya Idul Fitri', nomi_hi:'ईद अल-फित्र', nomi_ur:'عید الفطر',
@@ -211,7 +211,7 @@ const CalendarScreen = (function () {
   ];
 
   const SPECIAL = [
-    { m:1,  d:1,  type:'bayram',    color:'#4fcfa0',
+    { m:1,  d:1,  type:'bayram',    color:'var(--success)',
       uz:'Yangi Hijriy yil',  cyr:'Янги Ҳижрий йил',  ru:'Исламский Новый год', en:'Islamic New Year',
       ar:'رأس السنة الهجرية', tr:'İslam Yeni Yılı',    kk:'Ислам Жаңа жылы',    tg:'Соли нави ислом',
       ky:'Ислам жаны жылы',   de:'Islamisches Neujahr',fr:'Nouvel An Islamique', id:'Tahun Baru Islam',
@@ -224,7 +224,7 @@ const CalendarScreen = (function () {
       desc_fr:"Le Nouvel An islamique commence",   desc_id:'Tahun baru Islam dimulai',
       desc_hi:'इस्लामी नया साल शुरू होता है',     desc_ur:'اسلامی نیا سال شروع ہوتا ہے',
     },
-    { m:1,  d:10, type:'muhim',     color:'#16794A',
+    { m:1,  d:10, type:'muhim',     color:'var(--primary)',
       uz:'Ashura kuni',       cyr:'Ашура куни',        ru:'День Ашура',          en:'Day of Ashura',
       ar:'يوم عاشوراء',       tr:'Aşure Günü',          kk:'Ашура күні',          tg:'Рӯзи Ошура',
       ky:'Ашура күнү',        de:'Tag von Ashura',      fr:"Jour d'Achoura",      id:'Hari Asyura',
@@ -237,7 +237,7 @@ const CalendarScreen = (function () {
       desc_fr:'Il est recommandé de jeûner',       desc_id:'Puasa dianjurkan',
       desc_hi:'रोज़ा रखना मुस्तहब है',            desc_ur:'روزہ رکھنا مستحب ہے',
     },
-    { m:7,  d:27, type:'muhim',     color:'#16794A',
+    { m:7,  d:27, type:'muhim',     color:'var(--primary)',
       uz:"Isro' va Me'roj",   cyr:"Исро ва Меърож",    ru:'Исра и Мирадж',       en:"Isra' and Mi'raj",
       ar:'الإسراء والمعراج',  tr:'İsra ve Miraç',       kk:'Исра жəне Мирадж',    tg:'Исро ва Меъроҷ',
       ky:'Исра жана Мирадж',  de:'Isra und Miraj',      fr:"Isra' et Mi'raj",     id:'Isra Miraj',
@@ -250,7 +250,7 @@ const CalendarScreen = (function () {
       desc_fr:"Nuit de l'ascension du Prophète ﷺ",desc_id:'Malam Isra Miraj Nabi ﷺ',
       desc_hi:'नबी ﷺ की मेराज की रात',            desc_ur:'نبی ﷺ کی معراج کی رات',
     },
-    { m:8,  d:15, type:'muhim',     color:'#16794A',
+    { m:8,  d:15, type:'muhim',     color:'var(--primary)',
       uz:'Barat kechasi',     cyr:'Барот кечаси',      ru:'Ночь Бараат',         en:"Laylat al-Bara'ah",
       ar:'ليلة البراءة',      tr:'Berat Gecesi',        kk:'Бәрат кешесі',        tg:'Шаби Барот',
       ky:'Бараат кечеси',     de:'Nacht der Vergebung', fr:'Nuit du Pardon',      id:"Lailatul Bara'ah",
@@ -263,7 +263,7 @@ const CalendarScreen = (function () {
       desc_fr:'Nuit du pardon et de la repentance',desc_id:'Malam pengampunan',
       desc_hi:'क्षमा की रात',                     desc_ur:'بخشش کی رات',
     },
-    { m:9,  d:1,  type:'bayram',    color:'#4fcfa0',
+    { m:9,  d:1,  type:'bayram',    color:'var(--success)',
       uz:'Ramazon boshi',     cyr:'Рамазон боши',      ru:'Начало Рамадана',     en:'Start of Ramadan',
       ar:'بداية رمضان',       tr:'Ramazan Başlangıcı',  kk:'Рамазан басталуы',    tg:'Оғози Рамазон',
       ky:'Рамазан башталуу',  de:'Beginn des Ramadans', fr:'Début du Ramadan',    id:'Awal Ramadan',
@@ -289,7 +289,7 @@ const CalendarScreen = (function () {
       desc_fr:'Meilleure que mille mois',          desc_id:'Lebih baik dari seribu bulan',
       desc_hi:'हज़ार महीनों से बेहतर',             desc_ur:'ہزار مہینوں سے بہتر',
     },
-    { m:10, d:1,  type:'bayram',    color:'#4fcfa0',
+    { m:10, d:1,  type:'bayram',    color:'var(--success)',
       uz:'Iyd al-Fitr',       cyr:'Ийд ал-Фитр',       ru:'Ид аль-Фитр',         en:'Eid al-Fitr',
       ar:'عيد الفطر',         tr:'Ramazan Bayramı',     kk:'Ораза айт',           tg:'Иди Фитр',
       ky:'Орозо айт',         de:'Eid al-Fitr',         fr:'Aïd al-Fitr',         id:'Hari Raya Idul Fitri',
@@ -302,7 +302,7 @@ const CalendarScreen = (function () {
       desc_fr:'Fête de la rupture du jeûne',       desc_id:'Hari Raya Idul Fitri',
       desc_hi:'ईद उल-फितर',                       desc_ur:'عید الفطر مبارک',
     },
-    { m:12, d:9,  type:'muhim',     color:'#16794A',
+    { m:12, d:9,  type:'muhim',     color:'var(--primary)',
       uz:'Arafa kuni',        cyr:'Арафа куни',         ru:'День Арафа',          en:'Day of Arafah',
       ar:'يوم عرفة',          tr:'Arefe Günü',           kk:'Арафа күні',          tg:'Рӯзи Арафа',
       ky:'Арафа күнү',        de:'Tag von Arafah',       fr:"Jour d'Arafah",       id:'Hari Arafah',
@@ -315,7 +315,7 @@ const CalendarScreen = (function () {
       desc_fr:'Le jeûne est préférable',           desc_id:'Puasa lebih utama',
       desc_hi:'रोज़ा रखना अफज़ल है',              desc_ur:'روزہ رکھنا افضل ہے',
     },
-    { m:12, d:10, type:'bayram',    color:'#4fcfa0',
+    { m:12, d:10, type:'bayram',    color:'var(--success)',
       uz:'Iyd al-Adha',       cyr:'Ийд ал-Адҳа',       ru:'Ид аль-Адха',         en:'Eid al-Adha',
       ar:'عيد الأضحى',        tr:'Kurban Bayramı',      kk:'Құрбан айт',          tg:'Иди Қурбон',
       ky:'Курман айт',        de:'Eid al-Adha',         fr:'Aïd al-Adha',         id:'Hari Raya Idul Adha',
@@ -565,14 +565,14 @@ const CalendarScreen = (function () {
   <div class="hc-hdr-inner">
     <div class="hc-top-row">
       <button class="hc-back-btn" id="hc-back">← ${_T('Menyu','Меню','Меню','Menu')}</button>
-      ${remCount ? `<div class="hc-remind-count">🔔 ${remCount}</div>` : '<div></div>'}
+      ${remCount ? `<div class="hc-remind-count"><i class="ic ic-bell" aria-hidden="true"></i> ${remCount}</div>` : '<div></div>'}
     </div>
     <div class="hc-title">${_T('Hijriy taqvim','Ҳижрий тақвим','Исламский календарь','Islamic Calendar')}</div>
     <div class="section-quran-verse" data-quran-verse="55:5"></div>
     <div class="hc-sub-row">
-      <span style="font-family:'Amiri',serif;font-size:14px;color:#16794A">${_mname()} ${_viewYear}</span>
-      <span style="color:rgba(22,33,43,.3)">·</span>
-      <span style="font-size:11px;color:rgba(22,33,43,.45)">${_gMonth((_today?.gMonth||1)-1)} ${_today?.gYear||''}</span>
+      <span style="font-family:'Amiri',serif;font-size:14px;color:var(--primary)">${_mname()} ${_viewYear}</span>
+      <span style="color:var(--muted)">·</span>
+      <span style="font-size:11px;color:var(--muted)">${_gMonth((_today?.gMonth||1)-1)} ${_today?.gYear||''}</span>
     </div>
     <div class="hc-month-nav">
       <button class="hc-nav-btn" id="hc-prev">‹</button>
@@ -582,7 +582,7 @@ const CalendarScreen = (function () {
     <div class="hc-divider"></div>
     <div class="hc-tabs">
       <button class="hc-tab${_tab==='taqvim'?' active':''}" data-tab="taqvim">📅 ${_T('Taqvim','Тақвим','Календарь','Calendar')}</button>
-      <button class="hc-tab${_tab==='islomiy'?' active':''}" data-tab="islomiy">🌙 ${_T('Islomiy','Исломий','Исламские','Islamic')}</button>
+      <button class="hc-tab${_tab==='islomiy'?' active':''}" data-tab="islomiy"><i class="ic ic-moon" aria-hidden="true"></i> ${_T('Islomiy','Исломий','Исламские','Islamic')}</button>
       <button class="hc-tab${_tab==='konvertor'?' active':''}" data-tab="konvertor">🔄 ${_T('Konvertor','Конвертор','Конвертер','Converter')}</button>
     </div>
   </div>
@@ -624,12 +624,12 @@ const CalendarScreen = (function () {
         if (!d) return `<div class="hc-cell hc-cell-empty"></div>`;
         const s = sp(d), tod = isToday(d), sel = d===_selDay, c = s?.color||null;
         let st = '';
-        if (sel) st = 'background:#16794A;';
-        else if (tod) st = 'background:rgba(22,121,74,.18);border:1px solid rgba(22,121,74,.35);';
-        else if (c) st = `background:${c}18;border:1px solid ${c}30;`;
+        if (sel) st = 'background:var(--primary);';
+        else if (tod) st = 'background:color-mix(in srgb,var(--primary) 18%,transparent);border:1px solid color-mix(in srgb,var(--primary) 35%,transparent);';
+        else if (c) st = `background:color-mix(in srgb,${c} 9%,transparent);border:1px solid color-mix(in srgb,${c} 19%,transparent);`;
         else st = 'background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);';
-        const numSt = sel ? 'color:#FFFFFF;font-weight:800;' : tod ? 'color:#16794A;font-weight:700;' : c ? `color:${c};` : '';
-        const dot = (!sel && (c||tod)) ? `<span class="hc-dot" style="background:${tod?'#16794A':c}"></span>` : '';
+        const numSt = sel ? 'color:var(--primary-ink);font-weight:800;' : tod ? 'color:var(--primary);font-weight:700;' : c ? `color:${c};` : '';
+        const dot = (!sel && (c||tod)) ? `<span class="hc-dot" style="background:${tod?'var(--primary)':c}"></span>` : '';
         return `<div class="hc-cell" data-d="${d}" style="${st}">
           <span class="hc-day-num" style="${numSt}">${d}</span>${dot}</div>`;
       }).join('')}</div>`).join('');
@@ -646,7 +646,7 @@ const CalendarScreen = (function () {
   <div class="hc-sel-row">
     <div>
       <div class="hc-sel-lbl">${_T('TANLANGAN KUN','ТАНЛАНГАН КУН','ВЫБРАННЫЙ ДЕНЬ','SELECTED DAY')}</div>
-      <div class="hc-sel-hijri" style="font-family:'Amiri',serif;font-size:16px;color:#16794A;">${_selDay} ${_mname()} ${_viewYear}</div>
+      <div class="hc-sel-hijri" style="font-family:'Amiri',serif;font-size:16px;color:var(--primary);">${_selDay} ${_mname()} ${_viewYear}</div>
       <div class="hc-sel-greg">${gregStr}${isToday(_selDay) ? ' · ' + _T('Bugun','Бугун','Сегодня','Today') : ''}</div>
     </div>
     <div class="hc-sel-num">${_selDay}</div>
@@ -663,19 +663,19 @@ const CalendarScreen = (function () {
   ${HIJRI_EVENTS.map(ev => {
     const g = _jdnToGregorian(_hijriToJdn(ev.hYear, ev.hMonth, ev.hDay));
     const milodiy = `${g.gDay} ${_gMonth(g.gMonth-1)} ${g.gYear}`;
-    const bLabel = ev.type==='bayram'?_T('BAYRAM','БАЙРАМ','ПРАЗДНИК','HOLIDAY'):ev.type==='eng_muhim'?_T("✨ ULUG'","✨ УЛУҒ",'✨ ВАЖНО','✨ IMPORTANT'):_T('MUHIM','МУҲИМ','ВАЖНО','IMPORTANT');
+    const bLabel = ev.type==='bayram'?_T('BAYRAM','БАЙРАМ','ПРАЗДНИК','HOLIDAY'):ev.type==='eng_muhim'?_T("✨ ULUG'","✨ УЛУҒ",'✨ ВАЖНО','✨ IMPORTANT').replace('✨','<i class="ic ic-sparkles" aria-hidden="true"></i>'):_T('MUHIM','МУҲИМ','ВАЖНО','IMPORTANT');
     const hasRem = (_reminders[ev.id]||[]).length > 0;
     return `
     <div class="hc-ev-card" data-evid="${ev.id}">
       <div class="hc-ev-bar" style="background:${ev.color}"></div>
-      <div class="hc-ev-icon" style="background:${ev.color}15;border:1px solid ${ev.color}35">${ev.icon}</div>
+      <div class="hc-ev-icon" style="background:color-mix(in srgb,${ev.color} 8%,transparent);border:1px solid color-mix(in srgb,${ev.color} 21%,transparent)">${ev.icon}</div>
       <div class="hc-ev-text">
         <div class="hc-ev-head">
           <span class="hc-ev-name">${_evName(ev)}</span>
-          <span class="hc-ev-badge" style="color:${ev.color};background:${ev.color}18;border:1px solid ${ev.color}35">${bLabel}</span>
-          ${hasRem ? '<span style="font-size:11px">🔔</span>' : ''}
+          <span class="hc-ev-badge" style="color:${ev.color};background:color-mix(in srgb,${ev.color} 9%,transparent);border:1px solid color-mix(in srgb,${ev.color} 21%,transparent)">${bLabel}</span>
+          ${hasRem ? '<span style="font-size:11px"><i class="ic ic-bell" aria-hidden="true"></i></span>' : ''}
         </div>
-        <div class="hc-ev-arname" style="font-family:'Amiri',serif;font-size:10px;color:rgba(22,33,43,.28)">${ev.arNomi}</div>
+        <div class="hc-ev-arname" style="font-family:'Amiri',serif;font-size:10px;color:var(--muted)">${ev.arNomi}</div>
         <div class="hc-ev-date" style="color:${ev.color}">${milodiy}</div>
       </div>
       <div class="hc-ev-arrow">›</div>
@@ -743,14 +743,14 @@ const CalendarScreen = (function () {
     <div class="hc-top-row">
       <button class="hc-back-btn" id="hc-det-back">← ${_T('Islomiy kunlar','Исломий кунлар','Исламские даты','Islamic dates')}</button>
       <button class="hc-remind-btn ${hasRem?'hc-remind-btn--active':''}" id="hc-remind-toggle">
-        <span>🔔</span>
+        <span><i class="ic ic-bell" aria-hidden="true"></i></span>
         <span>${hasRem ? `${(_reminders[ev.id]||[]).length} ${_T('ta','та','напом.','rem.')}` : _T('Eslatma','Эслатма','Напомн.','Remind')}</span>
       </button>
     </div>
     <div class="hc-det-top">
-      <div class="hc-det-icon" style="background:${ev.color}18;border:1.5px solid ${ev.color}44;box-shadow:0 4px 16px ${ev.color}22">${ev.icon}</div>
+      <div class="hc-det-icon" style="background:color-mix(in srgb,${ev.color} 9%,transparent);border:1.5px solid color-mix(in srgb,${ev.color} 27%,transparent);box-shadow:0 4px 16px color-mix(in srgb,${ev.color} 13%,transparent)">${ev.icon}</div>
       <div style="flex:1">
-        <div style="margin-bottom:4px"><span class="hc-ev-badge" style="color:${ev.color};background:${ev.color}18;border:1px solid ${ev.color}35">${bLabel}</span></div>
+        <div style="margin-bottom:4px"><span class="hc-ev-badge" style="color:${ev.color};background:color-mix(in srgb,${ev.color} 9%,transparent);border:1px solid color-mix(in srgb,${ev.color} 21%,transparent)">${bLabel}</span></div>
         <div class="hc-det-name">${_evName(ev)}</div>
         <div style="font-family:'Amiri',serif;font-size:13px;color:${ev.color};line-height:1.4">${ev.arNomi}</div>
       </div>
@@ -758,7 +758,7 @@ const CalendarScreen = (function () {
     <div class="hc-dates-grid">
       <div class="hc-date-cell hc-date-gold">
         <div class="hc-date-lbl">${_T('Hijriy','Ҳижрий','Хиджра','Hijri')}</div>
-        <div style="font-family:'Amiri',serif;font-size:13px;color:#16794A;line-height:1.4">${ev.hDay} ${_hMonth(ev.hMonth-1)} ${ev.hYear}</div>
+        <div style="font-family:'Amiri',serif;font-size:13px;color:var(--primary);line-height:1.4">${ev.hDay} ${_hMonth(ev.hMonth-1)} ${ev.hYear}</div>
       </div>
       <div class="hc-date-cell hc-date-blue">
         <div class="hc-date-lbl">${_T('Milodiy','Милодий','Григ.','Gregorian')}</div>
@@ -776,17 +776,17 @@ const CalendarScreen = (function () {
 <!-- Reminder modal -->
 <div id="hc-modal" class="hc-modal-overlay" style="display:none">
   <div class="hc-modal" id="hc-modal-inner">
-    <div class="hc-modal-title">🔔 ${_T("Eslatma qo'yish","Эслатма қўйиш","Добавить напоминание",'Add Reminder')}</div>
+    <div class="hc-modal-title"><i class="ic ic-bell" aria-hidden="true"></i> ${_T("Eslatma qo'yish","Эслатма қўйиш","Добавить напоминание",'Add Reminder')}</div>
     <div class="hc-modal-sub">${_evName(ev)} · ${milodiy}</div>
     ${[
-      {days:1,label:_T('1 kun oldin','1 кун олдин','За 1 день','1 day before'),icon:'🔔'},
+      {days:1,label:_T('1 kun oldin','1 кун олдин','За 1 день','1 day before'),icon:'<i class="ic ic-bell" aria-hidden="true"></i>'},
       {days:3,label:_T('3 kun oldin','3 кун олдин','За 3 дня','3 days before'),icon:'📅'},
       {days:7,label:_T('1 hafta oldin','1 ҳафта олдин','За 1 неделю','1 week before'),icon:'📆'}
     ].map(opt => {
       const active = (_reminders[ev.id]||[]).includes(opt.days);
       return `<div class="hc-rem-opt ${active?'hc-rem-opt--active':''}" data-days="${opt.days}">
         <span>${opt.icon}</span>
-        <span style="flex:1;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;color:#16212B">${opt.label}</span>
+        <span style="flex:1;font-family:'Inter',system-ui,sans-serif;font-size:13px;font-weight:600;color:var(--text)">${opt.label}</span>
         <div class="hc-rem-check ${active?'hc-rem-check--active':''}">${active?'✓':''}</div>
       </div>`;
     }).join('')}
@@ -810,23 +810,23 @@ const CalendarScreen = (function () {
     const eslatmaHTML = ev.eslatma ? `
       <div class="hc-eslatma">
         <div class="hc-eslatma-lbl">⚠️ ${_T('MUHIM ESLATMA','МУҲИМ ЭСЛАТМА','ВАЖНОЕ ЗАМЕЧАНИЕ','IMPORTANT NOTE')}</div>
-        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:rgba(22,33,43,.55);line-height:1.7;margin-bottom:8px">${_evTxt(ev,'eslatma')}</div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-size:11px;color:var(--text);line-height:1.7;margin-bottom:8px">${_evTxt(ev,'eslatma')}</div>
       </div>` : '';
     return `
 <div class="hc-det-content">
   <div class="hc-info-card">
     <div class="hc-slbl" style="margin-bottom:8px">${_T('QISQA TAVSIF','ҚИСҚА ТАВСИФ','КРАТКОЕ ОПИСАНИЕ','BRIEF DESCRIPTION')}</div>
-    <div style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:rgba(22,33,43,.55);line-height:1.8">${_evTxt(ev,'qisqa')}</div>
+    <div style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:var(--text);line-height:1.8">${_evTxt(ev,'qisqa')}</div>
   </div>
-  <div class="hc-info-card hc-info-color" style="background:${ev.color}08;border-color:${ev.color}28">
+  <div class="hc-info-card hc-info-color" style="background:color-mix(in srgb,${ev.color} 3%,transparent);border-color:color-mix(in srgb,${ev.color} 16%,transparent)">
     <div style="position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,${ev.color},transparent)"></div>
     <div class="hc-slbl" style="margin-bottom:8px">${_T('MUHIMLIGI','МУҲИМЛИГИ','ЗНАЧИМОСТЬ','SIGNIFICANCE')}</div>
-    <div style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:rgba(22,33,43,.55);line-height:1.8">${_evTxt(ev,'muhim')}</div>
+    <div style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:var(--text);line-height:1.8">${_evTxt(ev,'muhim')}</div>
   </div>
   ${eslatmaHTML}
   <div class="hc-info-card" style="display:flex;justify-content:space-between;align-items:center;padding:10px 12px">
-    <span style="font-family:'Inter',system-ui,sans-serif;font-size:9px;color:rgba(22,33,43,.28)">${_T('Manba','Манба','Источник','Source')}</span>
-    <span style="font-family:'Inter',system-ui,sans-serif;font-size:10px;font-weight:700;color:rgba(22,33,43,.55)">${_T('Sahih hadislar va Islom fiqhi','Саҳиҳ ҳадислар ва Ислом фиқҳи','Достоверные хадисы и исламское право','Authentic hadiths and Islamic jurisprudence')}</span>
+    <span style="font-family:'Inter',system-ui,sans-serif;font-size:9px;color:var(--muted)">${_T('Manba','Манба','Источник','Source')}</span>
+    <span style="font-family:'Inter',system-ui,sans-serif;font-size:10px;font-weight:700;color:var(--text)">${_T('Sahih hadislar va Islom fiqhi','Саҳиҳ ҳадислар ва Ислом фиқҳи','Достоверные хадисы и исламское право','Authentic hadiths and Islamic jurisprudence')}</span>
   </div>
 </div>`;
   }
@@ -841,8 +841,8 @@ const CalendarScreen = (function () {
   <div class="hc-slbl">${_T('TAVSIYA ETILGAN AMALLAR','ТАВСИЯ ЭТИЛГАН АМАЛЛАР','РЕКОМЕНДУЕМЫЕ ДЕЙСТВИЯ','RECOMMENDED ACTIONS')}</div>
   ${actions.map((a, i) => `
     <div class="hc-amal-row">
-      <div class="hc-amal-num" style="background:${ev.color}18;border:1px solid ${ev.color}35;color:${ev.color}">${i+1}</div>
-      <span style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:#16212B;line-height:1.4;font-weight:500">${a}</span>
+      <div class="hc-amal-num" style="background:color-mix(in srgb,${ev.color} 9%,transparent);border:1px solid color-mix(in srgb,${ev.color} 21%,transparent);color:${ev.color}">${i+1}</div>
+      <span style="font-family:'Inter',system-ui,sans-serif;font-size:12px;color:var(--text);line-height:1.4;font-weight:500">${a}</span>
     </div>`).join('')}
 </div>`;
   }
@@ -876,9 +876,9 @@ const CalendarScreen = (function () {
     const card = (h) => `
       <div class="hc-hadis-card">
         <div class="hc-ar-text" style="font-size:15px;padding:10px 12px;background:rgba(255,255,255,.03);border-radius:10px;margin-bottom:8px">${h.ar}</div>
-        <div style="height:1px;background:rgba(22,121,74,.08);margin-bottom:8px"></div>
-        <div style="font-family:'Inter',system-ui,sans-serif;font-style:italic;font-size:11px;color:rgba(22,33,43,.55);line-height:1.8;margin-bottom:10px">"${_evTxt(h,'uz')}"</div>
-        <div class="hc-manba-row"><span>${_T('Manba','Манба','Источник','Source')}</span><span style="color:#16794A">${h.manba}</span></div>
+        <div style="height:1px;background:color-mix(in srgb,var(--primary) 8%,transparent);margin-bottom:8px"></div>
+        <div style="font-family:'Inter',system-ui,sans-serif;font-style:italic;font-size:11px;color:var(--text);line-height:1.8;margin-bottom:10px">"${_evTxt(h,'uz')}"</div>
+        <div class="hc-manba-row"><span>${_T('Manba','Манба','Источник','Source')}</span><span style="color:var(--primary)">${h.manba}</span></div>
       </div>`;
     return `
 <div class="hc-det-content">
@@ -896,10 +896,10 @@ const CalendarScreen = (function () {
   <div class="hc-verse-card">
     <div class="hc-verse-topline"></div>
     <div class="hc-ar-text" style="font-size:18px;padding:12px 14px;background:rgba(255,255,255,.03);border-radius:12px;margin-bottom:10px">${ev.duo.ar}</div>
-    ${ev.duo.tr ? `<div style="font-family:'Inter',system-ui,sans-serif;font-style:italic;font-size:10px;color:#16794A;line-height:1.7;margin-bottom:10px;padding:8px 10px;background:rgba(22,121,74,.05);border-radius:9px">${ev.duo.tr}</div>` : ''}
-    <div style="height:1px;background:rgba(22,121,74,.1);margin-bottom:10px"></div>
-    <div style="font-family:'Inter',system-ui,sans-serif;font-style:italic;font-size:12px;color:rgba(22,33,43,.55);line-height:1.85;margin-bottom:12px">"${_evTxt(ev.duo,'uz')}"</div>
-    <div class="hc-manba-row"><span>${_T('Manba','Манба','Источник','Source')}</span><span style="color:#16794A">${ev.duo.manba}</span></div>
+    ${ev.duo.tr ? `<div style="font-family:'Inter',system-ui,sans-serif;font-style:italic;font-size:10px;color:var(--primary);line-height:1.7;margin-bottom:10px;padding:8px 10px;background:color-mix(in srgb,var(--primary) 5%,transparent);border-radius:9px">${ev.duo.tr}</div>` : ''}
+    <div style="height:1px;background:color-mix(in srgb,var(--primary) 10%,transparent);margin-bottom:10px"></div>
+    <div style="font-family:'Inter',system-ui,sans-serif;font-style:italic;font-size:12px;color:var(--text);line-height:1.85;margin-bottom:12px">"${_evTxt(ev.duo,'uz')}"</div>
+    <div class="hc-manba-row"><span>${_T('Manba','Манба','Источник','Source')}</span><span style="color:var(--primary)">${ev.duo.manba}</span></div>
   </div>
 </div>`;
   }
@@ -992,7 +992,7 @@ const CalendarScreen = (function () {
       const btn = _el.querySelector('#hc-remind-toggle');
       if (btn && _selEvent) {
         const n = (_reminders[_selEvent.id]||[]).length;
-        btn.innerHTML = `<span>🔔</span><span>${n > 0 ? `${n} ${_T('ta','та','напом.','rem.')}` : _T('Eslatma','Эслатма','Напомн.','Remind')}</span>`;
+        btn.innerHTML = `<span><i class="ic ic-bell" aria-hidden="true"></i></span><span>${n > 0 ? `${n} ${_T('ta','та','напом.','rem.')}` : _T('Eslatma','Эслатма','Напомн.','Remind')}</span>`;
         btn.classList.toggle('hc-remind-btn--active', n > 0);
       }
       window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
@@ -1033,7 +1033,7 @@ const CalendarScreen = (function () {
       if (!y||!m||!d||!res) return;
       try {
         const h = toHijri(y, m, d);
-        res.innerHTML = `<span style="color:#16794A;font-size:17px;font-weight:800;font-family:'Amiri',serif">${h.hDay} ${_hMonth(h.hMonth-1)} ${h.hYear}</span>`;
+        res.innerHTML = `<span style="color:var(--primary);font-size:17px;font-weight:800;font-family:'Amiri',serif">${h.hDay} ${_hMonth(h.hMonth-1)} ${h.hYear}</span>`;
       } catch { res.textContent = '❌'; }
       window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
     });

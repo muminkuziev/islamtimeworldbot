@@ -663,24 +663,24 @@ const DashboardScreen = (function () {
       <div style="background:linear-gradient(135deg,rgba(91,155,213,.1),rgba(91,155,213,.04));border:1px solid rgba(91,155,213,.2);border-radius:14px;padding:12px 14px">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
           <div>
-            <div style="font-size:30px;font-weight:800;color:#16212B;line-height:1;letter-spacing:-1px">${w.temp_c}°</div>
-            <div style="font-size:11px;color:rgba(22,33,43,.65);margin-top:3px">${_esc(w.description || '')}</div>
+            <div style="font-size:30px;font-weight:800;color:var(--text);line-height:1;letter-spacing:-1px">${w.temp_c}°</div>
+            <div style="font-size:11px;color:var(--text);margin-top:3px">${_esc(w.description || '')}</div>
           </div>
-          <div style="text-align:right;font-size:11px;color:rgba(22,33,43,.45);line-height:1.8">
-            <div>${wt('feelsLike')}: <span style="color:#16212B;font-weight:600">${w.feels_like_c}°</span></div>
-            <div>💧 ${wt('humidity')}: <span style="color:#16212B;font-weight:600">${w.humidity}%</span></div>
-            <div>💨 ${wt('wind')}: <span style="color:#16212B;font-weight:600">${w.wind_kmph} km/h</span></div>
+          <div style="text-align:right;font-size:11px;color:var(--muted);line-height:1.8">
+            <div>${wt('feelsLike')}: <span style="color:var(--text);font-weight:600">${w.feels_like_c}°</span></div>
+            <div>💧 ${wt('humidity')}: <span style="color:var(--text);font-weight:600">${w.humidity}%</span></div>
+            <div>💨 ${wt('wind')}: <span style="color:var(--text);font-weight:600">${w.wind_kmph} km/h</span></div>
           </div>
         </div>
         ${(w.sunrise || w.sunset) ? `
         <div style="display:flex;gap:12px;border-top:1px solid rgba(91,155,213,.12);padding-top:8px">
           <div style="flex:1;text-align:center">
-            <div style="font-size:9px;color:rgba(22,33,43,.35);margin-bottom:2px">🌅 ${wt('sunrise')}</div>
-            <div style="font-size:13px;font-weight:700;color:#16794A">${w.sunrise || '—'}</div>
+            <div style="font-size:9px;color:var(--muted);margin-bottom:2px"><i class="ic ic-sunrise" aria-hidden="true"></i> ${wt('sunrise')}</div>
+            <div style="font-size:13px;font-weight:700;color:var(--primary)">${w.sunrise || '—'}</div>
           </div>
           <div style="width:1px;background:rgba(91,155,213,.12)"></div>
           <div style="flex:1;text-align:center">
-            <div style="font-size:9px;color:rgba(22,33,43,.35);margin-bottom:2px">🌇 ${wt('sunset')}</div>
+            <div style="font-size:9px;color:var(--muted);margin-bottom:2px">🌇 ${wt('sunset')}</div>
             <div style="font-size:13px;font-weight:700;color:#5b9bd5">${w.sunset || '—'}</div>
           </div>
         </div>` : ''}

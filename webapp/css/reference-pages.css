@@ -1,11 +1,11 @@
 /* Reference design extension: secondary screens */
 :root {
-  --rp-green:#685425;
-  --rp-dark:#0b2630;
-  --rp-muted:#6f8184;
-  --rp-line:#ece8df;
-  --rp-bg:#fcfbf7;
-  --rp-shadow:0 8px 24px rgba(70,57,25,.08);
+  
+  
+  
+  
+  
+  
 }
 
 #screen-hadith,#screen-duas,#screen-dhikr,#screen-calendar,#screen-names,
@@ -16,7 +16,8 @@
 
 /* Photo-led headers, matching the supplied Quran / prayer references. */
 #screen-duas .du-hdr,#screen-names .nm-header,#screen-settings .st-header,
-#screen-calendar .hc-hdr { position:relative; overflow:hidden; min-height:190px; border-radius:0 0 24px 24px; background:#E8E6E1; box-shadow:var(--rp-shadow); }
+#screen-calendar .hc-hdr { position:relative; overflow:hidden; min-height:190px; border-radius:0 0 24px 24px; background:var(--text); box-shadow:var(--rp-shadow); }
+html:not([data-theme="dark"]) #screen-calendar .hc-hdr { background:var(--surface); }
 #screen-duas .du-hdr::before,#screen-names .nm-header::before,
 #screen-settings .st-header::before,#screen-calendar .hc-hdr::before { content:""; position:absolute; inset:0; background:url('../assets/reference-ui/makkah-hero.png') 58% 46%/cover no-repeat; }
 #screen-duas .nm-tile-bg,#screen-names .nm-tile-bg,#screen-settings .nm-tile-bg,#screen-calendar .nm-tile-bg { display:none!important; }
@@ -29,11 +30,11 @@
 }
 #screen-duas .du-hdr { padding:12px 14px 14px!important; }
 #screen-duas .du-search-wrap,#screen-names .nm-search-box,#screen-hadith .hd-search-wrap,
-#screen-dhikr .zk-list-search { min-height:46px!important; border:1px solid var(--rp-line)!important; border-radius:15px!important; background:rgba(255,255,255,.92)!important; box-shadow:0 4px 16px rgba(67,54,23,.05); }
+#screen-dhikr .zk-list-search { min-height:46px!important; border:1px solid var(--rp-line)!important; border-radius:15px!important; background:rgba(255,255,255,.92)!important; box-shadow:0 4px 16px rgba(12,54,43,.05); }
 #screen-duas .du-tabs,#screen-hadith .hd-tabs,#screen-calendar .hc-tabs,
 #screen-dhikr .zk-list-tabs { padding:4px!important; border:1px solid var(--rp-line)!important; border-radius:15px!important; background:rgba(255,255,255,.94)!important; box-shadow:var(--rp-shadow); }
 #screen-duas .du-tab,#screen-hadith .hd-tab,#screen-calendar .hc-tab,#screen-dhikr .zk-list-tab { min-height:38px!important; border:0!important; border-radius:11px!important; }
-#screen-duas .du-tab.active,#screen-hadith .hd-tab.active,#screen-calendar .hc-tab.active,#screen-dhikr .zk-list-tab.active { color:#fff!important; background:var(--rp-green)!important; }
+#screen-duas .du-tab.active,#screen-hadith .hd-tab.active,#screen-calendar .hc-tab.active,#screen-dhikr .zk-list-tab.active { color:var(--primary-ink)!important; background:var(--rp-green)!important; }
 
 /* Content cards */
 #screen-duas .du-cat-card,#screen-duas .du-card,#screen-hadith .hd-card,
@@ -43,7 +44,7 @@
 #screen-qazo .qz-row,#screen-shahodat .sh-card,#screen-haramayn .hl-card,
 #screen-others .ot-row,#screen-monthly-calendar .mc-table-wrap {
   border:1px solid var(--rp-line)!important; border-radius:18px!important;
-  background:#fff!important; box-shadow:var(--rp-shadow)!important;
+  background:var(--surface)!important; box-shadow:var(--rp-shadow)!important;
 }
 #screen-duas .du-body,#screen-hadith .hd-body,#screen-dhikr .zk-list-body,
 #screen-names .nm-content,#screen-calendar .hc-body,#screen-settings .nm-content { padding:12px 12px 108px!important; }
@@ -81,21 +82,21 @@
   white-space:normal!important; overflow:visible!important;
 }
 #screen-others .ot-back,#screen-shahodat .sh-back,#screen-haramayn .hl-back,
-#screen-qazo .qz-back,#screen-monthly-calendar .mc-back { color:#433618!important; font-weight:700!important; }
+#screen-qazo .qz-back,#screen-monthly-calendar .mc-back { color:var(--text)!important; font-weight:700!important; }
 #screen-others .ot-list { gap:10px!important; }
 #screen-others .ot-row { min-height:94px!important; padding:13px!important; }
-#screen-others .ot-row-icon { width:42px!important; height:42px!important; border-radius:14px!important; color:var(--rp-green)!important; background:#f6f1e5!important; }
+#screen-others .ot-row-icon { width:42px!important; height:42px!important; border-radius:14px!important; color:var(--rp-green)!important; background:color-mix(in srgb,var(--primary) 8%,var(--surface))!important; }
 #screen-others .ot-row-label { font-size:11.5px!important; color:var(--rp-dark)!important; }
 #screen-shahodat .sh-card { padding:18px 16px!important; }
 #screen-shahodat .sh-ar { font-family:'Amiri',serif; font-size:25px!important; }
-#screen-shahodat .sh-memorize-btn { min-height:44px; border-radius:13px!important; color:var(--rp-green)!important; border-color:#d5c39a!important; }
-#screen-qazo .qz-total-card { border:1px solid #e2d7bc!important; border-radius:20px!important; background:linear-gradient(145deg,#f9f6ef,#f5efe1)!important; box-shadow:var(--rp-shadow); }
+#screen-shahodat .sh-memorize-btn { min-height:44px; border-radius:13px!important; color:var(--rp-green)!important; border-color:var(--accent)!important; }
+#screen-qazo .qz-total-card { border:1px solid var(--border)!important; border-radius:20px!important; background:linear-gradient(145deg,color-mix(in srgb,var(--primary) 4%,var(--surface)),color-mix(in srgb,var(--primary) 8%,var(--surface)))!important; box-shadow:var(--rp-shadow); }
 #screen-qazo .qz-total-num { color:var(--rp-green)!important; }
 #screen-qazo .qz-row { min-height:70px; padding:12px!important; }
 #screen-qazo .qz-btn { border-radius:12px!important; }
-#screen-qazo .qz-btn--plus { color:var(--rp-green)!important; border-color:#d9c79c!important; background:#faf7ef!important; }
-#screen-monthly-calendar .mc-month-nav { min-height:54px; padding:0 4px; border:1px solid var(--rp-line); border-radius:16px; background:#fff; box-shadow:var(--rp-shadow); }
-#screen-monthly-calendar .mc-nav-btn { width:42px!important; height:42px!important; border-radius:13px!important; color:var(--rp-green)!important; border-color:#d9cbab!important; background:#f8f5ed!important; }
+#screen-qazo .qz-btn--plus { color:var(--rp-green)!important; border-color:var(--primary)!important; background:color-mix(in srgb,var(--primary) 4%,var(--surface))!important; }
+#screen-monthly-calendar .mc-month-nav { min-height:54px; padding:0 4px; border:1px solid var(--rp-line); border-radius:16px; background:var(--surface); box-shadow:var(--rp-shadow); }
+#screen-monthly-calendar .mc-nav-btn { width:42px!important; height:42px!important; border-radius:13px!important; color:var(--rp-green)!important; border-color:var(--primary)!important; background:color-mix(in srgb,var(--primary) 4%,var(--surface))!important; }
 
 /* Haramayn live cards */
 #screen-haramayn .hl-list { gap:14px!important; }

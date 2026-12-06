@@ -120,7 +120,7 @@
   }
 
   function updateChrome(theme) {
-    const color = theme === 'dark' ? '#19191B' : '#F7F4EC';
+    const color = theme === 'dark' ? '#0C1714' : '#F6FAF8';
     const meta = root.document.querySelector('meta[name="theme-color"]');
     if (meta) meta.setAttribute('content', color);
     const tg = root.Telegram && root.Telegram.WebApp;

@@ -180,7 +180,7 @@ const QiblaScreen = (function () {
       const r1 = card ? R + 3 : R - 4, r2 = card ? R - 13 : R - 10;
       return `<line x1="${(CX + r1*Math.cos(rad)).toFixed(1)}" y1="${(CY + r1*Math.sin(rad)).toFixed(1)}"
         x2="${(CX + r2*Math.cos(rad)).toFixed(1)}" y2="${(CY + r2*Math.sin(rad)).toFixed(1)}"
-        stroke="${card ? '#0b6b47' : 'rgba(11,107,71,.28)'}" stroke-width="${card ? 3 : 1.2}" stroke-linecap="round"/>`;
+        style="stroke:var(--primary);stroke-opacity:${card ? 1 : .4}" stroke-width="${card ? 3 : 1.2}" stroke-linecap="round"/>`;
     }).join('');
 
     /* International compass marks stay unambiguous in all 13 languages. */
@@ -191,7 +191,7 @@ const QiblaScreen = (function () {
         y="${(CY + r2*Math.sin(rad) + 5.5).toFixed(1)}"
         text-anchor="middle" font-size="16"
         font-family="Inter,system-ui,sans-serif" font-weight="700"
-        fill="#10262d">${l}</text>`;
+        fill="#0C362B">${l}</text>`;
     }).join('');
 
     /* Qibla pointer at 0° (up); rotated by transform. Same shape for the live
@@ -201,7 +201,7 @@ const QiblaScreen = (function () {
     <g id="${id}" visibility="${vis}">
       <polygon points="${CX - 13},${CY - 8} ${CX + 13},${CY - 8} ${CX + 2.5},${tipY} ${CX - 2.5},${tipY}"
         fill="url(#qb-pointer)"/>
-      <circle cx="${CX}" cy="${dotY}" r="6.5" fill="#0b7a4f" stroke="#fff" stroke-width="2.5"/>
+      <circle cx="${CX}" cy="${dotY}" r="6.5" fill="#0D7E5D" stroke="#fff" stroke-width="2.5"/>
     </g>`;
 
     return `
@@ -228,7 +228,7 @@ const QiblaScreen = (function () {
   <div id="qb-found-badge" class="qb-found-badge" style="display:none">
     <div class="qb-found-dot"></div>
     <span class="qb-found-txt">${_T('Qibla topildi','Қибла топилди','Кибла найдена','Qibla found')}</span>
-    <span style="color:rgba(22,33,43,.55)">·</span>
+    <span style="color:#0C362B">·</span>
     <span id="qb-badge-deg" class="qb-badge-deg">—°</span>
     <span id="qb-badge-dir" class="qb-badge-dir">—</span>
   </div>
@@ -249,28 +249,28 @@ const QiblaScreen = (function () {
   <svg id="qb-compass-svg" width="${S}" height="${S}" viewBox="0 0 ${S} ${S}">
     <defs>
       <linearGradient id="qb-pointer" x1="0" y1="1" x2="0" y2="0">
-        <stop offset="0%" stop-color="#1fa36f"/>
-        <stop offset="100%" stop-color="#0b7a4f"/>
+        <stop offset="0%" stop-color="#5CC8A0"/>
+        <stop offset="100%" stop-color="#0D7E5D"/>
       </linearGradient>
       <clipPath id="qb-kaaba-clip"><circle cx="${CX}" cy="${CY}" r="21"/></clipPath>
     </defs>
-    <circle cx="${CX}" cy="${CY}" r="${R + 5}" fill="#fff"/>
-    <circle cx="${CX}" cy="${CY}" r="${R}" fill="#fff" stroke="rgba(11,107,71,.14)" stroke-width="1"/>
-    <circle cx="${CX}" cy="${CY}" r="${(R * 0.66).toFixed(0)}" fill="none" stroke="rgba(11,107,71,.09)" stroke-width="1"/>
-    <circle cx="${CX}" cy="${CY}" r="${(R * 0.4).toFixed(0)}" fill="none" stroke="rgba(11,107,71,.09)" stroke-width="1"/>
+    <circle cx="${CX}" cy="${CY}" r="${R + 5}" style="fill:var(--surface);stroke:var(--border)"/>
+    <circle cx="${CX}" cy="${CY}" r="${R}" style="fill:var(--surface);stroke:var(--primary);stroke-opacity:.14" stroke-width="1"/>
+    <circle cx="${CX}" cy="${CY}" r="${(R * 0.66).toFixed(0)}" fill="none" style="stroke:var(--primary);stroke-opacity:.12" stroke-width="1"/>
+    <circle cx="${CX}" cy="${CY}" r="${(R * 0.4).toFixed(0)}" fill="none" style="stroke:var(--primary);stroke-opacity:.12" stroke-width="1"/>
     <!-- Dial: follows the live heading; north-up when only the bearing is known. -->
     <g id="qb-compass-dial" visibility="hidden">
     ${ticks}
     ${cardText}
     <line x1="${CX}" y1="${CY - 30}" x2="${CX}" y2="${CY - (R - 44)}"
-      stroke="#0b7a4f" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".75"/>
+      style="stroke:var(--primary)" stroke-width="1.6" stroke-dasharray="5 4" stroke-linecap="round" opacity=".75"/>
     </g>
     <!-- Static bearing diagram (north-up) — only while no live compass reading. -->
     ${pointer('qb-bearing-static', 'hidden')}
     <!-- Live Qibla needle — rotated via setAttribute -->
     ${pointer('qb-needle', 'hidden')}
     <!-- Center: Kaaba -->
-    <circle cx="${CX}" cy="${CY}" r="27" fill="#fff" stroke="#0b7a4f" stroke-width="2.5"/>
+    <circle cx="${CX}" cy="${CY}" r="27" style="fill:var(--surface);stroke:var(--primary)" stroke-width="2.5"/>
     <image href="assets/reference-ui/kaaba-icon.png" x="${CX - 21}" y="${CY - 21}" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#qb-kaaba-clip)"/>
   </svg>
   </div>
@@ -748,7 +748,7 @@ const QiblaScreen = (function () {
         });
         _routeGlobe.addLayer({
           id:'qb-globe-route',type:'line',source:'qb-globe-route',
-          paint:{'line-color':'#10b981','line-width':3.2,'line-opacity':0.98}
+          paint:{'line-color':'#5CC8A0','line-width':3.2,'line-opacity':0.98}
         });
         _routeGlobe.addSource('qb-globe-points',{
           type:'geojson',
@@ -761,7 +761,7 @@ const QiblaScreen = (function () {
           id:'qb-globe-points',type:'circle',source:'qb-globe-points',
           paint:{
             'circle-radius':['match',['get','kind'],'kaaba',8,7],
-            'circle-color':['match',['get','kind'],'kaaba','#f4c95d','#0d7a55'],
+            'circle-color':['match',['get','kind'],'kaaba','#D9B86A','#0D7E5D'],
             'circle-stroke-color':'#ffffff',
             'circle-stroke-width':2.5
           }
@@ -776,7 +776,7 @@ const QiblaScreen = (function () {
             'text-font':['Noto Sans Regular']
           },
           paint:{
-            'text-color':'#10262d',
+            'text-color':'#0C362B',
             'text-halo-color':'#ffffff',
             'text-halo-width':1.5
           }
@@ -884,7 +884,7 @@ const QiblaScreen = (function () {
         });
         _mapV7.addLayer({
           id:'qibla-route', type:'line', source:'qibla-route',
-          paint:{ 'line-color':'#0bb77d', 'line-width':3.6, 'line-opacity':1 }
+          paint:{ 'line-color':'#5CC8A0', 'line-width':3.6, 'line-opacity':1 }
         });
         _ensureMapMarkers();
         _fitMapV7();

@@ -341,7 +341,7 @@ const SettingsScreen = (function () {
       <div class="st-sect">
         <div class="st-plain-row">
           <div class="st-rb">
-            <div class="st-rl">🔔 ${_T("Kunlik briefing","Кунлик брифинг","Ежедневная сводка","Daily Briefing")}</div>
+            <div class="st-rl"><i class="ic ic-bell" aria-hidden="true"></i> ${_T("Kunlik briefing","Кунлик брифинг","Ежедневная сводка","Daily Briefing")}</div>
             <div class="st-rs">${_T("Namoz, ob-havo, AQI, hadis","Намоз, об-ҳаво, AQI, ҳадис","Намаз, погода, AQI, хадис","Prayer, weather, AQI, hadith")}</div>
           </div>
           <div class="st-toggle${on ? ' on' : ''}" id="st-brief-tog"></div>
@@ -427,7 +427,7 @@ const SettingsScreen = (function () {
   function _htmlCloudSync() {
     const online    = !!window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
     const statusTxt = online ? _T("Bog'langan","Боғланган","Подключён",'Connected') + ' · ' + new Date().toLocaleDateString(_lang === 'uz_cyr' ? 'uz-Cyrl' : _lang) : _T('Offline rejim','Офлайн режим','Режим офлайн','Offline mode');
-    const dotClr    = online ? '#4fcfa0' : '#e8c15a';
+    const dotClr    = online ? 'var(--success)' : 'var(--accent)';
     return `
       <div class="st-sect">
         <div class="st-plain-row">
@@ -503,7 +503,7 @@ const SettingsScreen = (function () {
       <!-- Hero ─────────────────────────────────── -->
       <div class="ab-hero">
         <div class="ab-hero-topline"></div>
-        <div class="ab-hero-crescent">🌙</div>
+        <div class="ab-hero-crescent"><i class="ic ic-moon" aria-hidden="true"></i></div>
         <div class="ab-hero-name">IslamTimeWorldBot</div>
         <div class="ab-hero-tag">${_T(
           "Global Islomiy Ibodat va Turmush Platformasi",
@@ -923,7 +923,7 @@ const SettingsScreen = (function () {
       const txt = el.querySelector('#st-sync-status');
       const dot = el.querySelector('#st-sync-dot');
       if (txt) txt.textContent = _T('Sinxronlanmoqda...','Синхронланмоқда...','Синхронизация...','Syncing...');
-      if (dot) dot.style.background = '#e8c15a';
+      if (dot) dot.style.background = 'var(--accent)';
       try {
         window.Telegram?.WebApp?.sendData(JSON.stringify({
           action:'sync_settings', lang:_s.lang, mazhab:_s.mazhab, method:_s.method,
@@ -931,7 +931,7 @@ const SettingsScreen = (function () {
       } catch (_) {}
       setTimeout(() => {
         if (txt) txt.textContent = _T('Muvaffaqiyatli sinxronlandi','Муваффақиятли синхронланди','Успешно синхронизировано','Successfully synced');
-        if (dot) dot.style.background = '#4fcfa0';
+        if (dot) dot.style.background = 'var(--success)';
         _toast('✅ ' + _T('Sozlamalar sinxronlandi','Созламалар синхронланди','Настройки синхронизированы','Settings synced'));
       }, 800);
       window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('medium');
