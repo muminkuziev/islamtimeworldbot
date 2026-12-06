@@ -370,6 +370,51 @@ button:active,
 #screen-duas .du-detail-ar{background:rgba(255,255,255,.035)!important;}
 #screen-duas .du-detail-manba{background:rgba(255,255,255,.035)!important;border-color:rgba(92,200,160,.15)!important;}
 
+/* DUAS — light theme (owner report 2026-12-06: dark page in light mode).
+   The block above is the night look and stays as is for data-theme="dark".
+   Light uses the same --bg/--surface/--text tokens as Hadith; the Makkah photo
+   hero is kept (header-media.css), only the body below it follows the theme. */
+html:not([data-theme="dark"]) #app #screen-duas { --hero-h:232px; --hero-scrim:.62; }
+html:not([data-theme="dark"]) #screen-duas { background:var(--bg)!important; color:var(--text)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-hdr { background:var(--bg)!important; }
+html:not([data-theme="dark"]) #screen-duas .nm-tile-bg { display:none!important; }
+html:not([data-theme="dark"]) #screen-duas .section-quran-verse,
+html:not([data-theme="dark"]) #screen-duas .section-quran-verse .verified-verse-copy,
+html:not([data-theme="dark"]) #screen-duas .section-quran-verse small { color:#fff!important; }
+html:not([data-theme="dark"]) #screen-duas .du-search-in { color:var(--text)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-search-in::placeholder { color:var(--text-2)!important; opacity:1; }
+html:not([data-theme="dark"]) #screen-duas .du-search-clr { color:var(--text-2)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-search-wrap { border:1px solid var(--border)!important; backdrop-filter:none; }
+html:not([data-theme="dark"]) #screen-duas .du-divider { background:var(--border)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-tabs {
+  background:var(--surface)!important; border:1px solid var(--border)!important;
+  box-shadow:0 8px 22px rgba(12,54,43,.10)!important;
+}
+html:not([data-theme="dark"]) #screen-duas .du-tab { color:var(--text-2)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-tab.active {
+  background:var(--primary)!important; color:var(--primary-ink)!important;
+  box-shadow:0 6px 16px color-mix(in srgb,var(--primary) 28%,transparent)!important;
+}
+html:not([data-theme="dark"]) #screen-duas .du-tab.active img { filter:brightness(0) invert(1)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-body { background:var(--bg)!important; }
+html:not([data-theme="dark"]) #screen-duas .du-cat-card,
+html:not([data-theme="dark"]) #screen-duas .du-card,
+html:not([data-theme="dark"]) #screen-duas .du-detail-box {
+  background:var(--surface)!important; border:1px solid var(--border)!important;
+  box-shadow:0 8px 22px rgba(12,54,43,.08)!important;
+}
+html:not([data-theme="dark"]) #screen-duas :is(.du-cat-name,.du-card-ar,.du-detail-ar) { color:var(--text)!important; }
+html:not([data-theme="dark"]) #screen-duas :is(.du-cat-ar,.du-card-src,.du-detail-manba-val) { color:var(--primary)!important; }
+html:not([data-theme="dark"]) #screen-duas :is(.du-cat-cnt,.du-sec-lbl,.du-detail-manba-lbl) { color:var(--text-2)!important; }
+html:not([data-theme="dark"]) #screen-duas :is(.du-card-uz,.du-detail-uz) { color:var(--text)!important; }
+html:not([data-theme="dark"]) #screen-duas :is(.du-card-translit,.du-detail-translit) {
+  color:var(--primary)!important; background:var(--primary-tint)!important;
+}
+html:not([data-theme="dark"]) #screen-duas :is(.du-detail-ar,.du-detail-manba) {
+  background:color-mix(in srgb,var(--primary) 5%,var(--surface))!important;
+  border-color:var(--border)!important;
+}
+
 /* DHIKR — fix header overlap, weak contrast and mismatched action controls */
 #screen-dhikr{
   background:linear-gradient(180deg,#0C1714 0%,#0C1714 100%)!important;color:#E4EEEA!important;
@@ -484,3 +529,53 @@ button:active,
 #screen-prayer .pm-daily-expand{color:#5CC8A0!important;}
 #screen-prayer .pm-vaqt-list{padding-top:4px!important;}
 #screen-prayer .pm-row{overflow:visible!important;}
+
+/* DAILY HADITH SHEET (owner request 2026-12-06): opens over the dashboard,
+   sized to the hadith (max 85% of the screen, scrolls inside), dimmed and
+   blurred backdrop, X on top. Palette B tokens, light and dark. */
+.hm-backdrop {
+  position:fixed; inset:0; z-index:9000; display:flex; align-items:center; justify-content:center;
+  padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));
+  background:rgba(12,23,20,.42); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px);
+  opacity:0; transition:opacity .22s ease;
+}
+html[data-theme="dark"] .hm-backdrop { background:rgba(0,0,0,.58); }
+.hm-backdrop.is-open { opacity:1; }
+.hm-card {
+  position:relative; width:100%; max-width:440px; max-height:85vh; max-height:85dvh; overflow-y:auto; overscroll-behavior:contain;
+  background:var(--surface,#fff); color:var(--text,#0C362B); border:1px solid var(--border,rgba(12,54,43,.10));
+  border-radius:24px; padding:20px 20px 18px; box-shadow:0 24px 60px rgba(0,0,0,.28);
+  transform:translateY(14px) scale(.97); transition:transform .22s cubic-bezier(.2,.8,.2,1);
+  text-align:start; outline:none;
+}
+.hm-backdrop.is-open .hm-card { transform:none; }
+.hm-head { display:flex; align-items:flex-start; justify-content:space-between; gap:12px; }
+.hm-titles { min-width:0; }
+.hm-label { color:var(--primary,#0D7E5D); font-size:13px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+.hm-grade {
+  display:inline-block; margin-top:8px; padding:3px 10px; border-radius:999px;
+  background:#C9A45C; color:#2B2110; font-size:12px; font-weight:700;
+}
+.hm-close {
+  flex:0 0 44px; width:44px; height:44px; display:grid; place-items:center; margin:-4px -6px 0 0;
+  border:0; border-radius:50%; cursor:pointer;
+  background:color-mix(in srgb,var(--text,#0C362B) 7%,transparent); color:var(--text,#0C362B);
+}
+.hm-close:focus-visible,.hm-btn:focus-visible,.hm-foot a:focus-visible { outline:2px solid var(--primary,#0D7E5D); outline-offset:2px; }
+.hm-text { margin:14px 0 16px; font-size:17px; line-height:1.65; white-space:pre-line; overflow-wrap:anywhere; }
+.hm-foot {
+  display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;
+  padding-top:12px; border-top:1px solid var(--border,rgba(12,54,43,.10));
+  color:var(--text-2,#4F665C); font-size:13px;
+}
+.hm-foot a { color:var(--primary,#0D7E5D); font-weight:700; text-decoration:none; min-height:32px; display:inline-flex; align-items:center; }
+.hm-actions { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:14px; }
+.hm-btn {
+  min-height:48px; border:0; border-radius:14px; cursor:pointer; font:inherit; font-size:15px; font-weight:700;
+  background:color-mix(in srgb,var(--text,#0C362B) 6%,transparent); color:var(--text,#0C362B);
+}
+.hm-btn--primary { background:var(--primary,#0D7E5D); color:var(--primary-ink,#fff); }
+@media (prefers-reduced-motion: reduce) {
+  .hm-backdrop,.hm-card { transition:none; }
+  .hm-card { transform:none; }
+}

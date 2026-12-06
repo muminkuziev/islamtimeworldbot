@@ -6,7 +6,7 @@
      - External (CDN, Telegram SDK)     : network-only
    ================================================================ */
 
-const CACHE = 'islamtime-v126';
+const CACHE = 'islamtime-v127';
 
 /* Below-the-fold and per-screen images (heroes of other screens, big icons) are NOT precached:
    the fetch handler caches them on first use, so first load stays light. */

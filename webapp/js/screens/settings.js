@@ -486,7 +486,33 @@ const SettingsScreen = (function () {
       <div class="st-fb-card" id="st-fb-wrap" style="display:none;margin-bottom:12px"></div>`;
   }
 
+  /* MISSIYA quote = the Prophet's sentence from HadeethEnc hadith 5354 (Sahih Muslim 1893),
+     verbatim from each HadeethEnc translation (https://hadeethenc.com/api/v1/hadeeths/one/?language=<l>&id=5354).
+     uz = HadeethEnc Cyrillic (uz_cyr) transliterated to the app's Uzbek Latin.
+     No HadeethEnc text for 5354 in ms; fallbacks: kk/tg/ky -> ru (same pattern as duas.js), ms/ce/av -> en. */
+  const MISSION_HADITH = {
+    ar: 'مَنْ دَلَّ عَلَى خَيْرٍ فَلَهُ مِثْلُ أَجْرِ فَاعِلِهِ',
+    en: 'Whoever guides to a good deed will get the same reward as the doer of that deed.',
+    id: 'Siapa yang menunjukkan pada kebaikan, baginya pahala yang semisal dengan pahala orang yang melakukannya.',
+    ur: 'جس نے نیکی کی طرف رہنمائی کی تو اس کو اس نیکی کا کام کرنے والے کے برابر اجر ملے گا۔',
+    bn: 'যে ব্যক্তি কোন উত্তম বিষয়ে পথ প্রদর্শন করে, তার জন্য আমলকারীর সমান সাওয়াব রয়েছে।',
+    fr: 'Quiconque indique un bien a la même récompense que celui qui l’accomplit.',
+    hi: 'जिसने किसी अच्छे काम का मार्ग दिखाया, उसे उसके करने वाले के बराबर प्रतिफल मिलेगा।',
+    fa: 'کسی که به خیری راهنمایی کند مانند اجر انجام دهنده‌اش را دارد',
+    tr: 'Kim bir hayra (iyiliğe) vesile olursa o kimseye hayrı yapan kimsenin ecri gibi ecir vardır.',
+    ru: 'Указавшему на нечто благое, (достанется) такая же награда, как и тому, кто совершит благое (дело).',
+    uz: 'Kim bir yaxshilikka dalolat qilsa, unga qiluvchining ajri mislicha (ajr) beriladi.',
+    uz_cyr: 'Ким бир яхшиликка далолат қилса, унга қилувчининг ажри мислича (ажр) берилади.',
+    de: 'Wer auf Gutes hinweist, erhält den gleichen Lohn wie derjenige, der es tut.',
+  };
+  const MISSION_FALLBACK = { kk: 'ru', tg: 'ru', ky: 'ru', ms: 'en', ce: 'en', av: 'en' };
+  function _missionHadith() {
+    const key = MISSION_HADITH[_lang] ? _lang : (MISSION_FALLBACK[_lang] || 'en');
+    return { text: MISSION_HADITH[key], href: `https://hadeethenc.com/${key === 'uz_cyr' ? 'uz' : key}/browse/hadith/5354` };
+  }
+
   function _htmlAbout() {
+    const mission = _missionHadith();
     const features = [
       _T('Aniq namoz vaqtlari',    'Аниқ намоз вақтлари',    'Точное время намаза',          'Accurate prayer times'),
       _T("Qibla yo'nalishi",       'Қибла йўналиши',          'Направление Киблы',            'Qibla direction'),
@@ -513,22 +539,17 @@ const SettingsScreen = (function () {
         )}</div>
         <div class="ab-hero-divider"></div>
         <div class="ab-hero-meta">
-          🌍 ${PRODUCT_LANGS.length} ${_T('til','тил','языков','languages')} &nbsp;·&nbsp;
-          📦 ${features.length} ${_T('modul','модул','модулей','modules')} &nbsp;·&nbsp;
-          v1.0.12
+          <span><i class="ic ic-world" aria-hidden="true"></i>${PRODUCT_LANGS.length} ${_T('til','тил','языков','languages')}</span>
+          <span><i class="ic ic-layout-grid" aria-hidden="true"></i>${features.length} ${_T('modul','модул','модулей','modules')}</span>
+          <span>v1.0.12</span>
         </div>
       </div>
 
       <!-- Mission hadith ─────────────────────── -->
       <div class="ab-hadith-card">
         <div class="ab-hadith-lbl">${_T('MISSIYA','МИССИЯ','МИССИЯ','MISSION')}</div>
-        <div class="ab-hadith-quote">"${_T(
-          "Kim bir yaxshilikka sababchi bo'lsa, uni qilgan kabi ajr oladi.",
-          "Ким бир яхшиликка сабабчи бўлса, уни қилган каби ажр олади.",
-          "Тот, кто указал на благое, получит такую же награду.",
-          "Whoever guides to goodness will have a reward like the one who does it."
-        )}"</div>
-        <div class="ab-hadith-ref">— <a href="https://hadeethenc.com/en/browse/hadith/5354" target="_blank" rel="noopener noreferrer">Sahih Muslim · 1893</a></div>
+        <div class="ab-hadith-quote" dir="auto">"${mission.text}"</div>
+        <div class="ab-hadith-ref">— <a href="${mission.href}" target="_blank" rel="noopener noreferrer">Sahih Muslim · 1893</a></div>
       </div>
 
       <!-- Stats grid ─────────────────────────── -->

@@ -4,6 +4,7 @@ const HadithScreen = (function () {
   'use strict';
   const PAGE_SIZE = 12;
   let el, lang = 'en', page = 1, pages = 0, tab = 'hadiths', query = '', book = '';
+  let focusOnly = false;
   let rows = [], books = [], selected = null, loading = true, failed = false;
   let booksLoading = true, booksFailed = false;
   let generation = 0, requestId = 0, controller;
@@ -37,7 +38,7 @@ const HadithScreen = (function () {
     bind();
   }
 
-  function load(language) {
+  function load(language, opts) {
     controller?.abort();
     generation++;
     lang = language || window.App?.state?.lang || 'en';
@@ -47,8 +48,25 @@ const HadithScreen = (function () {
     rows = []; books = []; selected = null; loading = true; failed = false;
     el.innerHTML = shell();
     bind();
-    fetchPage();
+    focusOnly = false;
+    if (opts?.focusId) openFocused(opts.focusId); else fetchPage();
     fetchBooks();
+  }
+
+  /* Deep link: show exactly one hadith by id; Back returns to the normal list. */
+  async function openFocused(id) {
+    controller?.abort();
+    controller = new AbortController();
+    const request = ++requestId, current = generation;
+    try {
+      const data = await provider().detail(id, lang);
+      const found = data.hadiths.find(item => String(item.id) === String(id));
+      if (!found) throw new Error('Hadith not found');
+      if (request !== requestId || current !== generation) return;
+      rows = [found]; selected = 0; focusOnly = true; loading = false; refresh();
+    } catch {
+      if (request === requestId && current === generation) fetchPage();
+    }
   }
 
   async function fetchBooks() {
@@ -154,7 +172,7 @@ const HadithScreen = (function () {
       if (target.id === 'hd-back') return window.App?.navigate('screen-dashboard');
       if (target.dataset.tab) {
         tab = target.dataset.tab; selected = null;
-        if (tab === 'hadiths' && (query || book)) { query = ''; book = ''; page = 1; fetchPage(); }
+        if (focusOnly || (tab === 'hadiths' && (query || book))) { query = ''; book = ''; page = 1; fetchPage(); }
         else refresh();
         return;
       }
@@ -163,7 +181,10 @@ const HadithScreen = (function () {
         tab = 'hadiths'; page = 1; query = ''; fetchPage(); return;
       }
       if (target.dataset.idx !== undefined) { selected = Number(target.dataset.idx); refresh(); return; }
-      if (target.id === 'hd-detail-back') { selected = null; refresh(); }
+      if (target.id === 'hd-detail-back') {
+        selected = null;
+        if (focusOnly) { focusOnly = false; fetchPage(); } else refresh();
+      }
       if (target.id === 'hd-nav-prev' && selected > 0) { selected--; refresh(); }
       if (target.id === 'hd-nav-next' && selected < rows.length - 1) { selected++; refresh(); }
       if (target.id === 'hd-prev' && page > 1) { page--; fetchPage(); }
@@ -186,7 +207,7 @@ const HadithScreen = (function () {
     controller?.abort();
     controller = new AbortController();
     const request = ++requestId, current = generation;
-    loading = true; failed = false; selected = null; rows = [];
+    loading = true; failed = false; selected = null; rows = []; focusOnly = false;
     refresh();
     try {
       const data = await provider().list(page, PAGE_SIZE, lang, { q:query, book, signal:controller.signal });

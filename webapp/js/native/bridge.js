@@ -70,6 +70,7 @@
     App.addListener('backButton', () => {
       const state = window.App?.state;
       if (!state) { App.exitApp(); return; }
+      if (typeof window.ITWOverlayClose === 'function') { window.ITWOverlayClose(); return; }
 
       const HOME = new Set(['screen-dashboard', 'screen-splash', 'screen-language']);
       if (!state.currentScreen || HOME.has(state.currentScreen)) {

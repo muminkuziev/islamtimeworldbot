@@ -190,6 +190,8 @@
   /* Telegram hardware back button */
   if (tg?.BackButton) {
     tg.BackButton.onClick(() => {
+      /* An open overlay (e.g. the Daily Hadith sheet) closes first. */
+      if (typeof window.ITWOverlayClose === 'function') { window.ITWOverlayClose(); return; }
       const prev = state._prevScreen || 'screen-dashboard';
       navigate(prev);
     });

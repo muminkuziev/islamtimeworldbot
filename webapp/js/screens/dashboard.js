@@ -366,7 +366,7 @@ const DashboardScreen = (function () {
      Events
   ══════════════════════════════════════════════ */
   function _bindEvents() {
-    _el.querySelector('#db-hadith-card')?.addEventListener('click', () => _onModuleTap('hadith'));
+    _el.querySelector('#db-hadith-card')?.addEventListener('click', () => _openDailyHadith());
     _el.querySelector('#db-haramayn-all')?.addEventListener('click', () => { HaramaynScreen.load(_lang); window.App.navigate('screen-haramayn'); });
 
     _el.querySelector('#db-locate')?.addEventListener('click', _openCityPicker);
@@ -596,11 +596,97 @@ const DashboardScreen = (function () {
 
   }
 
-  let _dailyHadithRequest = 0;
+  let _dailyHadithRequest = 0, _dailyHadithId = null, _dailyHadith = null;
+
+  /* Owner request 2026-12-06: tapping "Kun hadisi" must NOT leave the dashboard.
+     It opens a sheet over the dashboard, sized to the hadith, with a dimmed and
+     blurred backdrop and an X on top. Closes on X, backdrop tap, Escape and the
+     Telegram / Android back button. "Barcha hadislar" still opens the section. */
+  function _hmEsc(s) {
+    return String(s ?? '').replace(/[&<>"']/g, ch => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[ch]));
+  }
+  function _openDailyHadith() {
+    if (!_dailyHadith || document.getElementById('hm-root')) return;
+    const lang = _lang, h = _dailyHadith;
+    const tg = window.Telegram?.WebApp;
+    tg?.HapticFeedback?.impactOccurred('light');
+    const site = lang === 'uz_cyr' ? 'uz' : lang;
+    const href = h.id ? `https://hadeethenc.com/${encodeURIComponent(site)}/browse/hadith/${encodeURIComponent(h.id)}` : '';
+    const text = HadithDisplay.field(h, 'text', lang);
+    const grade = h.grade ? HadithDisplay.field(h, 'grade', lang) : '';
+    const opener = document.activeElement;
+    const root = document.createElement('div');
+    root.id = 'hm-root';
+    root.className = 'hm-backdrop';
+    root.innerHTML = `
+      <div class="hm-card" role="dialog" aria-modal="true" aria-labelledby="hm-title" tabindex="-1">
+        <div class="hm-head">
+          <div class="hm-titles">
+            <div class="hm-label" id="hm-title">${_T('Kun hadisi','Кун ҳадиси','Хадис дня','Hadith of the day')}</div>
+            ${grade ? `<span class="hm-grade">${_hmEsc(grade)}</span>` : ''}
+          </div>
+          <button class="hm-close" type="button" data-hm="close" aria-label="${_T('Yopish','Ёпиш','Закрыть','Close')}">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg>
+          </button>
+        </div>
+        <div class="hm-text" dir="auto">${_hmEsc(text)}</div>
+        <div class="hm-foot">
+          <span>HadeethEnc${h.id ? ' · ' + _hmEsc(h.id) : ''}</span>
+          ${href ? `<a href="${href}" target="_blank" rel="noopener noreferrer" data-hm="source">${_T('Manbani ochish','Манбани очиш','Открыть источник','Open source')} ›</a>` : ''}
+        </div>
+        <div class="hm-actions">
+          <button type="button" class="hm-btn" data-hm="share">${_T('Ulashish','Улашиш','Поделиться','Share')}</button>
+          <button type="button" class="hm-btn hm-btn--primary" data-hm="all">${_T('Barcha hadislar','Барча ҳадислар','Все хадисы','All hadiths')}</button>
+        </div>
+      </div>`;
+    document.body.appendChild(root);
+    const card = root.querySelector('.hm-card');
+    const backWasVisible = !!tg?.BackButton?.isVisible;
+    tg?.BackButton?.show?.();
+
+    let closed = false;
+    function close(after) {
+      if (closed) return;
+      closed = true;
+      window.ITWOverlayClose = null;
+      document.removeEventListener('keydown', onKey, true);
+      if (!backWasVisible) tg?.BackButton?.hide?.();
+      const done = () => { root.remove(); if (typeof after === 'function') after(); else opener?.focus?.(); };
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      root.classList.remove('is-open');
+      if (reduce) done(); else setTimeout(done, 220);
+    }
+    function onKey(e) {
+      if (e.key === 'Escape') { e.preventDefault(); close(); return; }
+      if (e.key !== 'Tab') return;
+      const items = [...card.querySelectorAll('button, a[href]')];
+      if (!items.length) return;
+      const first = items[0], last = items[items.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+    async function share() {
+      const msg = `${text}\n\n— HadeethEnc${h.id ? ' · ' + h.id : ''}`;
+      if (tg?.openTelegramLink && href) { tg.openTelegramLink(`https://t.me/share/url?url=${encodeURIComponent(href)}&text=${encodeURIComponent(msg)}`); return; }
+      try { if (navigator.share) { await navigator.share({ text: msg, url: href || undefined }); return; } } catch { return; }
+      try { await navigator.clipboard?.writeText(href ? `${msg}\n${href}` : msg); } catch {}
+    }
+    root.addEventListener('click', e => {
+      if (e.target === root) { close(); return; }
+      const act = e.target.closest('[data-hm]')?.dataset.hm;
+      if (act === 'close') close();
+      else if (act === 'share') share();
+      else if (act === 'all') close(() => { HadithScreen.load(window.App?.state?.lang || lang); window.App.navigate('screen-hadith'); });
+    });
+    document.addEventListener('keydown', onKey, true);
+    window.ITWOverlayClose = () => close();
+    requestAnimationFrame(() => { root.classList.add('is-open'); root.querySelector('.hm-close')?.focus({ preventScroll: true }); });
+  }
   async function _loadDailyHadith() {
     const lang = _lang, request = ++_dailyHadithRequest;
     const isCurrent = () => _lang === lang && request === _dailyHadithRequest;
     const clearAttribution = () => {
+      _dailyHadithId = null; _dailyHadith = null;
       const source = _el?.querySelector('#db-hadith-source');
       if (source) source.textContent = '';
       const grade = _el?.querySelector('.db-hadith-grade');
@@ -616,6 +702,7 @@ const DashboardScreen = (function () {
       const hadith = payload.hadith;
       if (!hadith || payload.language !== lang || hadith.language !== lang || !payload.verified || typeof hadith.text !== 'string' || !hadith.text.trim()) throw new Error('Daily Hadith source mismatch');
       if (!isCurrent()) return;
+      _dailyHadithId = hadith.id ?? null; _dailyHadith = hadith;
       const copy = _el?.querySelector('#db-hadith-daily');
       if (copy) copy.textContent = HadithDisplay.field(hadith, 'text', lang);
       const source = _el?.querySelector('#db-hadith-source');
