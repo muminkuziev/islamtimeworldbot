@@ -587,7 +587,7 @@ const CalendarScreen = (function () {
     </div>
   </div>
 </div>
-<div class="hc-body" id="hc-body">
+<div class="hc-body" id="hc-body" tabindex="0" role="region" aria-label="${_T('Hijriy taqvim','Ҳижрий тақвим','Исламский календарь','Islamic Calendar')}">
   ${_buildTabContent()}
 </div>`;
   }

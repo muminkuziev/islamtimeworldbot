@@ -203,7 +203,7 @@ const DhikrScreen = (function () {
     return `
       <div class="zk-screen">
         <div class="zk-hdr">
-          <img class="zk-hdr-photo" src="assets/landing/hero-bg.webp" alt="Masjid al-Haram" loading="eager">
+          <img class="zk-hdr-photo" src="assets/landing/hero-bg.webp" alt="Masjid al-Haram" loading="lazy" decoding="async">
           <div class="zk-hdr-tile"></div>
           <div class="zk-hdr-ov"></div>
           <div class="zk-hdr-cnt">
@@ -222,8 +222,8 @@ const DhikrScreen = (function () {
         <div class="zk-list-body">
           <div class="zk-list-tools">
             <div class="zk-list-tabs" role="tablist">
-              <button type="button" class="zk-list-tab${_listFilter === 'all' ? ' active' : ''}" data-filter="all">${_T('Barchasi','Барчаси','Все','All')}</button>
-              <button type="button" class="zk-list-tab${_listFilter === 'done' ? ' active' : ''}" data-filter="done">${_T('Bajarilgan','Бажарилган','Выполнено','Completed')}</button>
+              <button type="button" class="zk-list-tab${_listFilter === 'all' ? ' active' : ''}" role="tab" aria-selected="${_listFilter === 'all'}" data-filter="all">${_T('Barchasi','Барчаси','Все','All')}</button>
+              <button type="button" class="zk-list-tab${_listFilter === 'done' ? ' active' : ''}" role="tab" aria-selected="${_listFilter === 'done'}" data-filter="done">${_T('Bajarilgan','Бажарилган','Выполнено','Completed')}</button>
             </div>
             <label class="zk-list-search"><span aria-hidden="true">⌕</span><input id="zk-search" type="search" value="${_search.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}" placeholder="${_T('Zikr qidirish...','Зикр қидириш...','Поиск зикра...','Search dhikr...')}" autocomplete="off"></label>
           </div>
@@ -388,7 +388,7 @@ const DhikrScreen = (function () {
         ${_modal !== null ? _modalHTML(_modal, z.t) : ''}
 
         <div class="zk-hdr">
-          <img class="zk-hdr-photo" src="assets/landing/hero-bg.webp" alt="Masjid al-Haram" loading="eager">
+          <img class="zk-hdr-photo" src="assets/landing/hero-bg.webp" alt="Masjid al-Haram" loading="lazy" decoding="async">
           <div class="zk-hdr-tile"></div>
           <div class="zk-hdr-ov"></div>
           <div class="zk-hdr-cnt">

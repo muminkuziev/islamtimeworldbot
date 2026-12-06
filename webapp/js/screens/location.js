@@ -192,8 +192,9 @@ const LocationScreen = (function () {
       localStorage.setItem('islamtime_location_asked', '1'); /* only written on GPS success */
       localStorage.setItem('islamtime_last_lat', String(lat));
       localStorage.setItem('islamtime_last_lon', String(lon));
+      window.CityPicker?.markGps();
       if (approximate) window.ThemeEngine?.refresh();
-      else window.ThemeEngine?.setLocation(lat, lon);
+      else window.ThemeEngine?.setLocation(lat, lon, { force: true });
       /* Sync to server — Telegram user_id (web) or device_id (native Android) */
       const userId   = window.Telegram?.WebApp?.initDataUnsafe?.user?.id;
       const deviceId = window.IslamNative?.deviceId?.();
@@ -249,7 +250,9 @@ const LocationScreen = (function () {
   function _skip() {
     localStorage.setItem('islamtime_location_asked', '1');
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
+    /* No GPS: let the user pick a city; closing the picker leaves the dashboard. */
     _goToDashboard();
+    window.CityPicker?.open();
   }
 
   function _goToDashboard() {

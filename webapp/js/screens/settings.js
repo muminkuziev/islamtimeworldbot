@@ -136,7 +136,7 @@ const SettingsScreen = (function () {
             <div class="nm-hdiv" style="margin-bottom:0"></div>
           </div>
         </div>
-        <div class="nm-content" id="st-content">
+        <div class="nm-content" id="st-content" tabindex="0" role="region" aria-label="${TITLES[_view] || TITLES.main}">
           ${_content()}
         </div>
       </div>`;
@@ -767,7 +767,8 @@ const SettingsScreen = (function () {
           if (Number.isFinite(res?.latitude) && Number.isFinite(res?.longitude)) {
             localStorage.setItem('islamtime_last_lat', res.latitude);
             localStorage.setItem('islamtime_last_lon', res.longitude);
-            window.ThemeEngine?.setLocation(res.latitude, res.longitude);
+            window.CityPicker?.markGps();
+            window.ThemeEngine?.setLocation(res.latitude, res.longitude, { force: true });
             if (txt) txt.textContent = `${res.latitude.toFixed(4)}, ${res.longitude.toFixed(4)}`;
           } else { if (txt) txt.textContent = _T("Aniqlab bo'lmadi","Аниқлаб бўлмади","Не удалось определить",'Could not detect'); }
         });
@@ -775,7 +776,8 @@ const SettingsScreen = (function () {
         navigator.geolocation.getCurrentPosition(pos => {
           localStorage.setItem('islamtime_last_lat', pos.coords.latitude);
           localStorage.setItem('islamtime_last_lon', pos.coords.longitude);
-          window.ThemeEngine?.setLocation(pos.coords.latitude, pos.coords.longitude);
+          window.CityPicker?.markGps();
+          window.ThemeEngine?.setLocation(pos.coords.latitude, pos.coords.longitude, { force: true });
           if (txt) txt.textContent = `${pos.coords.latitude.toFixed(4)}, ${pos.coords.longitude.toFixed(4)}`;
         }, () => { if (txt) txt.textContent = _T('Ruxsat berilmagan','Рухсат берилмаган','Доступ запрещён','Permission denied'); });
       }

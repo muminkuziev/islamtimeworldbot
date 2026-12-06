@@ -98,12 +98,12 @@ const QazoScreen = (function () {
         <div class="qz-row" data-cat="${c.id}">
           <div class="qz-row-info">
             <span class="qz-row-icon">${c.icon}</span>
-            <span class="qz-row-name">${_label(c.id)}</span>
+            <span class="qz-row-name" id="qz-name-${c.id}">${_label(c.id)}</span>
           </div>
           <div class="qz-stepper">
             <button class="qz-btn qz-btn--minus" data-action="dec" data-cat="${c.id}" ${n === 0 ? 'disabled' : ''}>−</button>
             <input class="qz-count-input" type="number" min="0" step="1" inputmode="numeric"
-                   data-cat="${c.id}" value="${n}">
+                   data-cat="${c.id}" value="${n}" aria-labelledby="qz-name-${c.id}">
             <button class="qz-btn qz-btn--plus" data-action="inc" data-cat="${c.id}">+</button>
           </div>
         </div>`;

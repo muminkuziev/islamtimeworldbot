@@ -107,7 +107,7 @@ const DuasScreen = (function () {
     </div>
   </div>
 </div>
-<div class="du-body" id="du-body">
+<div class="du-body" id="du-body" tabindex="0" role="region" aria-label="${_T('Duolar','Дуолар','Дуа','Duas')}">
   ${_buildContent()}
 </div>`;
   }

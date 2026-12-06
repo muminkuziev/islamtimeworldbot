@@ -1,0 +1,38 @@
+/* Touch targets >= 44x44 without layout change: a transparent ::after enlarges
+   the hit area. :where() keeps position:relative at zero specificity so it never
+   overrides an existing absolute/fixed/sticky position. */
+:where(
+  #zk-back, #du-back, #hd-back, #mc-back, #ot-back, #qz-back, #sh-back, #prayer-back,
+  #hc-prev, #hc-next, #mc-prev, #mc-next,
+  .hc-tab, .hd-tab, .ms-tab, .qb-tab, .q-filter-btn,
+  .qz-btn, #db-notify-btn, #db-haramayn-all, #ms-change-loc, #ms-settings,
+  #prayer-location-pill, #prayer-tools,
+  #qb-settings, #qb-map-3d, #qb-map-fit, #qb-ios-permission-btn,
+  #quran-header-search, #quran-header-settings, .q-filter-toggle,
+  #quran-translit-btn, #quran-prev-btn, #quran-next-btn, #quran-repeat-btn,
+  .quran-ayah-icon-btn
+) { position: relative; }
+
+#zk-back::after, #du-back::after, #mc-back::after, #ot-back::after, #qz-back::after,
+#sh-back::after, #prayer-back::after, #ms-change-loc::after, #prayer-location-pill::after,
+#qb-map-3d::after, #qb-map-fit::after, #qb-ios-permission-btn::after,
+.hc-tab::after, .hd-tab::after, .ms-tab::after, .qb-tab::after, .q-filter-btn::after,
+#db-haramayn-all::after { content: ""; position: absolute; inset: -6px 0; }
+
+#hd-back::after, #hc-prev::after, #hc-next::after, #mc-prev::after, #mc-next::after,
+#ms-settings::after, #prayer-tools::after, #quran-header-search::after,
+#quran-header-settings::after, .q-filter-toggle::after, #quran-translit-btn::after,
+#quran-prev-btn::after, #quran-next-btn::after, #quran-repeat-btn::after,
+.qz-btn::after, #qb-settings::after, #db-notify-btn::after {
+  content: ""; position: absolute; inset: -6px;
+}
+
+.quran-ayah-icon-btn::after { content: ""; position: absolute; inset: -6px -8px; }
+
+/* q-tab-btn clips overflow (ellipsis), so a pseudo-element would be cut: grow it by 4px instead. */
+.q-tab-btn { min-height: 44px !important; }
+
+/* Scrollable regions made keyboard-focusable (tabindex=0). */
+#hc-body:focus-visible, #st-content:focus-visible, #nm-content:focus-visible, #du-body:focus-visible {
+  outline: 2px solid var(--primary); outline-offset: -2px;
+}

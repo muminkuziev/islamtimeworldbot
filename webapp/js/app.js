@@ -246,7 +246,8 @@
   /* ── Reset mode: ?reset=1 clears all onboarding state ── */
   if (_urlParams.get('reset') === '1') {
     ['islamtime_lang','islamtime_madhab','islamtime_location_asked',
-     'islamtime_last_lat','islamtime_last_lon','islamtime_mosques_v1'].forEach(k => localStorage.removeItem(k));
+     'islamtime_last_lat','islamtime_last_lon','islamtime_mosques_v1',
+     'islamtime_loc_source','islamtime_city_name','islamtime_city_tz','islamtime_city_id','islamtime_city_ll'].forEach(k => localStorage.removeItem(k));
   }
 
   /* ── Boot sequence ── */

@@ -138,7 +138,7 @@ const QiblaScreen = (function () {
   function _buildHTML() {
     return `
 <div class="qb-hdr">
-  <img class="qb-hdr-photo" src="assets/reference-ui/qibla-hero.png" alt="Earth view toward Makkah" loading="eager">
+  <img class="qb-hdr-photo" src="assets/reference-ui/qibla-hero.webp" alt="Earth view toward Makkah" loading="lazy" decoding="async">
   <div class="nm-tile-bg"></div>
   <div class="nm-tile-ov"></div>
   <div class="qb-hdr-inner">
@@ -153,7 +153,7 @@ const QiblaScreen = (function () {
     <div class="qb-artitle">Masjid al-Haram <span class="qb-artitle-ar" lang="ar" dir="rtl">اتجاه القبلة</span></div>
     <div class="qb-verse-intro" data-quran-verse="106:3"></div>
     <div class="qb-hdivider"></div>
-    <div class="qb-tabs">
+    <div class="qb-tabs" role="tablist" aria-label="${_T("Qibla yo'nalishi","Қибла йўналиши","Направление Киблы","Qibla Direction")}">
       <button class="qb-tab active" data-tab="kompas"><img src="assets/icons/tabler/compass.svg" alt="" aria-hidden="true"> ${_T('Kompas','Компас','Компас','Compass')}</button>
       <button class="qb-tab" data-tab="xarita"><img src="assets/icons/tabler/map.svg" alt="" aria-hidden="true"> ${_T('Xarita','Харита','Карта','Map')}</button>
       <button class="qb-tab" data-tab="malumot"><img src="assets/icons/tabler/info-circle.svg" alt="" aria-hidden="true"> ${_T("Ma'lumot","Маълумот","Информация","Info")}</button>
@@ -208,7 +208,7 @@ const QiblaScreen = (function () {
 <div id="qb-panel-kompas" class="qb-panel">
 
   <div class="qb-route-globe-wrap">
-    <div id="qb-route-globe" class="qb-route-globe" aria-label="${_T('Sizdan Ka’bagacha 3D yo‘l','Сиздан Каъбагача 3D йўл','3D маршрут от вас до Каабы','3D route from you to Kaaba')}"></div>
+    <div id="qb-route-globe" class="qb-route-globe" role="img" aria-label="${_T('Sizdan Ka’bagacha 3D yo‘l','Сиздан Каъбагача 3D йўл','3D маршрут от вас до Каабы','3D route from you to Kaaba')}"></div>
     <div class="qb-route-globe-label">${_T('Joylashuvingizdan Ka’bagacha','Жойлашувингиздан Каъбагача','От вашего местоположения до Каабы','Your location → Kaaba')}</div>
     <div class="qb-route-globe-actions">
       <button type="button" id="qb-globe-you">${_T('Men','Мен','Я','Me')}</button>
@@ -271,7 +271,7 @@ const QiblaScreen = (function () {
     ${pointer('qb-needle', 'hidden')}
     <!-- Center: Kaaba -->
     <circle cx="${CX}" cy="${CY}" r="27" style="fill:var(--surface);stroke:var(--primary)" stroke-width="2.5"/>
-    <image href="assets/reference-ui/kaaba-icon.png" x="${CX - 21}" y="${CY - 21}" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#qb-kaaba-clip)"/>
+    <image href="assets/reference-ui/kaaba-icon.webp" x="${CX - 21}" y="${CY - 21}" width="42" height="42" preserveAspectRatio="xMidYMid slice" clip-path="url(#qb-kaaba-clip)"/>
   </svg>
   </div>
   <div id="qb-live-heading" class="qb-load-badge" style="display:none"></div>
@@ -302,12 +302,12 @@ const QiblaScreen = (function () {
   <div class="qb-calibrate-tip">
     <span class="qb-calibrate-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 12c-2-2.7-3.6-4-5.5-4a4 4 0 000 8c1.9 0 3.5-1.3 5.5-4zm0 0c2 2.7 3.6 4 5.5 4a4 4 0 000-8c-1.9 0-3.5 1.3-5.5 4z"/></svg></span>
     <div class="qb-calibrate-copy">${_T('Aniqroq natija uchun telefoningizni "8-raqam" shaklida harakatlantiring.','Аниқроқ натижа учун телефонингизни "8-рақам" шаклида ҳаракатлантиринг.','Для точного результата двигайте телефон в форме «восьмёрки».','Calibrating compass — move your phone in a figure-8').replace(/("8[^"]*"|«[^»]*»)/, '<span>$1</span>')}</div>
-    <img src="assets/reference-ui/qibla-calibration.png" alt="" aria-hidden="true">
+    <img src="assets/reference-ui/qibla-calibration.webp" alt="" aria-hidden="true" loading="lazy" decoding="async">
     <img class="qb-calibrate-chevron" src="assets/icons/tabler/chevron-right.svg" alt="" aria-hidden="true">
   </div>
 
   <button class="qb-masjid-card" id="qb-open-haramayn-card">
-    <img src="assets/landing/haram-makkah.webp" alt="Masjid al-Haram" loading="lazy">
+    <img src="assets/landing/haram-makkah.webp" alt="Masjid al-Haram" loading="lazy" decoding="async">
     <span><strong>Masjid al-Haram</strong><small>${_T('Makka, Saudiya Arabistoni','Макка, Саудия Арабистони','Мекка, Саудовская Аравия','Makkah, Saudi Arabia')}</small></span>
     <span class="material-symbols-rounded" data-icon="chevron_right" aria-hidden="true">chevron_right</span>
   </button>
@@ -525,6 +525,8 @@ const QiblaScreen = (function () {
       _computeAndShow();
       _startOrientation();
     }
+    /* A city chosen by hand is the user's position: do not replace it with GPS. */
+    if (cachedValid && window.CityPicker?.isManual()) return;
 
     /* Always refresh cached coordinates: users travel, and a stale Qibla is
        worse than a short GPS wait. The cache is only the instant first paint. */
@@ -571,7 +573,8 @@ const QiblaScreen = (function () {
         _gpsAccuracyM = (typeof pos.coords.accuracy === 'number' && pos.coords.accuracy > 0) ? pos.coords.accuracy : null;
         localStorage.setItem('islamtime_last_lat', _lat);
         localStorage.setItem('islamtime_last_lon', _lon);
-        window.ThemeEngine?.setLocation(_lat, _lon);
+        window.CityPicker?.markGps();
+        window.ThemeEngine?.setLocation(_lat, _lon, { force: true });
         if (_gpsAccuracyM !== null) localStorage.setItem('islamtime_last_accuracy', _gpsAccuracyM);
         localStorage.setItem('islamtime_last_location_at', Date.now());
         _show('#qb-location-error-badge', false);

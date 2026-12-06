@@ -6,16 +6,16 @@
      - External (CDN, Telegram SDK)     : network-only
    ================================================================ */
 
-const CACHE = 'islamtime-v124';
+const CACHE = 'islamtime-v126';
 
+/* Below-the-fold and per-screen images (heroes of other screens, big icons) are NOT precached:
+   the fetch handler caches them on first use, so first load stays light. */
 const PRECACHE = [
   '/app',
   '/assets/ramadan/index.html',
   '/assets/ramadan/app.js',
   '/assets/ramadan/timezone.js',
   '/assets/ramadan/reminders.js',
-  '/assets/ramadan/audio/OD-175.mp3',
-  '/assets/ramadan/audio/OD-176.mp3',
   '/assets/ramadan/style.css',
   '/assets/ramadan/icon.svg',
   '/manifest.json',
@@ -30,7 +30,11 @@ const PRECACHE = [
   '/css/hero-contrast-fixes.css',
   '/css/daylight-mosques.css',
   '/css/header-media.css',
+  '/css/city-picker.css',
+  '/css/a11y-targets.css',
   '/js/theme.js',
+  '/js/data/cities.js',
+  '/js/screens/city-picker.js',
   '/js/prayer-preferences.js',
   '/js/hadith-display.js',
   '/js/verified-content.js',
@@ -74,24 +78,15 @@ const PRECACHE = [
   '/assets/icons/tabler/star.svg',
   '/assets/icons/tabler/sparkles.svg',
   '/assets/icons/tabler/sunset.svg',
-  '/assets/branding/official-icon.png',
   '/assets/icons/icon-192.png',
-  '/assets/icons/icon-512.png',
-  '/assets/icons/icon-maskable-512.png',
   '/assets/branding/favicon.ico',
   '/assets/branding/favicon-16x16.png',
   '/assets/branding/favicon-32x32.png',
   '/assets/branding/favicon-48x48.png',
   '/assets/branding/apple-touch-icon.png',
-  '/assets/landing/haram-makkah.webp',
-  '/assets/landing/haram-madinah.webp',
-  '/assets/reference-ui/makkah-hero.png',
-  '/assets/reference-ui/mosque-hero.png',
-  '/assets/reference-ui/quran-open.png',
-  '/assets/reference-ui/qibla-earth.png',
-  '/assets/reference-ui/qibla-calibration.png',
-  '/assets/reference-ui/qibla-hero.png',
-  '/assets/reference-ui/kaaba-icon.png',
+  '/assets/reference-ui/makkah-hero.webp',
+  '/assets/landing/hero-bg.webp',
+  '/assets/branding/official-icon-192.webp',
 ];
 
 const PRECACHE_PATHS = new Set(PRECACHE);

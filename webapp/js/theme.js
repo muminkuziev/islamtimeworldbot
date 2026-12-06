@@ -108,6 +108,21 @@
     return validLocation(Number(lat), Number(lon)) ? { lat: Number(lat), lon: Number(lon) } : null;
   }
 
+  // A city chosen by hand (city picker) counts only while the stored coordinates
+  // are still that city's own; background GPS must not overwrite it.
+  function manualCity() {
+    if (read('islamtime_loc_source') !== 'city') return false;
+    const ll = read('islamtime_city_ll');
+    return !!ll && ll === read('islamtime_last_lat') + ',' + read('islamtime_last_lon');
+  }
+
+  function clearManualCity() {
+    write('islamtime_loc_source', 'gps');
+    ['islamtime_city_name', 'islamtime_city_tz', 'islamtime_city_id', 'islamtime_city_ll'].forEach(key => {
+      try { root.localStorage.removeItem(key); } catch (_) {}
+    });
+  }
+
   function syncLocation() {
     const cached = cachedLocation();
     // Keep a newly acquired position usable even when WebView storage is
@@ -182,12 +197,17 @@
     return Math.sqrt(x * x + y * y) * 6371;
   }
 
-  function setLocation(lat, lon) {
+  // opts.force: explicit user action (GPS button, city picker). opts.city: the
+  // caller already stored the chosen city; any other forced call is a GPS result.
+  function setLocation(lat, lon, opts) {
     if (!validLocation(lat, lon)) return false;
+    const force = !!(opts && opts.force);
+    if (root && !force && manualCity()) return false;
     const previous = location || cachedLocation();
     location = { lat, lon };
     source = 'location';
     if (root) {
+      if (force && !opts.city) clearManualCity();
       write('islamtime_last_lat', lat);
       write('islamtime_last_lon', lon);
       if (previous && distanceKm(previous, location) > 1) {
@@ -207,7 +227,7 @@
 
   async function refreshLocation() {
     // Location is app-wide (prayer times, city, Qibla), not only for the theme.
-    if (!root || geoPending || read('islamtime_gps') === 'false') return;
+    if (!root || geoPending || read('islamtime_gps') === 'false' || manualCity()) return;
     if (Date.now() - lastGeoAttempt < MINUTE) return;
     lastGeoAttempt = Date.now();
     geoPending = true;
@@ -264,5 +284,5 @@
     refreshLocation();
   }
 
-  return { start, getMode, setMode, getState, setLocation, refresh, refreshLocation, solarTimes, resolveTheme, normalizeMode, validLocation };
+  return { start, getMode, setMode, getState, setLocation, isManualCity: manualCity, refresh, refreshLocation, solarTimes, resolveTheme, normalizeMode, validLocation };
 });

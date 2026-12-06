@@ -82,14 +82,14 @@ test('A fresh install serves every versioned local boot asset from its canonical
 
 test('One unavailable precache image does not discard successful app shell and script entries', async () => {
   const sw = worker();
-  sw.state.unavailable.add('/assets/reference-ui/qibla-earth.png');
+  sw.state.unavailable.add('/assets/reference-ui/makkah-hero.webp');
   await sw.dispatch('install');
   assert.equal(sw.state.skipped, 1);
   assert.equal(sw.stores.get(sw.name).size, sw.precache.length - 1);
   sw.state.offline = true;
   assert.equal((await sw.get('/app')).status, 200);
   assert.equal((await sw.get('/js/app.js?v=124')).status, 200);
-  assert.equal((await sw.get('/assets/reference-ui/qibla-earth.png')).status, 408);
+  assert.equal((await sw.get('/assets/reference-ui/makkah-hero.webp')).status, 408);
 });
 
 test('An exact versioned response takes precedence over its canonical precache entry', async () => {

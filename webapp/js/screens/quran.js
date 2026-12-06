@@ -246,7 +246,7 @@ const QuranScreen = (function () {
     return `
       <div class="screen-inner q-screen">
         <div class="q-header">
-          <img class="q-header-photo" src="assets/reference-ui/quran-open.png" alt="Open Quran" loading="eager">
+          <img class="q-header-photo" src="assets/reference-ui/quran-open.webp" alt="Open Quran" loading="lazy" decoding="async">
           <div class="q-nav-row">
             <span></span>
             <div class="q-header-actions">
@@ -412,7 +412,7 @@ const QuranScreen = (function () {
           <span class="q-search-icon"><img src="assets/icons/tabler/search.svg" alt="" aria-hidden="true"></span>
           <input id="quran-search" class="q-search-input" type="text"
                  placeholder="${_qt('searchPh')}" autocomplete="off"/>
-          <button id="q-search-clear" class="q-search-clear" style="display:none">×</button>
+          <button id="q-search-clear" class="q-search-clear" style="display:none" aria-label="${_T('Tozalash','Тозалаш','Очистить','Clear')}">×</button>
         </div>
         <button class="q-filter-toggle" type="button" aria-label="Filter"><img src="assets/icons/tabler/adjustments-horizontal.svg" alt="" aria-hidden="true"></button>
       </div>
@@ -481,7 +481,7 @@ const QuranScreen = (function () {
               <div class="q-bm-name">${_uz(s)}</div>
               <div class="q-bm-sub">${cnt} ${_qt('savedV')}</div>
             </div>
-            <button class="q-bm-del" data-surah="${sn}">✕</button>
+            <button class="q-bm-del" data-surah="${sn}" aria-label="${_T('O‘chirish','Ўчириш','Удалить','Delete')}">✕</button>
           </div>`;
       }).join('')}`;
   }
@@ -725,11 +725,11 @@ const QuranScreen = (function () {
               <span id="quran-time-dur">--:--</span>
             </div>
             <div class="q-audio-btns">
-              <button class="q-audio-btn" id="quran-prev-btn" ${_surahIdx===0?'disabled':''}>${_goldIcon('prev')}</button>
-              <button class="q-audio-play" id="quran-play-btn">
+              <button class="q-audio-btn" id="quran-prev-btn" aria-label="${_T('Oldingi sura','Олдинги сура','Предыдущая сура','Previous surah')}" ${_surahIdx===0?'disabled':''}>${_goldIcon('prev')}</button>
+              <button class="q-audio-play" id="quran-play-btn" aria-label="${_T('Ijro etish / to‘xtatish','Ижро этиш / тўхтатиш','Воспроизвести / пауза','Play / pause')}">
                 <span id="quran-play-icon">${_goldIcon('play')}</span>
               </button>
-              <button class="q-audio-btn" id="quran-next-btn" ${_surahIdx===SURAHS.length-1?'disabled':''}>${_goldIcon('next')}</button>
+              <button class="q-audio-btn" id="quran-next-btn" aria-label="${_T('Keyingi sura','Кейинги сура','Следующая сура','Next surah')}" ${_surahIdx===SURAHS.length-1?'disabled':''}>${_goldIcon('next')}</button>
               <button class="q-audio-btn q-audio-repeat" id="quran-repeat-btn" aria-label="${_modeLabel()}" title="${_modeLabel()}">${_modeIcon()}</button>
             </div>
           </div>
@@ -809,10 +809,10 @@ const QuranScreen = (function () {
             <div class="quran-ayah-actions">
               <button class="quran-ayah-icon-btn" data-action="listen" data-n="${n}" aria-label="Play ayah ${n}">&#9654;</button>
               <button class="quran-ayah-icon-btn${isBm?' bm-on':''}"
-                      data-action="bm" data-n="${n}" data-sn="${num}">
+                      data-action="bm" data-n="${n}" data-sn="${num}" aria-label="${_T('Xatcho‘p','Хатчўп','Закладка','Bookmark')} ${n}">
                 ${isBm?'🔖':'🏷️'}
               </button>
-              <button class="quran-ayah-icon-btn" data-action="share"  data-n="${n}" data-sn="${num}">📤</button>
+              <button class="quran-ayah-icon-btn" data-action="share"  data-n="${n}" data-sn="${num}" aria-label="${_T('Ulashish','Улашиш','Поделиться','Share')} ${n}">📤</button>
             </div>
           </div>
           <div class="quran-ayah-ar" style="${arStyle}">${_esc(arText)}</div>

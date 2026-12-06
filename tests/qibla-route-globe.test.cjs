@@ -20,5 +20,5 @@ test('Qibla compass background uses real MapLibre globe with a great-circle rout
 test('approved compass visual uses the rotating Earth artwork', () => {
   assert.match(css, /qb-earth-spin/);
   assert.match(css, /animation:qb-earth-spin 72s/);
-  assert.match(css, /qibla-earth\.png/);
+  assert.match(css, /qibla-earth\.webp/);
 });

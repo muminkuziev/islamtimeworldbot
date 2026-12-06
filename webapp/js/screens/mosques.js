@@ -51,6 +51,12 @@ const MosquesScreen = (function () {
     if (_el.classList.contains('active')) _start();
   }
 
+  /* A city was chosen (or GPS switched back): reload the list around the new place. */
+  document.addEventListener?.('islamtime:locationchange', e => {
+    /* Only the city picker sets detail.source; ThemeEngine's own events are ignored here. */
+    if (e.detail?.source && window.App?.state?.currentScreen === 'screen-mosques') load(_lang);
+  });
+
   function load(lang) {
     _lang = lang;
     _reset();
@@ -140,7 +146,8 @@ const MosquesScreen = (function () {
     _city = '';
     localStorage.setItem('islamtime_last_lat', _lat);
     localStorage.setItem('islamtime_last_lon', _lon);
-    window.ThemeEngine?.setLocation(_lat, _lon);
+    window.CityPicker?.markGps();
+    window.ThemeEngine?.setLocation(_lat, _lon, { force: true });
     _saveLocationToServer(_lat, _lon, '');
     _fetchMosques(false);
     return true;
@@ -445,7 +452,7 @@ out center tags;`.trim();
   function _buildHTML() {
     return `
 <div class="ms-hdr">
-  <img class="ms-hdr-photo" src="assets/reference-ui/mosque-hero.png" alt="Mosque" loading="eager">
+  <img class="ms-hdr-photo" src="assets/reference-ui/mosque-hero.webp" alt="Mosque" loading="lazy" decoding="async">
   <div class="nm-tile-bg"></div>
   <div class="nm-tile-ov"></div>
   <div class="ms-hdr-inner">
@@ -762,7 +769,7 @@ ${_mosques.slice(0, 8).map(m => {
         return;
       }
       if (e.target.closest('#ms-request-loc'))  { _changeLocation(); return; }
-      if (e.target.closest('#ms-go-location'))  { window.App.navigate('screen-location'); return; }
+      if (e.target.closest('#ms-go-location'))  { window.CityPicker?.open(); return; }
       if (e.target.closest('#ms-go-home'))      { window.App.navigate('screen-dashboard'); return; }
       if (e.target.closest('#ms-detail-back')) { _selIdx = null; _refreshBody(); return; }
       const mapRow = e.target.closest('.ms-map-row');

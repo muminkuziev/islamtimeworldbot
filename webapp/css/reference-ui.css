@@ -160,7 +160,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-quran .q-header {
   min-height:154px!important; padding:8px 18px 8px!important; background:#eaf7fb!important;
 }
-#screen-quran .q-header-photo { inset:0!important; width:100%!important; height:100%!important; content:url('../assets/reference-ui/makkah-hero.png'); opacity:1!important; mask-image:none!important; -webkit-mask-image:none!important; object-position:58% 45%!important; }
+#screen-quran .q-header-photo { inset:0!important; width:100%!important; height:100%!important; content:url('../assets/reference-ui/makkah-hero.webp'); opacity:1!important; mask-image:none!important; -webkit-mask-image:none!important; object-position:58% 45%!important; }
 #screen-quran .q-header::after { background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.88) 42%,rgba(255,255,255,.08) 100%)!important; }
 #screen-quran .q-nav-row { height:36px!important; margin-bottom:0!important; justify-content:space-between!important; }
 #screen-quran .q-back-btn { display:inline-flex!important; }
@@ -198,7 +198,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
   height:62px!important; min-height:62px!important; padding:8px 12px 8px 85px!important; position:relative!important; border-radius:16px!important; margin-bottom:5px!important;
   background:var(--surface)!important; border:1px solid var(--ref-line)!important; box-shadow:var(--ref-shadow)!important;
 }
-#screen-quran .q-continue-banner::before { content:''; position:absolute; left:8px; top:7px; bottom:7px; width:68px; border-radius:11px; background:url('../assets/reference-ui/quran-open.png') center/cover; }
+#screen-quran .q-continue-banner::before { content:''; position:absolute; left:8px; top:7px; bottom:7px; width:68px; border-radius:11px; background:url('../assets/reference-ui/quran-open.webp') center/cover; }
 #screen-quran .q-continue-banner > span:first-child { display:none!important; }
 #screen-quran .q-banner-title { font-size:11px!important; }
 #screen-quran .q-banner-sub { font-size:8px!important; }
@@ -250,7 +250,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-qibla .qb-ios-permission-btn { width:auto!important; min-height:32px; padding:5px 12px!important; color:var(--ref-green)!important; font-size:9px!important; }
 #screen-qibla .qb-route-globe-wrap { order:-4; position:relative; width:calc(100% + 32px)!important; height:275px!important; margin:0 -16px!important; overflow:hidden!important; }
 #screen-qibla .qb-route-globe { position:relative; height:340px!important; width:340px!important; margin:-22px auto 0!important; border:0!important; border-radius:50%!important; overflow:hidden!important; box-shadow:none!important; opacity:1; background:none!important; isolation:isolate; }
-#screen-qibla .qb-route-globe::before { content:''; position:absolute; inset:0; z-index:0; border-radius:50%; background:url('../assets/reference-ui/qibla-earth.png') center/contain no-repeat; transform:scale(1.015) rotate(0deg); transform-origin:50% 50%; animation:qb-earth-spin 72s linear infinite; will-change:transform; pointer-events:none; }
+#screen-qibla .qb-route-globe::before { content:''; position:absolute; inset:0; z-index:0; border-radius:50%; background:url('../assets/reference-ui/qibla-earth.webp') center/contain no-repeat; transform:scale(1.015) rotate(0deg); transform-origin:50% 50%; animation:qb-earth-spin 72s linear infinite; will-change:transform; pointer-events:none; }
 @keyframes qb-earth-spin { to { transform:scale(1.015) rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { #screen-qibla .qb-route-globe::before { animation:none; } }
 #screen-qibla .qb-route-globe canvas { position:relative; z-index:1; opacity:1!important; }
@@ -285,7 +285,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 
 /* ---------- Prayer times ---------- */
 #screen-prayer .q-header { height:294px!important; min-height:294px!important; padding:3px 17px 10px!important; overflow:hidden!important; background:color-mix(in srgb,var(--primary) 4%,var(--surface))!important; }
-#screen-prayer .q-header::before { content:''; position:absolute; inset:0; background:url('../assets/reference-ui/makkah-hero.png') 58% 44%/cover no-repeat; }
+#screen-prayer .q-header::before { content:''; position:absolute; inset:0; background:url('../assets/reference-ui/makkah-hero.webp') 58% 44%/cover no-repeat; }
 #screen-prayer .q-header::after { background:linear-gradient(90deg,rgba(255,255,255,.98) 0%,rgba(255,255,255,.76) 60%,rgba(255,255,255,.12) 100%)!important; }
 #screen-prayer .q-nav-row { display:grid!important; grid-template-columns:minmax(82px,1fr) auto minmax(42px,1fr); align-items:center!important; height:40px!important; margin-bottom:3px!important; }
 #screen-prayer .q-back-btn { justify-self:start; display:flex!important; visibility:visible!important; opacity:1!important; align-items:center; gap:4px; color:#142b32!important; font-size:11px!important; font-weight:700!important; white-space:nowrap; }
@@ -343,7 +343,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 /* ---------- Nearby mosques ---------- */
 #screen-mosques { background:var(--surface)!important; }
 #screen-mosques .ms-hdr { min-height:200px!important; padding:9px 17px 9px!important; overflow:visible!important; }
-#screen-mosques .ms-hdr-photo { height:200px!important; content:url('../assets/reference-ui/mosque-hero.png'); object-position:center 44%!important; }
+#screen-mosques .ms-hdr-photo { height:200px!important; content:url('../assets/reference-ui/mosque-hero.webp'); object-position:center 44%!important; }
 #screen-mosques .ms-hdr .nm-tile-ov { display:block!important; height:200px!important; background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.68) 60%,rgba(255,255,255,.08))!important; }
 #screen-mosques .ms-hdr-inner { position:static!important; }
 #screen-mosques .ms-nav-row,#screen-mosques .ms-title,#screen-mosques .ms-loc,#screen-mosques .ms-verse { position:relative; z-index:3; }
@@ -421,7 +421,7 @@ button, input { font-family:'Plus Jakarta Sans','Inter',system-ui,sans-serif; }
 #screen-dashboard .db-hadith-grade[hidden] { display:none!important; }
 #screen-dashboard .db-hadith-grade { max-width:90px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #screen-dashboard .db-notify-btn i { display:none; }
-#screen-dashboard .db-hero-overlay { background-image:linear-gradient(90deg,color-mix(in srgb,var(--primary-hover) 98%,transparent),color-mix(in srgb,var(--primary-hover) 76%,transparent) 47%,rgba(12,54,43,.04)),url('../assets/reference-ui/makkah-hero.png')!important; background-position:center!important; background-size:cover!important; }
+#screen-dashboard .db-hero-overlay { background-image:linear-gradient(90deg,color-mix(in srgb,var(--primary-hover) 98%,transparent),color-mix(in srgb,var(--primary-hover) 76%,transparent) 47%,rgba(12,54,43,.04)),url('../assets/reference-ui/makkah-hero.webp')!important; background-position:center!important; background-size:cover!important; }
 /* #app already ends above the entire navigation bar, including its safe area. */
 body.has-bottom-nav #screen-prayer .pm-content,body.has-bottom-nav #screen-mosques .ms-body,body.has-bottom-nav #screen-qibla .qb-body { padding-bottom:24px!important; }
 .quran-source-note { margin:0 0 12px; padding:9px 12px; border:1px solid var(--ref-line); border-radius:12px; color:var(--ref-green-dark); font-size:11px; line-height:1.5; }

@@ -479,7 +479,7 @@ const PrayerScreen = (function () {
   function _onLocation(lat, lon, fromCache = false) {
     _lat = lat; _lon = lon;
     if (fromCache) window.ThemeEngine?.refresh();
-    else window.ThemeEngine?.setLocation(lat, lon);
+    else { window.CityPicker?.markGps(); window.ThemeEngine?.setLocation(lat, lon, { force: true }); }
     try {
       localStorage.setItem('islamtime_last_lat', lat);
       localStorage.setItem('islamtime_last_lon', lon);
@@ -495,11 +495,19 @@ const PrayerScreen = (function () {
     else { _showLoading(); _getLocation(); }
   }
 
+  /* City picker: search, popular cities and "Use GPS". It saves the location and
+     fires islamtime:locationchange, which reloads this screen (see listener below). */
   function _onChangeLoc() {
-    _stopCountdown(); _lat = null; _lon = null;
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('medium');
-    _showLoading(); _getLocation(true);
+    window.CityPicker?.open();
   }
+
+  document.addEventListener('islamtime:locationchange', e => {
+    /* Only the city picker sets detail.source; ThemeEngine's own events are ignored here. */
+    if (!e.detail?.source || window.App?.state?.currentScreen !== 'screen-prayer' || !document.getElementById('prayer-content')) return;
+    _stopCountdown(); _lat = null; _lon = null;
+    _showLoading(); _getLocation();
+  });
 
   /* ══════════════════════════════════════════════════════════════
      API
@@ -554,7 +562,7 @@ const PrayerScreen = (function () {
     el.dataset.state = 'loading';
     el.innerHTML = `
       <div class="pm-loader">
-        <img src="assets/branding/official-icon.png" class="pm-loader-logo" alt=""/>
+        <img src="assets/branding/official-icon-192.webp" class="pm-loader-logo" alt="" decoding="async"/>
         <div class="splash-dots">
           <span class="splash-dot"></span><span class="splash-dot"></span><span class="splash-dot"></span>
         </div>
@@ -571,9 +579,12 @@ const PrayerScreen = (function () {
         <div style="font-size:36px;margin-bottom:8px">📍</div>
         <p class="pm-loader-text">${reason === 'network' ? _T('Xatolik yuz berdi','Хатолик юз берди','Произошла ошибка','Error occurred') : _l('locError', _lang)}</p>
         <button class="pm-retry-btn" id="prayer-retry">${_l('tryAgain', _lang)}</button>
+        <button class="cp-entry" id="prayer-choose-city" type="button" aria-haspopup="dialog">${_esc(window.CityPicker?.t('title', _lang) || '')}</button>
       </div>`;
     document.getElementById('prayer-retry')
       ?.addEventListener('click', () => load(_lang));
+    document.getElementById('prayer-choose-city')
+      ?.addEventListener('click', _onChangeLoc);
   }
 
   /* ══════════════════════════════════════════════════════════════
@@ -586,7 +597,8 @@ const PrayerScreen = (function () {
 
     /* Header meta: location pill + calculation method */
     const navCityEl = document.getElementById('pm-nav-city');
-    if (navCityEl) navCityEl.textContent = _data.city || _data.country || _T('Joylashuv','Жойлашув','Место','Location');
+    const chosenCity = window.CityPicker?.current(_lang);
+    if (navCityEl) navCityEl.textContent = (chosenCity && chosenCity.name) || _data.city || _data.country || _T('Joylashuv','Жойлашув','Место','Location');
     const methodEl = document.getElementById('pm-hdr-method');
     if (methodEl) methodEl.textContent = _data.method || 'Muslim World League';
 

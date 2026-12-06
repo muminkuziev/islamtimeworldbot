@@ -206,53 +206,18 @@ const DashboardScreen = (function () {
   }
 
   /* GPS moved (ThemeEngine re-checks on open/resume): refresh city and times. */
-  let _relocations = 0;
   document.addEventListener('islamtime:locationchange', () => {
-    _relocations++;
     if (!_el?.isConnected) return;
     _loadCity();
     _loadPrayer();
   });
 
-  /* Tap on the city: ask GPS for the current position now. A user gesture, so
-     the permission prompt is allowed here (background refresh never prompts). */
-  let _locating = false;
-  async function _locateNow() {
-    if (_locating) return;
-    _locating = true;
-    const nameEl = _el?.querySelector('#db-city-name');
-    const previous = nameEl?.textContent || '';
-    if (nameEl) nameEl.textContent = _T('Aniqlanmoqda...','Аниқланмоқда...','Определяется...','Detecting...');
+  /* Tap on the city badge: the city picker (search, popular list, "Use GPS").
+     GPS runs inside CityPicker.useGps, from a user gesture, so a permission
+     prompt is allowed; background refresh never prompts. */
+  function _openCityPicker() {
     window.Telegram?.WebApp?.HapticFeedback?.impactOccurred('light');
-    try {
-      const { latitude: lat, longitude: lon } = await _currentPosition();
-      localStorage.setItem('islamtime_location_asked', '1');
-      localStorage.setItem('islamtime_gps', 'true');
-      const before = _relocations;
-      if (window.ThemeEngine) window.ThemeEngine.setLocation(lat, lon);
-      else { localStorage.setItem('islamtime_last_lat', lat); localStorage.setItem('islamtime_last_lon', lon); }
-      // Same place (under 1 km): no change event, so refresh here.
-      if (_relocations === before) { _fetchCity(lat, lon); _loadPrayer(); }
-    } catch (err) {
-      if (nameEl) nameEl.textContent = err?.code === 1
-        ? _T('Ruxsat berilmagan','Рухсат берилмаган','Доступ запрещён','Permission denied')
-        : _T("Aniqlab bo'lmadi","Аниқлаб бўлмади","Не удалось определить",'Could not detect');
-      setTimeout(() => { if (nameEl?.isConnected && !_locating) nameEl.textContent = previous; }, 2500);
-    } finally {
-      _locating = false;
-    }
-  }
-
-  async function _currentPosition() {
-    const opts = { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 };
-    const nativeGeo = window.Capacitor?.isNativePlatform?.() && window.Capacitor.Plugins?.Geolocation;
-    if (nativeGeo) {
-      if (window._requestLocationPermission && !(await window._requestLocationPermission())) throw { code: 1 };
-      return (await nativeGeo.getCurrentPosition(opts)).coords;
-    }
-    if (!navigator.geolocation) throw { code: 2 };
-    return new Promise((resolve, reject) =>
-      navigator.geolocation.getCurrentPosition(pos => resolve(pos.coords), reject, opts));
+    window.CityPicker?.open();
   }
 
   /* ══════════════════════════════════════════════
@@ -277,14 +242,15 @@ const DashboardScreen = (function () {
 
     return `
 <div class="db-hdr">
-  <img class="db-hdr-photo" src="assets/landing/hero-bg.webp" alt="Masjid al-Haram" loading="eager">
+  <img class="db-hdr-photo" src="assets/landing/hero-bg.webp" alt="Masjid al-Haram" loading="eager" decoding="async" fetchpriority="high">
   <div class="nm-tile-ov db-hero-overlay"></div>
   <div class="db-hdr-inner">
 
     <div class="db-top-row">
-      <div class="db-brand"><img class="db-brand-icon" src="assets/branding/official-icon.png" width="32" height="32" alt="" aria-hidden="true"><strong>IslamTimeWorld</strong><span>${t('sloganDua', _lang)}</span></div>
+      <div class="db-brand"><img class="db-brand-icon" src="assets/branding/official-icon-192.webp" width="32" height="32" alt="" aria-hidden="true"><strong>IslamTimeWorld</strong><span>${t('sloganDua', _lang)}</span></div>
       <div class="db-top-right">
-        <button class="db-location-line" id="db-locate" type="button" aria-label="${_T('Joylashuvni aniqlash','Жойлашувни аниқлаш','Определить местоположение','Detect location')}">
+        <button class="db-location-line" id="db-locate" type="button" aria-labelledby="db-city-name" aria-describedby="db-locate-hint" aria-haspopup="dialog">
+          <span id="db-locate-hint" hidden>${window.CityPicker?.t('title', _lang) || ''}</span>
           <span class="db-location-pin" aria-hidden="true"><img src="assets/icons/tabler/map-pin.svg" alt=""></span>
           <span class="db-city-name" id="db-city-name" aria-live="polite">GPS</span>
         </button>
@@ -319,7 +285,7 @@ const DashboardScreen = (function () {
         </div>
       </div>
     </div>
-    <div class="db-prayer-strip" id="db-prayer-strip" aria-label="Prayer times"></div>
+    <div class="db-prayer-strip" id="db-prayer-strip" role="group" aria-label="Prayer times"></div>
 
   </div>
 </div>
@@ -403,7 +369,16 @@ const DashboardScreen = (function () {
     _el.querySelector('#db-hadith-card')?.addEventListener('click', () => _onModuleTap('hadith'));
     _el.querySelector('#db-haramayn-all')?.addEventListener('click', () => { HaramaynScreen.load(_lang); window.App.navigate('screen-haramayn'); });
 
-    _el.querySelector('#db-locate')?.addEventListener('click', _locateNow);
+    _el.querySelector('#db-locate')?.addEventListener('click', _openCityPicker);
+    /* Prayer card in its unavailable state: no coordinates -> choose a city; otherwise retry. */
+    const remain = _el.querySelector('#db-np-remain');
+    const onRetry = () => {
+      if (!remain.classList.contains('db-prayer-unavailable')) return;
+      if (Number.isFinite(parseFloat(localStorage.getItem('islamtime_last_lat') || ''))) _loadPrayer();
+      else _openCityPicker();
+    };
+    remain?.addEventListener('click', onRetry);
+    remain?.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onRetry(); } });
 
     _el.querySelector('#db-notify-btn')?.addEventListener('click', () => {
       SettingsScreen.load(_lang);
@@ -436,6 +411,10 @@ const DashboardScreen = (function () {
      City badge
   ══════════════════════════════════════════════ */
   function _loadCity() {
+    /* A city chosen by hand wins over the reverse-geocoded name. */
+    const chosen = window.CityPicker?.current(_lang);
+    if (chosen && chosen.name) { _setCity(chosen.name); return; }
+
     const sLat = parseFloat(localStorage.getItem('islamtime_last_lat') || '');
     const sLon = parseFloat(localStorage.getItem('islamtime_last_lon') || '');
 
@@ -453,10 +432,10 @@ const DashboardScreen = (function () {
     if (navigator.geolocation) {
       navigator.geolocation.getCurrentPosition(
         pos => _fetchCity(pos.coords.latitude, pos.coords.longitude),
-        () => {},
+        () => _setCity(window.CityPicker?.t('title', _lang) || 'GPS'),   /* denied: invite a city choice */
         { timeout: 5000, maximumAge: 600000 }
       );
-    }
+    } else _setCity(window.CityPicker?.t('title', _lang) || 'GPS');
   }
 
   async function _fetchCity(lat, lon) {
@@ -468,6 +447,7 @@ const DashboardScreen = (function () {
         { headers: { 'Accept-Language': acceptLang } }
       );
       const d = await r.json();
+      if (window.CityPicker?.isManual()) return;
       const a = d.address || {};
       _setCity(a.city || a.town || a.village || a.county || 'GPS');
     } catch {}
@@ -554,7 +534,13 @@ const DashboardScreen = (function () {
 
   function _showPrayerUnavailable() {
     const label = _el?.querySelector('#db-np-remain');
-    if (label) { label.textContent = _T('Qayta urinish','Қайта уриниш','Повторить','Retry'); label.classList.add('db-prayer-unavailable'); }
+    if (label) {
+      const hasCoords = Number.isFinite(parseFloat(localStorage.getItem('islamtime_last_lat') || ''));
+      label.textContent = hasCoords ? _T('Qayta urinish','Қайта уриниш','Повторить','Retry') : (window.CityPicker?.t('title', _lang) || '');
+      label.classList.add('db-prayer-unavailable');
+      label.setAttribute('role', 'button');
+      label.setAttribute('tabindex', '0');
+    }
   }
 
   function _renderPrayer(data) {
@@ -570,7 +556,9 @@ const DashboardScreen = (function () {
     const timeEl   = _el?.querySelector('#db-np-time');
     const remainEl = _el?.querySelector('#db-np-remain');
     remainEl?.classList.remove('db-prayer-unavailable');
-    const subEl    = _el?.querySelector('#db-np-sub');
+    remainEl?.removeAttribute('role');
+    remainEl?.removeAttribute('tabindex');
+    const subEl   = _el?.querySelector('#db-np-sub');
     const fillEl   = _el?.querySelector('#db-prog-fill');
     const startEl  = _el?.querySelector('#db-prog-start');
     const endEl    = _el?.querySelector('#db-prog-end');

@@ -33,7 +33,7 @@ const SplashScreen = (function () {
       <div class="splash-wrap">
         <img
           class="splash-logo"
-          src="assets/branding/official-icon.png"
+          src="assets/branding/official-icon-192.webp"
           alt="IslamTimeWorldBot"
           draggable="false"
         />

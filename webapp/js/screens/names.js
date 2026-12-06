@@ -155,7 +155,7 @@ const NamesScreen = (function () {
         </div>
 
         <!-- CONTENT -->
-        <div class="nm-content" id="nm-content">
+        <div class="nm-content" id="nm-content" tabindex="0" role="region" aria-label="${_T('Allohning 99 ismi','Аллоҳнинг 99 исми','99 имён Аллаха','99 Names of Allah')}">
           ${_buildContent()}
         </div>
 

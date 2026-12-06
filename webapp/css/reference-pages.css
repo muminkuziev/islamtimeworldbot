@@ -19,7 +19,7 @@
 #screen-calendar .hc-hdr { position:relative; overflow:hidden; min-height:190px; border-radius:0 0 24px 24px; background:var(--text); box-shadow:var(--rp-shadow); }
 html:not([data-theme="dark"]) #screen-calendar .hc-hdr { background:var(--surface); }
 #screen-duas .du-hdr::before,#screen-names .nm-header::before,
-#screen-settings .st-header::before,#screen-calendar .hc-hdr::before { content:""; position:absolute; inset:0; background:url('../assets/reference-ui/makkah-hero.png') 58% 46%/cover no-repeat; }
+#screen-settings .st-header::before,#screen-calendar .hc-hdr::before { content:""; position:absolute; inset:0; background:url('../assets/reference-ui/makkah-hero.webp') 58% 46%/cover no-repeat; }
 #screen-duas .nm-tile-bg,#screen-names .nm-tile-bg,#screen-settings .nm-tile-bg,#screen-calendar .nm-tile-bg { display:none!important; }
 #screen-duas .nm-tile-ov,#screen-names .nm-tile-ov,#screen-settings .nm-tile-ov,#screen-calendar .nm-tile-ov { display:block!important; background:linear-gradient(90deg,rgba(255,255,255,.98),rgba(255,255,255,.82) 62%,rgba(255,255,255,.16))!important; }
 #screen-duas .du-hdr-inner,#screen-names .nm-header-inner,#screen-settings .st-header-in,#screen-calendar .hc-hdr-inner { position:relative; z-index:1; }
@@ -72,7 +72,7 @@ html:not([data-theme="dark"]) #screen-calendar .hc-hdr { background:var(--surfac
   position:relative!important; top:auto!important; min-height:126px!important;
   margin:0 -12px 14px!important; padding:18px 16px 14px!important;
   align-items:flex-start!important; border:0!important; border-radius:0 0 24px 24px;
-  background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.72)),url('../assets/reference-ui/mosque-hero.png') center 48%/cover no-repeat!important;
+  background:linear-gradient(90deg,rgba(255,255,255,.97),rgba(255,255,255,.72)),url('../assets/reference-ui/mosque-hero.webp') center 48%/cover no-repeat!important;
   box-shadow:var(--rp-shadow); backdrop-filter:none!important;
 }
 #screen-others .ot-title,#screen-shahodat .sh-title,#screen-haramayn .hl-title,
